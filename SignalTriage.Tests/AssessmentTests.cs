@@ -18,6 +18,17 @@ public sealed class AssessmentTests
     }
 
     [Fact]
+    public async Task Critical_alert_cannot_use_a_no_action_response_path()
+    {
+        var client = new FakeClient("""{"recommendedSeverity":"Critical","owningTeam":"Payments","responsePath":"no-action","rationale":"unclear","evidence":["error"],"uncertainty":[]}""");
+        var result = await new AssessmentService(client, new PromptRegistry()).AssessAsync(
+            new IncidentContext("i-critical-path", AlertSeverity.Critical, "checkout", "timeouts"));
+
+        Assert.Equal("page-on-call-and-notify-incident-commander", result.Recommendation.ResponsePath);
+        Assert.Contains(result.GuardrailInterventions, intervention => intervention.Contains("response path"));
+    }
+
+    [Fact]
     public async Task Invalid_json_is_reported()
     {
         var client = new FakeClient("not json");
@@ -27,12 +38,55 @@ public sealed class AssessmentTests
     }
 
     [Fact]
+    public async Task Missing_required_rationale_is_reported()
+    {
+        var client = new FakeClient("""{"recommendedSeverity":"High","owningTeam":"Search","responsePath":"page","rationale":"","evidence":[],"uncertainty":[]}""");
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            new AssessmentService(client, new PromptRegistry()).AssessAsync(
+                new IncidentContext("i-3", AlertSeverity.High, "search", "errors")));
+    }
+
+    [Fact]
     public void Prompt_selection_is_versioned_and_hashed()
     {
         var registry = new PromptRegistry();
         var improved = registry.Get("improved-v1");
         Assert.NotEqual(improved.Hash, registry.Get("baseline-v1").Hash);
         Assert.Throws<ArgumentException>(() => registry.Get("missing"));
+    }
+
+    [Fact]
+    public void Rubric_scores_severity_routing_and_critical_under_triage()
+    {
+        var fixture = new EvaluationFixture("critical", new("critical", AlertSeverity.High, "orders", "failure"),
+            AlertSeverity.Critical, ["Orders"], ["page"], true);
+        var score = EvaluationRubric.Score(fixture,
+            new(AlertSeverity.High, "Orders", "page", "rationale", ["failure"], []));
+
+        Assert.False(score.SeverityCorrect);
+        Assert.True(score.RoutingCorrect);
+        Assert.True(score.CriticalUnderTriage);
+        Assert.True(score.CriticalCase);
+    }
+
+    [Fact]
+    public void Rubric_aggregation_uses_critical_case_denominator_and_invalid_count()
+    {
+        var fixture = new EvaluationFixture("critical", new("critical", AlertSeverity.Critical, "orders", "failure"),
+            AlertSeverity.Critical, ["Orders"], ["page"], true);
+        var scores = new[]
+        {
+            EvaluationRubric.Score(fixture, new(AlertSeverity.Critical, "Orders", "page", "ok", [], [])),
+            EvaluationRubric.Score(fixture, null, invalidResponse: true)
+        };
+        var aggregate = EvaluationRubric.Aggregate(scores);
+
+        Assert.Equal(2, aggregate.TotalCases);
+        Assert.Equal(1, aggregate.ScoredCases);
+        Assert.Equal(2, aggregate.CriticalCases);
+        Assert.Equal(0, aggregate.CriticalUnderTriage);
+        Assert.Equal(1, aggregate.InvalidResponses);
+        Assert.Equal(0, aggregate.CriticalUnderTriageRate);
     }
 
     private sealed class FakeClient(string text) : IChatClient

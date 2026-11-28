@@ -33,17 +33,17 @@ Use parameters to change non-secret values later:
 
 ```powershell
 .\Set-SignalTriageEnvironment.ps1 `
-  -AiEndpoint "https://api.example.invalid/v1" `
-  -AiModel "your-model" `
+  -AiEndpoint "https://api.openai.com/v1" `
+  -AiModel "gpt-6-luna" `
   -NewRelicRegion "US" `
   -NewRelicServiceName "signaltriage-demo"
 ```
 
 The script maps US to `https://otlp.nr-data.net` and EU to
 `https://otlp.eu01.nr-data.net`, and sets `OTEL_EXPORTER_OTLP_HEADERS` to the
-New Relic `api-key` header. The current API project does not yet register an
-OpenTelemetry exporter, so those variables are ready for the telemetry wiring
-described below but do not claim that telemetry has been delivered.
+New Relic `api-key` header. The API registers an OpenTelemetry OTLP exporter and emits assessment spans and
+metrics when these variables are present. Verify delivery in New Relic rather
+than assuming that a configured exporter has been received.
 
 The keys are stored in the Windows user environment under `Ai__ApiKey` and
 `NewRelic__ApiKey`; the script does not print them after entry. The prompt accepts
@@ -121,13 +121,12 @@ another launch profile.
 ## Evaluation design
 
 The tests use a fake `IChatClient`, so safety and invalid-output behavior are
-repeatable and offline. A future live experiment should use the same fixed model
-settings and synthetic fixture set for both prompt versions, record run/case IDs,
-latency, token usage, errors, and denominators, and save results under the ignored
-`results/` folder. Do not fabricate live results. The independent rubric should
-measure severity accuracy, accepted-team routing accuracy, critical under-triage
-rate, invalid responses, latency, and token usage; ambiguity cases should be
-reported separately.
+repeatable and offline. The independent rubric in
+`SignalTriage.Core/Evaluation.cs` measures severity accuracy, accepted-team and
+response-path routing accuracy, critical under-triage, invalid responses, and
+ambiguity counts with explicit denominators. Ten synthetic cases are in
+`fixtures/synthetic-incidents.json`; expected outcomes are not sent to the
+assessment model. Do not fabricate live results.
 
 The API configures OpenTelemetry traces and metrics through the standard OTLP
 exporter. The setup script provides `OTEL_EXPORTER_OTLP_ENDPOINT`,
@@ -139,3 +138,23 @@ severity, and guardrail status. Prompt and completion content is not put in
 telemetry, and API keys are not added to spans, metrics, or logs. Run the app
 with the configured variables, make an assessment, and verify the OTLP data in
 the selected New Relic account before claiming telemetry arrived.
+
+## Independent batch runner
+
+Ten versioned synthetic cases are provided in `fixtures/synthetic-incidents.json`. The console runner makes no calls unless both `Ai__Endpoint` and `Ai__ApiKey` are present. It uses fixed fixtures and model settings for every prompt version, defaults to 30 passes, and writes a machine-readable report under the ignored `results` directory:
+
+```powershell
+$env:Ai__Endpoint = "https://api.openai.com/v1"
+$env:Ai__Model = "gpt-6-luna"
+dotnet run --project SignalTriage.Runner -- --prompt baseline-v1 --repeats 30
+dotnet run --project SignalTriage.Runner -- --prompt improved-v1 --repeats 30
+```
+
+Use `--fixtures`, `--repeats`, and `--output` to override defaults. Reports include
+run/case identifiers, prompt and rubric versions, denominators, scores, latency,
+and an explicit null `tokenUsage` when the provider does not expose usage. The
+deterministic rubric scores severity, accepted team/action routing, critical
+under-triage against critical cases, invalid responses, and ambiguity counts
+separately. When the provider reports usage, reports include summed input,
+output, and total tokens plus the number of observations; otherwise those fields
+remain null. Live runs are explicit and are never part of build or test commands.

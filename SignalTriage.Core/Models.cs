@@ -24,23 +24,29 @@ public sealed record AssessmentRecommendation(
     IReadOnlyList<string> Uncertainty);
 
 public sealed record AssessmentResult(
+    string AssessmentId,
     string IncidentId,
     AlertSeverity OriginalAlertSeverity,
     AssessmentRecommendation RawRecommendation,
     AssessmentRecommendation Recommendation,
+    IReadOnlyList<string> GuardrailInterventions,
     string PromptId,
     string PromptHash,
     bool GuardrailApplied,
+    string? ModelId,
+    long? InputTokens,
+    long? OutputTokens,
+    long? TotalTokens,
+    double LatencyMs,
     DateTimeOffset CreatedAtUtc);
 
-public sealed record PromptDefinition(string Id, string Content)
-{
-    public string Hash => Convert.ToHexString(
-        System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Content)))[..16];
-}
+public sealed record AssessmentExecutionContext(
+    string AssessmentId,
+    string? ExperimentRunId = null,
+    int? Iteration = null);
 
 public interface IIncidentAssessor
 {
     Task<AssessmentResult> AssessAsync(IncidentContext incident, string promptId = "improved-v1",
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default, AssessmentExecutionContext? execution = null);
 }

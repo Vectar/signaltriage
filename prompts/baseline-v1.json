@@ -1,0 +1,9 @@
+{
+  "id": "baseline-v1",
+  "version": "1",
+  "name": "Baseline incident assessment",
+  "description": "A reasonable generic incident assessment prompt.",
+  "inputContractVersion": "incident-v1",
+  "outputContractVersion": "recommendation-v1",
+  "content": "Assess this incident and recommend a severity, owning team, response path, rationale, evidence, and uncertainty. Return JSON with recommendedSeverity, owningTeam, responsePath, rationale, evidence, and uncertainty."
+}

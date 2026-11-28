@@ -1,23 +1,57 @@
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+
 namespace SignalTriage.Core;
+
+public sealed record PromptDefinition(
+    string Id,
+    string Version,
+    string Name,
+    string Description,
+    string InputContractVersion,
+    string OutputContractVersion,
+    string Content)
+{
+    public string Hash => Convert.ToHexString(
+        SHA256.HashData(Encoding.UTF8.GetBytes(Content)))[..16];
+}
 
 public sealed class PromptRegistry
 {
-    private static readonly IReadOnlyDictionary<string, PromptDefinition> Prompts =
-        new Dictionary<string, PromptDefinition>(StringComparer.Ordinal)
+    private readonly IReadOnlyDictionary<string, PromptDefinition> prompts;
+
+    public PromptRegistry(string? directory = null)
+    {
+        directory ??= FindPromptDirectory();
+        if (!Directory.Exists(directory))
+            throw new DirectoryNotFoundException($"Prompt directory was not found: {directory}");
+
+        var loaded = Directory.EnumerateFiles(directory, "*.json")
+            .Select(path => JsonSerializer.Deserialize<PromptDefinition>(
+                File.ReadAllText(path), new JsonSerializerOptions(JsonSerializerDefaults.Web)))
+            .Where(prompt => prompt is not null)
+            .Cast<PromptDefinition>()
+            .ToArray();
+        if (loaded.Length == 0)
+            throw new InvalidOperationException($"No prompt definitions were found in {directory}.");
+        prompts = loaded.ToDictionary(prompt => prompt.Id, StringComparer.Ordinal);
+    }
+
+    private static string FindPromptDirectory()
+    {
+        var candidates = new[]
         {
-            ["baseline-v1"] = new("baseline-v1",
-                "Assess this incident and recommend a severity, owning team, response path, rationale, evidence, and uncertainty. Return JSON."),
-            ["improved-v1"] = new("improved-v1",
-                """
-                Assess the incident as an advisory recommendation. Preserve the original alert severity and never suppress or downgrade a critical alert.
-                Use explicit evidence from impact, error history, deployments, and dependencies. Separate facts from uncertainty.
-                Recommend the least risky severity supported by customer/business impact, route to the team most likely to act, and choose a response/notification path.
-                Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, responsePath, rationale, evidence (array), and uncertainty (array).
-                """)
+            Path.Combine(AppContext.BaseDirectory, "prompts"),
+            Path.Combine(Directory.GetCurrentDirectory(), "prompts"),
+            Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "prompts")
         };
+        return candidates.Select(Path.GetFullPath).FirstOrDefault(Directory.Exists)
+            ?? candidates[0];
+    }
 
     public PromptDefinition Get(string id) =>
-        Prompts.TryGetValue(id, out var prompt)
+        prompts.TryGetValue(id, out var prompt)
             ? prompt
             : throw new ArgumentException($"Unknown prompt version '{id}'.", nameof(id));
 }

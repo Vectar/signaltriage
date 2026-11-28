@@ -24,7 +24,21 @@ public sealed class OpenAiCompatibleChatClient(HttpClient httpClient, string end
         response.EnsureSuccessStatusCode();
         using var json = JsonDocument.Parse(body);
         var text = json.RootElement.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString();
-        return new ChatResponse(new ChatMessage(ChatRole.Assistant, text ?? string.Empty));
+        var chatResponse = new ChatResponse(new ChatMessage(ChatRole.Assistant, text ?? string.Empty))
+        {
+            ModelId = json.RootElement.TryGetProperty("model", out var responseModel)
+                ? responseModel.GetString() : model
+        };
+        if (json.RootElement.TryGetProperty("usage", out var usage))
+        {
+            chatResponse.Usage = new UsageDetails
+            {
+                InputTokenCount = GetTokenCount(usage, "prompt_tokens"),
+                OutputTokenCount = GetTokenCount(usage, "completion_tokens"),
+                TotalTokenCount = GetTokenCount(usage, "total_tokens")
+            };
+        }
+        return chatResponse;
     }
 
     public async IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(
@@ -36,4 +50,7 @@ public sealed class OpenAiCompatibleChatClient(HttpClient httpClient, string end
     }
 
     public object? GetService(Type serviceType, object? serviceKey = null) => null;
+
+    private static int? GetTokenCount(JsonElement usage, string name) =>
+        usage.TryGetProperty(name, out var value) && value.TryGetInt32(out var count) ? count : null;
 }

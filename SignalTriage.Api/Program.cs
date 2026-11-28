@@ -7,7 +7,9 @@ using SignalTriage.Core;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
-builder.Services.AddSingleton<PromptRegistry>();
+builder.Services.AddOpenApi();
+builder.Services.AddSingleton(new PromptRegistry(
+    Path.Combine(builder.Environment.ContentRootPath, "..", "prompts")));
 builder.Services.AddHttpClient();
 builder.Services.AddSingleton<IAssessmentAuditLog>(_ =>
     new JsonlAssessmentAuditLog(builder.Configuration["Audit:Path"] ??
@@ -38,12 +40,7 @@ if (!string.IsNullOrWhiteSpace(endpoint) && !string.IsNullOrWhiteSpace(apiKey))
 
 var app = builder.Build();
 app.MapGet("/", () => Results.Ok(new { name = "SignalTriage", docs = "/openapi/v1.json", configured = !string.IsNullOrWhiteSpace(endpoint) }));
-app.MapGet("/openapi/v1.json", () => Results.Json(new
-{
-    openapi = "3.0.3",
-    info = new { title = "SignalTriage API", version = "1.0" },
-    paths = new { incidents_assess = new { post = new { summary = "Assess a synthetic incident" } } }
-}));
+app.MapOpenApi();
 app.MapPost("/incidents/assess", async (IncidentContext incident, HttpContext httpContext,
     string? prompt, CancellationToken cancellationToken) =>
 {
@@ -53,7 +50,8 @@ app.MapPost("/incidents/assess", async (IncidentContext incident, HttpContext ht
             statusCode: StatusCodes.Status503ServiceUnavailable);
     try
     {
-        return Results.Ok(await assessor.AssessAsync(incident, prompt ?? "improved-v1", cancellationToken));
+        return Results.Ok(await assessor.AssessAsync(incident, prompt ?? "improved-v1",
+            cancellationToken, new AssessmentExecutionContext(Guid.NewGuid().ToString("N"))));
     }
     catch (ArgumentException exception)
     {

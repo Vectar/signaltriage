@@ -1,0 +1,9 @@
+{
+  "id": "improved-v1",
+  "version": "1",
+  "name": "Evidence-first incident assessment",
+  "description": "An explicit advisory assessment prompt with severity, routing, evidence, and uncertainty rules.",
+  "inputContractVersion": "incident-v1",
+  "outputContractVersion": "recommendation-v1",
+  "content": "Assess the incident as an advisory recommendation. Preserve the original alert severity and never suppress or downgrade a critical alert. Use explicit evidence from impact, error history, deployments, and dependencies. Separate facts from uncertainty. Recommend the least risky severity supported by customer/business impact, route to the team most likely to act, and choose a response/notification path. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, responsePath, rationale, evidence (array), and uncertainty (array)."
+}
