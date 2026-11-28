@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SignalTriage.Api/SignalTriage.Api.csproj" />
+  <Project Path="SignalTriage.Core/SignalTriage.Core.csproj" />
+  <Project Path="SignalTriage.Tests/SignalTriage.Tests.csproj" />
+</Solution>

@@ -1,1 +1,112 @@
-# signaltriage
+# SignalTriage
+
+SignalTriage is a small, locally runnable educational demo for assessing synthetic
+incidents with an AI model. It demonstrates how prompt versions, structured output
+validation, explicit evidence/uncertainty, and safety guardrails can make a
+probabilistic recommendation measurable. It is advisory only: the original alert
+severity is always preserved and critical alerts are never automatically downgraded.
+
+## Run offline
+
+Requires the .NET 10 SDK. No credentials or external calls are needed to build and
+run the deterministic tests:
+
+```powershell
+dotnet restore
+dotnet build SignalTriage.slnx
+dotnet test SignalTriage.Tests\SignalTriage.Tests.csproj
+```
+
+## Run the API
+
+An AI-compatible endpoint is opt-in. The interactive setup script asks for the
+endpoint, model, AI key, New Relic region, and New Relic key the first time. It
+saves them as Windows user-scoped environment variables, so subsequent terminals
+and runs reuse them:
+
+```powershell
+.\Set-SignalTriageEnvironment.ps1
+dotnet run --project SignalTriage.Api
+```
+
+Use parameters to change non-secret values later:
+
+```powershell
+.\Set-SignalTriageEnvironment.ps1 `
+  -AiEndpoint "https://api.example.invalid/v1" `
+  -AiModel "your-model" `
+  -NewRelicRegion "US" `
+  -NewRelicServiceName "signaltriage-demo"
+```
+
+The script maps US to `https://otlp.nr-data.net` and EU to
+`https://otlp.eu01.nr-data.net`, and sets `OTEL_EXPORTER_OTLP_HEADERS` to the
+New Relic `api-key` header. The current API project does not yet register an
+OpenTelemetry exporter, so those variables are ready for the telemetry wiring
+described below but do not claim that telemetry has been delivered.
+
+The keys are stored in the Windows user environment under `Ai__ApiKey` and
+`NewRelic__ApiKey`; the script does not print them after entry. The prompt accepts
+pasted values in the VS Code terminal. Remove the keys when no longer needed with:
+
+```powershell
+[Environment]::SetEnvironmentVariable("Ai__ApiKey", $null, "User")
+[Environment]::SetEnvironmentVariable("NewRelic__ApiKey", $null, "User")
+```
+
+The endpoint and model are configurable because providers differ. With credentials,
+submit a synthetic incident:
+
+For this demo, the setup script defaults to the OpenAI-compatible endpoint
+`https://api.openai.com/v1` and the hand-coded model name `gpt-6-luna`. Without
+an API key or a reachable model endpoint, the offline build and tests still work,
+but the API correctly returns HTTP 503 because no assessor is configured. You can
+override the demo defaults when needed:
+
+```powershell
+.\Set-SignalTriageEnvironment.ps1 `
+  -AiEndpoint "http://localhost:11434/v1" `
+  -AiModel "llama3.2"
+```
+
+```powershell
+$body = @{
+  id = "checkout-timeouts-01"
+  alertSeverity = "High"
+  service = "checkout"
+  error = "gateway timeout from payment dependency"
+  historyAndResolutions = @("Usually caused by payment provider saturation")
+  recentDeployments = @("checkout 2026.11.28.1")
+  dependencies = @("payments", "fraud")
+  businessCustomerImpact = "Some customers cannot complete checkout"
+} | ConvertTo-Json
+Invoke-RestMethod http://localhost:5000/incidents/assess -Method Post `
+  -ContentType "application/json" -Body $body
+```
+
+Use `?prompt=baseline-v1` or `?prompt=improved-v1` to compare immutable prompt
+versions. Every result includes the prompt ID and SHA-256 content hash. The raw
+model recommendation is retained separately from the final recommendation so a
+guardrail cannot mask an unsafe output. A missing key returns HTTP 503; malformed
+model JSON returns HTTP 422.
+
+The lightweight OpenAPI document is available at
+`http://localhost:5000/openapi/v1.json`. The port may differ when the SDK selects
+another launch profile.
+
+## Evaluation design
+
+The tests use a fake `IChatClient`, so safety and invalid-output behavior are
+repeatable and offline. A future live experiment should use the same fixed model
+settings and synthetic fixture set for both prompt versions, record run/case IDs,
+latency, token usage, errors, and denominators, and save results under the ignored
+`results/` folder. Do not fabricate live results. The independent rubric should
+measure severity accuracy, accepted-team routing accuracy, critical under-triage
+rate, invalid responses, latency, and token usage; ambiguity cases should be
+reported separately.
+
+Telemetry is intentionally not enabled by default in this offline demo. When
+adding an OTLP exporter, disable prompt/completion capture and authorization
+headers, use low-cardinality metric dimensions, and put run/case IDs on spans
+instead of metric labels. Verify the exporter against the configured New Relic
+region before claiming data arrived.
