@@ -1,4 +1,7 @@
 using Microsoft.Extensions.AI;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
 using SignalTriage.Core;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,6 +9,21 @@ builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
 builder.Services.AddSingleton<PromptRegistry>();
 builder.Services.AddHttpClient();
+builder.Services.AddSingleton<IAssessmentAuditLog>(_ =>
+    new JsonlAssessmentAuditLog(builder.Configuration["Audit:Path"] ??
+        Path.Combine(builder.Environment.ContentRootPath, "..", "results", "assessment-audit.jsonl")));
+builder.Services.AddOpenTelemetry()
+    .ConfigureResource(resource => resource.AddService(builder.Configuration["OTEL_SERVICE_NAME"] ?? "signaltriage"))
+    .WithTracing(tracing => tracing
+        .AddAspNetCoreInstrumentation()
+        .AddHttpClientInstrumentation()
+        .AddSource(AssessmentService.ActivitySourceName)
+        .AddOtlpExporter())
+    .WithMetrics(metrics => metrics
+        .AddAspNetCoreInstrumentation()
+        .AddHttpClientInstrumentation()
+        .AddMeter(AssessmentService.MeterName)
+        .AddOtlpExporter());
 
 var endpoint = builder.Configuration["Ai:Endpoint"];
 var apiKey = builder.Configuration["Ai:ApiKey"];

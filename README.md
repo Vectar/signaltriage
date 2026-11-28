@@ -90,6 +90,30 @@ model recommendation is retained separately from the final recommendation so a
 guardrail cannot mask an unsafe output. A missing key returns HTTP 503; malformed
 model JSON returns HTTP 422.
 
+## Reviewable assessment log
+
+Each assessment appends three JSONL records to
+`results/assessment-audit.jsonl`:
+
+1. `assessment.started` — incident input, prompt ID, and prompt hash.
+2. `model.response` — incident input and the raw model output.
+3. `assessment.completed` — raw recommendation, final recommendation after
+   guardrails, guardrail status, and latency in milliseconds.
+
+Review a run from PowerShell:
+
+```powershell
+Get-Content .\results\assessment-audit.jsonl |
+  ForEach-Object { $_ | ConvertFrom-Json } |
+  Where-Object incidentId -eq "checkout-timeouts-01" |
+  Format-List
+```
+
+The audit log is local-only, machine-readable, and ignored by Git. It contains
+the synthetic incident context and model response for accuracy review, but never
+API keys or authorization headers. Do not put production secrets or sensitive
+customer data in incident fixtures.
+
 The lightweight OpenAPI document is available at
 `http://localhost:5000/openapi/v1.json`. The port may differ when the SDK selects
 another launch profile.
@@ -105,8 +129,13 @@ measure severity accuracy, accepted-team routing accuracy, critical under-triage
 rate, invalid responses, latency, and token usage; ambiguity cases should be
 reported separately.
 
-Telemetry is intentionally not enabled by default in this offline demo. When
-adding an OTLP exporter, disable prompt/completion capture and authorization
-headers, use low-cardinality metric dimensions, and put run/case IDs on spans
-instead of metric labels. Verify the exporter against the configured New Relic
-region before claiming data arrived.
+The API configures OpenTelemetry traces and metrics through the standard OTLP
+exporter. The setup script provides `OTEL_EXPORTER_OTLP_ENDPOINT`,
+`OTEL_EXPORTER_OTLP_HEADERS`, and related variables for New Relic. The custom
+metrics are `signaltriage.assessments.total` with an `outcome` dimension and
+`signaltriage.assessment.duration` in milliseconds. Assessment spans use the
+`SignalTriage.Assessment` source and include incident ID, prompt ID, original
+severity, and guardrail status. Prompt and completion content is not put in
+telemetry, and API keys are not added to spans, metrics, or logs. Run the app
+with the configured variables, make an assessment, and verify the OTLP data in
+the selected New Relic account before claiming telemetry arrived.
