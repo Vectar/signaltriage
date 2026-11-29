@@ -23,7 +23,9 @@ public sealed record IncidentContext(
     IReadOnlyList<string>? AssignmentGroups = null,
     IReadOnlyList<string>? AlertConditions = null,
     IReadOnlyList<string>? AlertPolicies = null,
-    IReadOnlyDictionary<string, string>? AlertTags = null);
+    IReadOnlyDictionary<string, string>? AlertTags = null,
+    string? Environment = null,
+    IReadOnlyDictionary<string, string>? DependencyHealth = null);
 
 public sealed record AssessmentRecommendation(
     AlertSeverity RecommendedSeverity,
@@ -34,7 +36,16 @@ public sealed record AssessmentRecommendation(
     IReadOnlyList<string> Uncertainty,
     string? OwningTeamId = null,
     IReadOnlyList<string>? SupportingTeamIds = null,
-    IReadOnlyList<string>? RecommendedActionIds = null);
+    IReadOnlyList<string>? RecommendedActionIds = null,
+    IReadOnlyList<ContextEnhancementRequest>? ContextEnhancementRequests = null);
+
+public sealed record ContextEnhancementRequest(
+    string Category,
+    string Question,
+    string Reason,
+    string Impact,
+    string SuggestedField,
+    string SuggestedSource);
 
 public sealed record DecisionCatalog(
     IReadOnlyList<string> TeamIds,
@@ -63,7 +74,8 @@ public sealed record AssessmentResult(
     long? TotalTokens,
     double LatencyMs,
     DateTimeOffset CreatedAtUtc,
-    IReadOnlyList<string>? MandatoryOperationalActionIds = null);
+    IReadOnlyList<string>? MandatoryOperationalActionIds = null,
+    IReadOnlyList<ContextEnhancementRequest>? ContextEnhancementRequests = null);
 
 public sealed record AssessmentExecutionContext(
     string AssessmentId,

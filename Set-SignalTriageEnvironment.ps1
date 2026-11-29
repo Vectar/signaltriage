@@ -91,6 +91,32 @@ foreach ($variable in $variables.GetEnumerator()) {
     Set-UserEnvironmentVariable $variable.Key $variable.Value
 }
 
+$profilePath = $PROFILE.CurrentUserAllHosts
+$profileMarker = "# SignalTriage persisted environment loader"
+$profileLoader = @'
+# SignalTriage persisted environment loader
+$signalTriageEnvironmentNames = @(
+    "Ai__Endpoint", "Ai__ApiKey", "Ai__Model",
+    "Judge__Endpoint", "Judge__ApiKey", "Judge__Model",
+    "NewRelic__ApiKey", "NewRelic__Region", "NewRelic__AccountId",
+    "OTEL_SERVICE_NAME", "OTEL_EXPORTER_OTLP_ENDPOINT",
+    "OTEL_EXPORTER_OTLP_HEADERS", "OTEL_EXPORTER_OTLP_PROTOCOL",
+    "OTEL_TRACES_EXPORTER", "OTEL_METRICS_EXPORTER", "OTEL_LOGS_EXPORTER"
+)
+foreach ($signalTriageName in $signalTriageEnvironmentNames) {
+    $signalTriageValue = [Environment]::GetEnvironmentVariable($signalTriageName, "User")
+    if (-not [string]::IsNullOrWhiteSpace($signalTriageValue)) {
+        Set-Item -Path "Env:$signalTriageName" -Value $signalTriageValue
+    }
+}
+'@
+if (-not (Test-Path -LiteralPath $profilePath)) {
+    New-Item -ItemType File -Path $profilePath -Force | Out-Null
+}
+if (-not (Select-String -Path $profilePath -Pattern $profileMarker -SimpleMatch -Quiet)) {
+    Add-Content -Path $profilePath -Value "`r`n$profileLoader"
+}
+
 Write-Host "SignalTriage environment variables saved as Windows user variables and assigned to this process."
 Write-Host "AI endpoint: $AiEndpoint"
 Write-Host "AI model: $AiModel"

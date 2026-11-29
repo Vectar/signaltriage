@@ -6,11 +6,43 @@ using OpenTelemetry;
 using OpenTelemetry.Trace;
 using SignalTriage.Core;
 
+EnvironmentConfiguration.LoadPersistedVariables();
 var options = RunnerOptions.Parse(args);
 if (options.Help)
 {
     Console.WriteLine("dotnet run --project SignalTriage.Runner -- [--prompt improved-v2] [--manifest path] [--api http://localhost:5000] [--repeats 30] [--smoke]");
     return 0;
+}
+
+static async Task PublishContextEnhancementEventsAsync(NewRelicEventPublisher publisher, Activity? activity,
+    EvaluationFixture fixture, AssessmentResult assessment, string runId, int iteration, string promptId,
+    string promptHash, List<string> failures)
+{
+    foreach (var request in assessment.ContextEnhancementRequests ?? [])
+    {
+        await PublishEventAsync(publisher, new
+        {
+            eventType = "llmcontextenhancement",
+            application = Environment.GetEnvironmentVariable("OTEL_SERVICE_NAME") ?? "signaltriage",
+            experimentRunId = runId,
+            assessmentId = assessment.AssessmentId,
+            caseId = fixture.CaseId,
+            iteration,
+            promptId,
+            promptHash,
+            contextVersion = "alert-context-v1",
+            contextHash = Hash(JsonSerializer.Serialize(fixture.Incident)),
+            category = request.Category,
+            question = request.Question,
+            reason = request.Reason,
+            impact = request.Impact,
+            suggestedField = request.SuggestedField,
+            suggestedSource = request.SuggestedSource,
+            modelId = assessment.ModelId,
+            traceId = activity?.TraceId.ToString() ?? Activity.Current?.TraceId.ToString() ?? "none",
+            spanId = activity?.SpanId.ToString() ?? Activity.Current?.SpanId.ToString() ?? "none"
+        }, failures);
+    }
 }
 
 static async Task PublishCriterionEventsAsync(NewRelicEventPublisher publisher, Activity? activity,
@@ -194,6 +226,8 @@ for (var repeat = 1; repeat <= options.Repeats; repeat++)
             await PublishCriterionEventsAsync(newRelicEvents, activity, fixture, result, evaluation, rubric,
                 runId, repeat, options.Prompt, prompt.Hash,
                 datasetHash, telemetryPublishFailures);
+            await PublishContextEnhancementEventsAsync(newRelicEvents, activity, fixture, result, runId,
+                repeat, options.Prompt, prompt.Hash, telemetryPublishFailures);
             results.Add(new { fixture.CaseId, repeat, success = true, raw = pair.Raw, final = pair.Final,
                 rawDecision = result.RawRecommendation, finalDecision = result.Recommendation,
                 result.AssessmentId, result.InputTokens, result.OutputTokens, result.TotalTokens, result.LatencyMs,

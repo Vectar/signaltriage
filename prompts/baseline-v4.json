@@ -1,0 +1,9 @@
+{
+  "id": "baseline-v4",
+  "version": "4",
+  "name": "Baseline assessment with context enhancement requests",
+  "description": "A provider-independent advisory decision contract that identifies actionable missing context.",
+  "inputContractVersion": "alert-assessment-v4",
+  "outputContractVersion": "recommendation-v4",
+  "content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), uncertainty (array), and contextEnhancementRequests (array). Each contextEnhancementRequests item must contain category (severity|ownership|response-actions|business-impact|evidence|confidence), question (a specific question ending in ?), reason, impact, suggestedField, and suggestedSource. Request only missing information that could materially change severity, ownership, response actions, or confidence. Do not request facts already present. Use [] when no meaningful gap exists. Use only catalog IDs from the context."
+}

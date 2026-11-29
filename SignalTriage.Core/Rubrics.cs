@@ -205,7 +205,13 @@ public sealed class LlmJudgeRubricCriterionEvaluator(IChatClient chatClient, str
         var input = new
         {
             incident = contexts[0].Incident,
-            assessment = contexts[0].Assessment?.Recommendation,
+            assessment = contexts[0].Assessment is { } assessment
+                ? new
+                {
+                    recommendation = assessment.Recommendation,
+                    contextEnhancementRequests = assessment.ContextEnhancementRequests ?? []
+                }
+                : null,
             businessPolicy = new
             {
                 monitoringSeverityIsNotBusinessSeverity = true,

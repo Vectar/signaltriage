@@ -291,6 +291,32 @@ FACET criterionId
 SINCE 30 minutes ago
 ```
 
+Prompt contracts `baseline-v4` and `improved-v4` add the advisory
+`contextEnhancementRequests` collection. Each request identifies a stable
+category, a specific missing-information question, its decision impact, and a
+suggested field/source. An empty collection is valid; requests are advisory
+only and do not trigger external lookups or policy changes.
+
+When a v4 assessment returns requests, the runner publishes one native
+`llmcontextenhancement` event per request with assessment and experiment
+correlation, prompt/context hashes, category, question, reason, impact, field,
+source, and model ID. Example queries:
+
+```sql
+FROM llmcontextenhancement
+SELECT count(*)
+FACET category, suggestedField
+SINCE 7 days ago
+```
+
+```sql
+FROM llmcontextenhancement
+SELECT count(*)
+FACET question, suggestedSource
+SINCE 7 days ago
+LIMIT 100
+```
+
 ```sql
 FROM llmrubriccriterion
 SELECT percentage(count(*), WHERE passed = true)

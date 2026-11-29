@@ -69,6 +69,28 @@ public sealed class AssessmentTests
     }
 
     [Fact]
+    public async Task V4_response_preserves_empty_context_enhancement_requests()
+    {
+        var client = new FakeClient("""{"recommendedSeverity":"High","owningTeam":"Search","owningTeamId":"team.search","supportingTeamIds":[],"recommendedActionIds":["action.monitor"],"responsePath":"monitor","rationale":"reason","evidence":["error"],"uncertainty":[],"contextEnhancementRequests":[]}""");
+
+        var result = await new AssessmentService(client, new PromptRegistry()).AssessAsync(
+            new IncidentContext("i-v4-empty", AlertSeverity.High, "search", "errors"), "improved-v4");
+
+        Assert.Empty(result.ContextEnhancementRequests!);
+        Assert.Empty(result.Recommendation.ContextEnhancementRequests!);
+    }
+
+    [Fact]
+    public async Task V4_response_rejects_generic_context_enhancement_requests()
+    {
+        var client = new FakeClient("""{"recommendedSeverity":"High","owningTeam":"Search","owningTeamId":"team.search","supportingTeamIds":[],"recommendedActionIds":["action.monitor"],"responsePath":"monitor","rationale":"reason","evidence":["error"],"uncertainty":[],"contextEnhancementRequests":[{"category":"confidence","question":"Provide more information?","reason":"reason","impact":"impact","suggestedField":"details","suggestedSource":"monitoring"}]}""");
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            new AssessmentService(client, new PromptRegistry()).AssessAsync(
+                new IncidentContext("i-v4-invalid", AlertSeverity.High, "search", "errors"), "improved-v4"));
+    }
+
+    [Fact]
     public void Prompt_selection_is_versioned_and_hashed()
     {
         var registry = new PromptRegistry();

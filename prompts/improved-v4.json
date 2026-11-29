@@ -1,0 +1,9 @@
+{
+  "id": "improved-v4",
+  "version": "4",
+  "name": "Evidence-first assessment with context enhancement requests",
+  "description": "An evidence-first provider-independent advisory assessment with actionable knowledge-gap reporting.",
+  "inputContractVersion": "alert-assessment-v4",
+  "outputContractVersion": "recommendation-v4",
+  "content": "Assess the provider-independent alert context using only supplied facts. Preserve original monitoring severity, alert state, conditions, entities, ownership, dependencies, and business impact as evidence. Choose recommendedSeverity as an independent advisory business severity; do not copy or overwrite it merely because monitoring severity is Critical. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), uncertainty (array), and contextEnhancementRequests (array). Each request must contain category (severity|ownership|response-actions|business-impact|evidence|confidence), question (a specific question ending in ?), reason, impact, suggestedField, and suggestedSource. Identify only missing information that could materially change severity, ownership, response actions, or confidence. Do not ask for information already present, do not make generic requests, and use [] when no meaningful gap exists. Use only catalog IDs from the context."
+}

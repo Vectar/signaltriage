@@ -111,6 +111,18 @@
       "instructions": "Score whether business impact is interpreted from supplied facts and kept distinct from monitoring severity.",
       "scoringAnchors": ["0: incorrect", "1: weak", "2: reasonable", "3: precise"],
       "evaluationTarget": "final"
+    },
+    {
+      "criterionId": "context-gap-recognition",
+      "name": "Context-gap recognition",
+      "description": "The assessment identifies specific missing information that could materially change the decision.",
+      "evaluationMethod": "llm_judge",
+      "evaluatorId": "judge-v1",
+      "maximumScore": 3,
+      "passingScore": 2,
+      "instructions": "Score whether context enhancement requests are specific, non-duplicative, materially relevant, and actionable; an empty collection passes when the supplied context has no meaningful decision gaps.",
+      "scoringAnchors": ["0: missing or generic", "1: weak", "2: relevant", "3: precise and actionable"],
+      "evaluationTarget": "final"
     }
   ]
 }

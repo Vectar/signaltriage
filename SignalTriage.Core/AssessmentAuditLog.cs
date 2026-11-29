@@ -27,7 +27,8 @@ public sealed record AssessmentAuditEvent(
     string? AlertSourceProvider = null,
     string? ExternalAlertId = null,
     string? NormalizationOutcome = null,
-    string? EnrichmentOutcome = null);
+    string? EnrichmentOutcome = null,
+    IReadOnlyList<ContextEnhancementRequest>? ContextEnhancementRequests = null);
 
 public interface IAssessmentAuditLog
 {

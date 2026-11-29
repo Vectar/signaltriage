@@ -89,6 +89,8 @@ public sealed class AssessmentService(
                     "rationale", "evidence", "uncertainty" };
                 if (prompt.InputContractVersion.StartsWith("alert-assessment-v", StringComparison.Ordinal))
                     requiredFields = [.. requiredFields, "owningTeamId", "supportingTeamIds", "recommendedActionIds"];
+                if (prompt.InputContractVersion.StartsWith("alert-assessment-v4", StringComparison.Ordinal))
+                    requiredFields = [.. requiredFields, "contextEnhancementRequests"];
                 if (responseRoot.ValueKind != JsonValueKind.Object ||
                     requiredFields.Any(field => !responseRoot.TryGetProperty(field, out _)))
                     throw new InvalidOperationException("The AI response omitted required recommendation fields.");
@@ -105,6 +107,7 @@ public sealed class AssessmentService(
             }
 
             ValidateRecommendation(recommendation, prompt);
+            ValidateContextEnhancementRequests(recommendation.ContextEnhancementRequests, incident, prompt);
             var rawRecommendation = recommendation;
             var guardrailInterventions = new List<string>();
             if (incident.AlertSeverity == AlertSeverity.Critical &&
@@ -147,6 +150,7 @@ public sealed class AssessmentService(
                 RawRecommendation: rawRecommendation,
                 Recommendation: recommendation,
                 GuardrailInterventions: guardrailInterventions,
+                ContextEnhancementRequests: recommendation.ContextEnhancementRequests,
                 GuardrailApplied: guardrailInterventions.Count > 0,
                 LatencyMs: stopwatch.Elapsed.TotalMilliseconds, AlertSourceProvider: incident.AlertProvider,
                 ExternalAlertId: incident.Id, NormalizationOutcome: incident.AlertProvider is null ? null : "succeeded",
@@ -164,7 +168,7 @@ public sealed class AssessmentService(
                 response.Usage?.TotalTokenCount, stopwatch.Elapsed.TotalMilliseconds, DateTimeOffset.UtcNow,
                 incident.AlertSeverity == AlertSeverity.Critical
                     ? ["action.page-on-call", "action.notify-incident-commander"]
-                    : []);
+                    : [], recommendation.ContextEnhancementRequests);
         }
         catch (Exception exception) when (exception is InvalidOperationException or HttpRequestException)
         {
@@ -226,6 +230,33 @@ public sealed class AssessmentService(
         {
             throw new InvalidOperationException("The AI response omitted required recommendation fields.");
         }
+    }
+
+    private static void ValidateContextEnhancementRequests(
+        IReadOnlyList<ContextEnhancementRequest>? requests, IncidentContext incident, PromptDefinition prompt)
+    {
+        if (!prompt.InputContractVersion.StartsWith("alert-assessment-v4", StringComparison.Ordinal))
+            return;
+        if (requests is null)
+            throw new InvalidOperationException("The AI response omitted context enhancement requests.");
+
+        var categories = new[] { "severity", "ownership", "response-actions", "business-impact", "evidence", "confidence" };
+        if (requests.Any(request =>
+                string.IsNullOrWhiteSpace(request.Category) ||
+                !categories.Contains(request.Category, StringComparer.OrdinalIgnoreCase) ||
+                string.IsNullOrWhiteSpace(request.Question) || request.Question.Length < 12 ||
+                !request.Question.Contains('?') ||
+                string.IsNullOrWhiteSpace(request.Reason) ||
+                string.IsNullOrWhiteSpace(request.Impact) ||
+                string.IsNullOrWhiteSpace(request.SuggestedField) ||
+                string.IsNullOrWhiteSpace(request.SuggestedSource) ||
+                request.Question.Contains("more context", StringComparison.OrdinalIgnoreCase) ||
+                request.Question.Contains("provide more information", StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidOperationException("Context enhancement requests must be specific, actionable, and categorized.");
+
+        var suppliedContext = JsonSerializer.Serialize(incident, JsonOptions);
+        if (requests.Any(request => suppliedContext.Contains(request.Question, StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidOperationException("Context enhancement requests must not ask for information already present.");
     }
 
     private static void RecordTokenMetric(long? count, string tokenType, string? modelId)
