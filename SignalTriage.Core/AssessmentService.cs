@@ -8,7 +8,7 @@ namespace SignalTriage.Core;
 public sealed class AssessmentService(
     IChatClient chatClient,
     PromptRegistry prompts,
-    IAssessmentAuditLog? auditLog = null) : IIncidentAssessor
+    IAssessmentAuditLog? auditLog = null) : IIncidentAssessor, IAlertAssessor
 {
     public const string ActivitySourceName = "SignalTriage.Assessment";
     public const string MeterName = "SignalTriage.Assessment";
@@ -33,12 +33,17 @@ public sealed class AssessmentService(
         ArgumentNullException.ThrowIfNull(incident);
         execution ??= new(Guid.NewGuid().ToString("N"));
         var prompt = prompts.Get(promptId);
-        var input = JsonSerializer.Serialize(incident, JsonOptions);
+        var input = JsonSerializer.Serialize(new { alert = incident, decisionCatalog = DecisionCatalog.Demo }, JsonOptions);
         using var activity = ActivitySource.StartActivity("incident.assess");
         activity?.SetTag("signaltriage.assessment_id", execution.AssessmentId);
         activity?.SetTag("signaltriage.experiment_run_id", execution.ExperimentRunId);
         activity?.SetTag("signaltriage.iteration", execution.Iteration);
         activity?.SetTag("signaltriage.incident_id", incident.Id);
+        activity?.SetTag("signaltriage.alert_source_provider", incident.AlertProvider);
+        activity?.SetTag("signaltriage.external_alert_id", incident.Id);
+        activity?.SetTag("signaltriage.normalization_outcome",
+            incident.AlertProvider is null ? null : "succeeded");
+        activity?.SetTag("signaltriage.enrichment_outcome", "succeeded");
         activity?.SetTag("signaltriage.prompt_id", prompt.Id);
         activity?.SetTag("signaltriage.original_severity", incident.AlertSeverity.ToString());
         activity?.SetTag("gen_ai.system", "OpenAI-compatible");
@@ -48,7 +53,9 @@ public sealed class AssessmentService(
             AssessmentId: execution.AssessmentId, IncidentId: incident.Id,
             PromptId: prompt.Id, PromptHash: prompt.Hash,
             ExperimentRunId: execution.ExperimentRunId, Iteration: execution.Iteration,
-            Input: incident), cancellationToken);
+            Input: incident, AlertSourceProvider: incident.AlertProvider,
+            ExternalAlertId: incident.Id, NormalizationOutcome: incident.AlertProvider is null ? null : "succeeded",
+            EnrichmentOutcome: "succeeded"), cancellationToken);
 
         try
         {
@@ -65,7 +72,9 @@ public sealed class AssessmentService(
                 ExperimentRunId: execution.ExperimentRunId, Iteration: execution.Iteration,
                 ModelId: response.ModelId, InputTokens: response.Usage?.InputTokenCount,
                 OutputTokens: response.Usage?.OutputTokenCount, TotalTokens: response.Usage?.TotalTokenCount,
-                Input: incident, RawModelOutput: response.Text), cancellationToken);
+                Input: incident, RawModelOutput: response.Text, AlertSourceProvider: incident.AlertProvider,
+                ExternalAlertId: incident.Id, NormalizationOutcome: incident.AlertProvider is null ? null : "succeeded",
+                EnrichmentOutcome: "succeeded"), cancellationToken);
 
             AssessmentRecommendation recommendation;
             try
@@ -74,6 +83,8 @@ public sealed class AssessmentService(
                 var responseRoot = responseJson.RootElement;
                 var requiredFields = new[] { "recommendedSeverity", "owningTeam", "responsePath",
                     "rationale", "evidence", "uncertainty" };
+                if (prompt.InputContractVersion == "alert-assessment-v2")
+                    requiredFields = [.. requiredFields, "owningTeamId", "supportingTeamIds", "recommendedActionIds"];
                 if (responseRoot.ValueKind != JsonValueKind.Object ||
                     requiredFields.Any(field => !responseRoot.TryGetProperty(field, out _)))
                     throw new InvalidOperationException("The AI response omitted required recommendation fields.");
@@ -83,6 +94,7 @@ public sealed class AssessmentService(
                     response.Text, JsonOptions)
                     ?? throw new InvalidOperationException("The AI response was empty.");
             }
+
             catch (JsonException exception)
             {
                 throw new InvalidOperationException("The AI response was not valid assessment JSON.", exception);
@@ -106,6 +118,7 @@ public sealed class AssessmentService(
                 recommendation = recommendation with
                 {
                     ResponsePath = "page-on-call-and-notify-incident-commander",
+                    RecommendedActionIds = ["action.page-on-call", "action.notify-incident-commander"],
                     Rationale = $"{recommendation.Rationale} Critical alerts require immediate paging and incident notification."
                 };
                 guardrailInterventions.Add("Critical alert response path was escalated to immediate paging.");
@@ -114,7 +127,14 @@ public sealed class AssessmentService(
             if (string.IsNullOrWhiteSpace(recommendation.OwningTeam) ||
                 string.IsNullOrWhiteSpace(recommendation.ResponsePath) ||
                 string.IsNullOrWhiteSpace(recommendation.Rationale) ||
-                recommendation.Evidence is null || recommendation.Uncertainty is null)
+                recommendation.Evidence is null || recommendation.Uncertainty is null ||
+                prompt.InputContractVersion == "alert-assessment-v2" &&
+                (string.IsNullOrWhiteSpace(recommendation.OwningTeamId) ||
+                 recommendation.SupportingTeamIds is null ||
+                 recommendation.RecommendedActionIds is null ||
+                 !DecisionCatalog.Demo.TeamIds.Contains(recommendation.OwningTeamId, StringComparer.OrdinalIgnoreCase) ||
+                 recommendation.SupportingTeamIds.Any(id => !DecisionCatalog.Demo.TeamIds.Contains(id, StringComparer.OrdinalIgnoreCase)) ||
+                 recommendation.RecommendedActionIds.Any(id => !DecisionCatalog.Demo.ActionIds.Contains(id, StringComparer.OrdinalIgnoreCase))))
             {
                 throw new InvalidOperationException("The AI response omitted required recommendation fields.");
             }
@@ -138,7 +158,9 @@ public sealed class AssessmentService(
                 Recommendation: recommendation,
                 GuardrailInterventions: guardrailInterventions,
                 GuardrailApplied: guardrailInterventions.Count > 0,
-                LatencyMs: stopwatch.Elapsed.TotalMilliseconds), cancellationToken);
+                LatencyMs: stopwatch.Elapsed.TotalMilliseconds, AlertSourceProvider: incident.AlertProvider,
+                ExternalAlertId: incident.Id, NormalizationOutcome: incident.AlertProvider is null ? null : "succeeded",
+                EnrichmentOutcome: "succeeded"), cancellationToken);
             activity?.SetTag("gen_ai.response.model", response.ModelId);
             activity?.SetTag("gen_ai.usage.input_tokens", response.Usage?.InputTokenCount);
             activity?.SetTag("gen_ai.usage.output_tokens", response.Usage?.OutputTokenCount);
@@ -149,7 +171,10 @@ public sealed class AssessmentService(
             return new(execution.AssessmentId, incident.Id, incident.AlertSeverity, rawRecommendation, recommendation, guardrailInterventions,
                 prompt.Id, prompt.Hash, guardrailInterventions.Count > 0, response.ModelId,
                 response.Usage?.InputTokenCount, response.Usage?.OutputTokenCount,
-                response.Usage?.TotalTokenCount, stopwatch.Elapsed.TotalMilliseconds, DateTimeOffset.UtcNow);
+                response.Usage?.TotalTokenCount, stopwatch.Elapsed.TotalMilliseconds, DateTimeOffset.UtcNow,
+                incident.AlertSeverity == AlertSeverity.Critical
+                    ? ["action.page-on-call", "action.notify-incident-commander"]
+                    : []);
         }
         catch (Exception exception) when (exception is InvalidOperationException or HttpRequestException)
         {
@@ -162,9 +187,34 @@ public sealed class AssessmentService(
                 PromptId: prompt.Id, PromptHash: prompt.Hash,
                 ExperimentRunId: execution.ExperimentRunId, Iteration: execution.Iteration,
                 Input: incident, Error: exception.Message,
-                LatencyMs: stopwatch.Elapsed.TotalMilliseconds), cancellationToken);
+                LatencyMs: stopwatch.Elapsed.TotalMilliseconds, AlertSourceProvider: incident.AlertProvider,
+                ExternalAlertId: incident.Id, NormalizationOutcome: incident.AlertProvider is null ? null : "succeeded",
+                EnrichmentOutcome: "succeeded"), cancellationToken);
             throw;
         }
+    }
+
+    public Task<AssessmentResult> AssessAsync(AlertAssessmentContext context, string promptId = "improved-v2",
+        CancellationToken cancellationToken = default, AssessmentExecutionContext? execution = null)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        var incident = context.Enrichment with
+        {
+            Id = context.Alert.Id,
+            AlertSeverity = context.Alert.Severity,
+            Error = context.Alert.Description,
+            AlertProvider = context.Alert.Provider,
+            AlertTitle = context.Alert.Name,
+            AlertState = context.Alert.State,
+            AlertTriggerEvent = context.Alert.TriggerEvent,
+            AffectedEntities = context.Alert.AffectedEntities,
+            AffectedServices = context.Alert.AffectedServices,
+            AssignmentGroups = context.Alert.AssignmentGroups,
+            AlertConditions = context.Alert.Conditions,
+            AlertPolicies = context.Alert.Policies,
+            AlertTags = context.Alert.Labels
+        };
+        return AssessAsync(incident, promptId, cancellationToken, execution);
     }
 
     private Task WriteAuditAsync(AssessmentAuditEvent auditEvent, CancellationToken cancellationToken) =>

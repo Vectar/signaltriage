@@ -1,0 +1,9 @@
+{
+  "id": "improved-v2",
+  "version": "2",
+  "name": "Evidence-first structured incident assessment",
+  "description": "An evidence-first provider-independent assessment with stable routing identifiers.",
+  "inputContractVersion": "alert-assessment-v2",
+  "outputContractVersion": "recommendation-v2",
+  "content": "Assess the provider-independent alert context as an advisory recommendation. Preserve the original monitoring severity and never suppress or downgrade a Critical alert. Distinguish facts from uncertainty and use alert conditions, affected entities, ownership, dependencies, and business criticality. Recommend business severity separately from mandatory operational response. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array of team IDs), responsePath, recommendedActionIds (array of action IDs), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context."
+}

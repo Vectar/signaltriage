@@ -40,6 +40,36 @@ public sealed class AlertIngestionTests
     }
 
     [Fact]
+    public void NewRelic_custom_notification_fields_are_preserved()
+    {
+        var payload = File.ReadAllText(Path.GetFullPath(Path.Combine(
+            AppContext.BaseDirectory, "..", "..", "..", "..", "fixtures", "provider", "newrelic-alert-1.json")));
+        var alert = new NewRelicAlertNormalizer().Normalize(payload);
+
+        Assert.Equal("nr-001", alert.Id);
+        Assert.Equal("checkout", alert.Service);
+        Assert.Equal(AlertSeverity.Critical, alert.Severity);
+        Assert.Equal("open", alert.State);
+        Assert.Equal("threshold", alert.TriggerEvent);
+        Assert.Equal(["checkout"], alert.AffectedEntities);
+        Assert.Equal(["error rate > 5%"], alert.Conditions);
+        Assert.Equal(["Checkout policy"], alert.Policies);
+        Assert.Equal("https://one.newrelic.com/incident/nr-001", alert.SourceUrl);
+        Assert.Equal("12345", alert.ProviderMetadata!["accountId"]);
+        Assert.Equal("2", alert.ProviderMetadata["openIncidents"]);
+        Assert.Equal("4", alert.ProviderMetadata["totalIncidents"]);
+        Assert.Equal("team:payments,tier:critical", alert.Labels!["tags"]);
+    }
+
+    [Fact]
+    public void NewRelic_detection_does_not_discover_nested_unrelated_values()
+    {
+        var normalizer = new NewRelicAlertNormalizer();
+        Assert.False(normalizer.CanNormalize("""{"metadata":{"provider":"newrelic"},"issueId":"nr-006"}"""));
+        Assert.True(normalizer.CanNormalize("""{"source":"newrelic","issueId":"nr-006","alertSeverity":"low"}"""));
+    }
+
+    [Fact]
     public void Unknown_severity_is_rejected_instead_of_becoming_low()
     {
         var exception = Assert.Throws<FormatException>(() =>

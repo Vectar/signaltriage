@@ -84,8 +84,9 @@ Invoke-RestMethod http://localhost:5000/incidents/assess -Method Post `
   -ContentType "application/json" -Body $body
 ```
 
-Use `?prompt=baseline-v1` or `?prompt=improved-v1` to compare immutable prompt
-versions. Every result includes the prompt ID and SHA-256 content hash. The raw
+Use `?prompt=baseline-v1`, `?prompt=improved-v1`, `?prompt=baseline-v2`, or
+`?prompt=improved-v2` to compare immutable prompt versions. The v2 prompts use
+stable owning-team and recommended-action identifiers. Every result includes the prompt ID and SHA-256 content hash. The raw
 model recommendation is retained separately from the final recommendation so a
 guardrail cannot mask an unsafe output. A missing key returns HTTP 503; malformed
 model JSON returns HTTP 422.
@@ -129,8 +130,12 @@ unknown or missing severity values return HTTP 422. Provider-native payloads are
 written only to the local ignored `results/webhook-audit.jsonl`; raw provider
 metadata is not sent to the model. Enrichment is loaded from
 `fixtures/provider/alert-context.json` and operates on the normalized alert.
-The response contains the normalized alert, enriched incident context, and the
-existing AI assessment.
+Service-level context can be supplemented by incident-specific entries keyed
+by provider and external alert ID. The response contains the normalized alert,
+enriched incident context, and the existing AI assessment. The v2 assessment
+input includes sanitized alert title, state, conditions, entities, services,
+ownership, dependencies, and business impact, plus the synthetic decision
+catalog; it never includes the raw webhook payload or evaluation expectations.
 
 ## Reviewable assessment log
 
@@ -164,9 +169,10 @@ another launch profile.
 
 The tests use a fake `IChatClient`, so safety and invalid-output behavior are
 repeatable and offline. The independent rubric in
-`SignalTriage.Core/Evaluation.cs` measures severity accuracy, accepted-team and
-response-path routing accuracy, critical under-triage, invalid responses, and
-ambiguity counts with explicit denominators. Ten synthetic cases are in
+`SignalTriage.Core/Evaluation.cs` measures advisory severity, owning-team
+routing, recommended-action routing, critical under-triage, invalid responses,
+and ambiguity counts with explicit denominators. Raw model and guardrail-final
+recommendations are scored independently. Ten synthetic cases are in
 `fixtures/synthetic-incidents.json`; expected outcomes are not sent to the
 assessment model. Do not fabricate live results.
 
@@ -175,8 +181,9 @@ exporter. The setup script provides `OTEL_EXPORTER_OTLP_ENDPOINT`,
 `OTEL_EXPORTER_OTLP_HEADERS`, and related variables for New Relic. The custom
 metrics are `signaltriage.assessments.total` with an `outcome` dimension and
 `signaltriage.assessment.duration` in milliseconds. Assessment spans use the
-`SignalTriage.Assessment` source and include incident ID, prompt ID, original
-severity, and guardrail status. Prompt and completion content is not put in
+`SignalTriage.Assessment` source and include provider, external alert ID,
+normalization/enrichment outcomes, incident ID, prompt ID, original severity,
+and guardrail status. Prompt and completion content is not put in
 telemetry, and API keys are not added to spans, metrics, or logs. Run the app
 with the configured variables, make an assessment, and verify the OTLP data in
 the selected New Relic account before claiming telemetry arrived.
@@ -192,11 +199,16 @@ dotnet run --project SignalTriage.Runner -- --prompt baseline-v1 --repeats 30
 dotnet run --project SignalTriage.Runner -- --prompt improved-v1 --repeats 30
 ```
 
-Use `--fixtures`, `--repeats`, and `--output` to override defaults. Reports include
-run/case identifiers, prompt and rubric versions, denominators, scores, latency,
-and an explicit null `tokenUsage` when the provider does not expose usage. The
-deterministic rubric scores severity, accepted team/action routing, critical
-under-triage against critical cases, invalid responses, and ambiguity counts
-separately. When the provider reports usage, reports include summed input,
-output, and total tokens plus the number of observations; otherwise those fields
-remain null. Live runs are explicit and are never part of build or test commands.
+Use `--fixtures`, `--repeats`, and `--output` to override defaults. To exercise
+the end-to-end webhook path against a locally running API, use a small smoke
+run:
+
+```powershell
+dotnet run --project SignalTriage.Runner -- --api http://localhost:5000 --provider newrelic --smoke --repeats 1
+```
+
+Reports include run/case identifiers, prompt and rubric versions, raw and final
+scores, denominators, latency, and per-request failures without aborting the
+whole run. When the provider reports usage, reports include token observations;
+otherwise usage remains null. Live runs are explicit and are never part of build
+or test commands.

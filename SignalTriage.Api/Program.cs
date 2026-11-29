@@ -44,7 +44,9 @@ if (!string.IsNullOrWhiteSpace(endpoint) && !string.IsNullOrWhiteSpace(apiKey))
     builder.Services.AddSingleton<IChatClient>(sp =>
         new OpenAiCompatibleChatClient(sp.GetRequiredService<IHttpClientFactory>().CreateClient(),
             endpoint, apiKey, model));
-    builder.Services.AddSingleton<IIncidentAssessor, AssessmentService>();
+    builder.Services.AddSingleton<AssessmentService>();
+    builder.Services.AddSingleton<IIncidentAssessor>(sp => sp.GetRequiredService<AssessmentService>());
+    builder.Services.AddSingleton<IAlertAssessor>(sp => sp.GetRequiredService<AssessmentService>());
 }
 
 var app = builder.Build();
@@ -77,6 +79,9 @@ app.MapPost("/webhooks/{provider}", async (
     HttpContext httpContext,
     JsonlWebhookAuditLog webhookAudit,
     IAlertContextProvider contextProvider,
+    string? prompt,
+    string? runId,
+    int? iteration,
     CancellationToken cancellationToken) =>
 {
     using var reader = new StreamReader(request.Body);
@@ -99,11 +104,12 @@ app.MapPost("/webhooks/{provider}", async (
         await webhookAudit.WriteAsync(new("alert.normalized", DateTimeOffset.UtcNow,
             normalized.Provider, normalized.Id, payload, normalized), cancellationToken);
         var incident = await contextProvider.EnrichAsync(normalized, cancellationToken);
-        var assessor = httpContext.RequestServices.GetService<IIncidentAssessor>();
+        var assessor = httpContext.RequestServices.GetService<IAlertAssessor>();
         if (assessor is null)
             return Results.Problem("AI is not configured.", statusCode: StatusCodes.Status503ServiceUnavailable);
-        var result = await assessor.AssessAsync(incident, "improved-v1", cancellationToken,
-            new AssessmentExecutionContext(Guid.NewGuid().ToString("N")));
+        var result = await assessor.AssessAsync(new AlertAssessmentContext(normalized, incident),
+            prompt ?? "improved-v2", cancellationToken,
+            new AssessmentExecutionContext(Guid.NewGuid().ToString("N"), runId, iteration));
         return Results.Ok(new { alert = normalized, enrichment = incident, assessment = result });
     }
     catch (JsonException exception)

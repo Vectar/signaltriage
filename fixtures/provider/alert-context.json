@@ -1,5 +1,6 @@
 {
   "checkout": {"id":"context-checkout","alertSeverity":"Low","service":"checkout","error":"local context","historyAndResolutions":["Payment provider saturation is a known transient cause"],"recentDeployments":["checkout 2026.11.28.1"],"dependencies":["payments"],"businessCustomerImpact":"Customers may be unable to complete checkout"},
+  "newrelic:nr-1": {"id":"context-incident-nr-1","alertSeverity":"Low","service":"checkout","error":"incident-specific context","dependencies":["payments"]},
   "catalog": {"id":"context-catalog","alertSeverity":"Low","service":"catalog","error":"local context","dependencies":["catalog-cache"]},
   "identity": {"id":"context-identity","alertSeverity":"Low","service":"identity","error":"local context","dependencies":["identity-provider"]},
   "reports": {"id":"context-reports","alertSeverity":"Low","service":"reports","error":"local context","dependencies":["analytics"]},

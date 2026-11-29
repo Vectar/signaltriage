@@ -117,71 +117,175 @@ public sealed class GenericAlertNormalizer : IAlertNormalizer
 
 public sealed class NewRelicAlertNormalizer : IAlertNormalizer
 {
-    public bool CanNormalize(string payload) =>
-        payload.Contains("newrelic", StringComparison.OrdinalIgnoreCase) ||
-        payload.Contains("new_relic", StringComparison.OrdinalIgnoreCase) ||
-        payload.Contains("nrql", StringComparison.OrdinalIgnoreCase);
+    public bool CanNormalize(string payload)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(payload);
+            return Values(document.RootElement).Any(root =>
+                string.Equals(DirectFirst(root, "source", "provider", "sourceProvider"),
+                    "newrelic", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(DirectFirst(root, "source", "provider", "sourceProvider"),
+                    "new_relic", StringComparison.OrdinalIgnoreCase));
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
+    }
 
     public NormalizedAlert Normalize(string payload)
     {
         using var document = JsonDocument.Parse(payload);
-        var root = document.RootElement;
-        var id = GenericAlertNormalizer.First(root, "issueId", "incidentId", "alertId", "id", "issue_id")
+        var roots = Values(document.RootElement).ToArray();
+        var id = First(roots, "issueId", "incidentId", "alertId", "id", "issue_id")
             ?? throw new FormatException("New Relic alert id is required.");
-        var name = GenericAlertNormalizer.First(root, "conditionName", "policyName", "title", "name", "issueTitle") ?? "New Relic alert";
-        var service = GenericAlertNormalizer.First(root, "entityName", "serviceName", "service", "applicationName", "appName") ?? "unknown";
-        var description = GenericAlertNormalizer.First(root, "description", "message", "incidentMessage", "conditionName") ?? name;
-        var originalSeverity = GenericAlertNormalizer.First(root, "priority", "severity", "level", "issueSeverity")
+        var name = First(roots, "title", "conditionName", "policyName", "name", "issueTitle") ?? "New Relic alert";
+        var descriptions = ReadList(roots, "descriptions", "description", "message", "incidentMessage");
+        var description = descriptions.FirstOrDefault() ?? First(roots, "conditionName") ?? name;
+        var service = First(roots, "entityName", "serviceName", "service", "applicationName", "appName")
+            ?? ReadList(roots, "affectedEntities").FirstOrDefault() ?? "unknown";
+        var originalSeverity = First(roots, "alertSeverity", "priority", "severity", "level", "issueSeverity")
             ?? throw new FormatException("New Relic alert severity is required and must be recognized.");
         var severity = GenericAlertNormalizer.ParseSeverity(originalSeverity);
-        var labels = GenericAlertNormalizer.ReadLabels(root).ToDictionary(x => x.Key, x => x.Value, StringComparer.OrdinalIgnoreCase);
+        var labels = ReadLabels(roots);
         labels["provider"] = "newrelic";
+        var tags = ReadList(roots, "tags");
+        if (tags.Count > 0)
+        {
+            labels["tags"] = string.Join(",", tags);
+            for (var index = 0; index < tags.Count; index++)
+                labels[$"tag.{index}"] = tags[index];
+        }
+        var metadata = ReadMetadata(roots);
         return new NormalizedAlert(id, "newrelic", name, severity, service, description,
-            GenericAlertNormalizer.ParseDate(GenericAlertNormalizer.First(root, "openedAt", "startedAt", "createdAt", "timestamp")),
-            labels, GenericAlertNormalizer.First(root, "url", "issueUrl", "permalink"),
+            GenericAlertNormalizer.ParseDate(First(roots, "openedAt", "startedAt", "createdAt", "timestamp")),
+            labels, First(roots, "issueUrl", "url", "permalink"),
             originalSeverity,
-            GenericAlertNormalizer.First(root, "state", "status"),
-            GenericAlertNormalizer.First(root, "triggerEvent", "event"),
-            GenericAlertNormalizer.ParseDate(GenericAlertNormalizer.First(root, "createdAt")),
-            GenericAlertNormalizer.ParseDate(GenericAlertNormalizer.First(root, "updatedAt")),
-            ReadList(root, "entities", "affectedEntities"),
-            ReadList(root, "services", "affectedServices"),
-            ReadList(root, "assignmentGroups", "assignmentGroup"),
-            ReadList(root, "conditions", "conditionName"),
-            ReadList(root, "policies", "policyName"),
-            labels);
+            First(roots, "state", "status"),
+            First(roots, "triggerEvent", "event"),
+            GenericAlertNormalizer.ParseDate(First(roots, "createdAt")),
+            GenericAlertNormalizer.ParseDate(First(roots, "updatedAt")),
+            ReadList(roots, "affectedEntities", "entities"),
+            ReadList(roots, "affectedServices", "services"),
+            ReadList(roots, "assignmentGroups", "assignmentGroup"),
+            ReadList(roots, "conditions", "conditionName"),
+            ReadList(roots, "policies", "policyName"),
+            metadata);
     }
 
-    private static IReadOnlyList<string> ReadList(JsonElement root, params string[] names)
+    private static IEnumerable<JsonElement> Values(JsonElement root)
     {
-        foreach (var name in names)
+        yield return root;
+        // Older fixtures wrapped the notification in one of these documented envelopes.
+        foreach (var envelope in new[] { "data", "issue" })
         {
-            if (!GenericAlertNormalizer.TryFind(root, name, out var value))
-                continue;
-            if (value.ValueKind == JsonValueKind.Array)
-                return value.EnumerateArray().Select(item => item.ToString()).ToArray();
-            if (value.ValueKind == JsonValueKind.String)
-                return [value.GetString()!];
+            if (root.ValueKind == JsonValueKind.Object &&
+                root.TryGetProperty(envelope, out var value) && value.ValueKind == JsonValueKind.Object)
+                yield return value;
         }
+    }
+
+    private static string? First(IEnumerable<JsonElement> roots, params string[] names) =>
+        roots.Select(root => DirectFirst(root, names))
+            .FirstOrDefault(value => value is not null);
+
+    private static string? DirectFirst(JsonElement root, params string[] names)
+    {
+        if (root.ValueKind != JsonValueKind.Object)
+            return null;
+        foreach (var name in names)
+            foreach (var property in root.EnumerateObject())
+                if (string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase) &&
+                    property.Value.ValueKind is JsonValueKind.String or JsonValueKind.Number)
+                    return property.Value.ToString();
+        return null;
+    }
+
+    private static IReadOnlyList<string> ReadList(IEnumerable<JsonElement> roots, params string[] names)
+    {
+        foreach (var root in roots)
+            foreach (var name in names)
+                if (root.ValueKind == JsonValueKind.Object &&
+                    root.EnumerateObject().FirstOrDefault(property =>
+                        string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase)) is var property &&
+                    property.Value.ValueKind != JsonValueKind.Undefined)
+                {
+                    var value = property.Value;
+                    if (value.ValueKind == JsonValueKind.Array)
+                        return value.EnumerateArray().Select(item =>
+                            item.ValueKind == JsonValueKind.Object &&
+                            item.TryGetProperty("value", out var itemValue)
+                                ? itemValue.ToString() : item.ToString()).Where(x => x.Length > 0).ToArray();
+                    if (value.ValueKind == JsonValueKind.String)
+                        return [value.GetString()!];
+                }
         return [];
+    }
+
+    private static Dictionary<string, string> ReadLabels(IEnumerable<JsonElement> roots)
+    {
+        var labels = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var root in roots)
+        {
+            JsonElement value = default;
+            if (root.ValueKind == JsonValueKind.Object)
+                foreach (var property in root.EnumerateObject())
+                    if (string.Equals(property.Name, "labels", StringComparison.OrdinalIgnoreCase))
+                    {
+                        value = property.Value;
+                        break;
+                    }
+            if (value.ValueKind == JsonValueKind.Object)
+            {
+                foreach (var property in value.EnumerateObject())
+                    labels[property.Name] = property.Value.ToString();
+            }
+        }
+        return labels;
+    }
+
+    private static IReadOnlyDictionary<string, string> ReadMetadata(IEnumerable<JsonElement> roots)
+    {
+        var metadata = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var name in new[] { "source", "schemaVersion", "accountId", "openIncidents", "totalIncidents" })
+            if (First(roots, name) is { } value)
+                metadata[name] = value;
+        return metadata;
     }
 }
 
 public class JsonAlertContextProvider : IAlertContextProvider
 {
     private readonly IReadOnlyDictionary<string, IncidentContext> contexts;
+    private readonly IReadOnlyDictionary<string, IncidentContext> serviceContexts;
+    private readonly IReadOnlyDictionary<string, IncidentContext> incidentContexts;
 
     public JsonAlertContextProvider(string path)
     {
-        using var stream = File.OpenRead(path);
-        contexts = JsonSerializer.Deserialize<Dictionary<string, IncidentContext>>(stream,
-            new JsonSerializerOptions
-            {
-                PropertyNameCaseInsensitive = true,
-                Converters = { new JsonStringEnumConverter() }
-            }) ??
+        var options = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true,
+            Converters = { new JsonStringEnumConverter() }
+        };
+        using var document = JsonDocument.Parse(File.ReadAllText(path));
+        var root = document.RootElement;
+        var all = JsonSerializer.Deserialize<Dictionary<string, IncidentContext>>(root.GetRawText(), options) ??
             new Dictionary<string, IncidentContext>(StringComparer.OrdinalIgnoreCase);
+        contexts = all;
+        serviceContexts = ReadSection(root, "services", options) ??
+            all.Where(pair => !pair.Key.Contains(':') && !pair.Key.Contains('/'))
+                .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.OrdinalIgnoreCase);
+        incidentContexts = ReadSection(root, "incidents", options) ??
+            all.Where(pair => pair.Key.Contains(':') || pair.Key.Contains('/'))
+                .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.OrdinalIgnoreCase);
     }
+
+    private static IReadOnlyDictionary<string, IncidentContext>? ReadSection(
+        JsonElement root, string name, JsonSerializerOptions options) =>
+        root.TryGetProperty(name, out var section) && section.ValueKind == JsonValueKind.Object
+            ? JsonSerializer.Deserialize<Dictionary<string, IncidentContext>>(section.GetRawText(), options)
+            : null;
 
     public sealed class LocalJsonAlertContextProvider : JsonAlertContextProvider
     {
@@ -191,7 +295,12 @@ public class JsonAlertContextProvider : IAlertContextProvider
     public Task<IncidentContext> EnrichAsync(NormalizedAlert alert, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        if (contexts.TryGetValue(alert.Service, out var context))
+        var providerId = $"{alert.Provider}:{alert.Id}";
+        if (incidentContexts.TryGetValue(providerId, out var context) ||
+            incidentContexts.TryGetValue($"{alert.Provider}/{alert.Id}", out context) ||
+            incidentContexts.TryGetValue(alert.Id, out context) ||
+            serviceContexts.TryGetValue(alert.Service, out context) ||
+            contexts.TryGetValue(alert.Service, out context))
             return Task.FromResult(context with { Id = alert.Id, AlertSeverity = alert.Severity, Error = alert.Description });
         return Task.FromResult(new IncidentContext(alert.Id, alert.Severity, alert.Service, alert.Description));
     }

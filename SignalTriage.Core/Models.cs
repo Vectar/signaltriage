@@ -13,7 +13,17 @@ public sealed record IncidentContext(
     IReadOnlyList<string>? RecentDeployments = null,
     IReadOnlyList<string>? Dependencies = null,
     string? BusinessCustomerImpact = null,
-    string? RelevantCodeExcerpt = null);
+    string? RelevantCodeExcerpt = null,
+    string? AlertProvider = null,
+    string? AlertTitle = null,
+    string? AlertState = null,
+    string? AlertTriggerEvent = null,
+    IReadOnlyList<string>? AffectedEntities = null,
+    IReadOnlyList<string>? AffectedServices = null,
+    IReadOnlyList<string>? AssignmentGroups = null,
+    IReadOnlyList<string>? AlertConditions = null,
+    IReadOnlyList<string>? AlertPolicies = null,
+    IReadOnlyDictionary<string, string>? AlertTags = null);
 
 public sealed record AssessmentRecommendation(
     AlertSeverity RecommendedSeverity,
@@ -21,7 +31,21 @@ public sealed record AssessmentRecommendation(
     string ResponsePath,
     string Rationale,
     IReadOnlyList<string> Evidence,
-    IReadOnlyList<string> Uncertainty);
+    IReadOnlyList<string> Uncertainty,
+    string? OwningTeamId = null,
+    IReadOnlyList<string>? SupportingTeamIds = null,
+    IReadOnlyList<string>? RecommendedActionIds = null);
+
+public sealed record DecisionCatalog(
+    IReadOnlyList<string> TeamIds,
+    IReadOnlyList<string> ActionIds)
+{
+    public static DecisionCatalog Demo { get; } = new(
+        ["team.checkout", "team.payments", "team.catalog", "team.search", "team.platform",
+         "team.orders", "team.database", "team.identity", "team.security", "team.fulfillment"],
+        ["action.monitor", "action.ticket", "action.page-on-call",
+         "action.rollback", "action.notify-incident-commander"]);
+}
 
 public sealed record AssessmentResult(
     string AssessmentId,
@@ -38,15 +62,26 @@ public sealed record AssessmentResult(
     long? OutputTokens,
     long? TotalTokens,
     double LatencyMs,
-    DateTimeOffset CreatedAtUtc);
+    DateTimeOffset CreatedAtUtc,
+    IReadOnlyList<string>? MandatoryOperationalActionIds = null);
 
 public sealed record AssessmentExecutionContext(
     string AssessmentId,
     string? ExperimentRunId = null,
     int? Iteration = null);
 
+public sealed record AlertAssessmentContext(
+    NormalizedAlert Alert,
+    IncidentContext Enrichment);
+
 public interface IIncidentAssessor
 {
     Task<AssessmentResult> AssessAsync(IncidentContext incident, string promptId = "improved-v1",
+        CancellationToken cancellationToken = default, AssessmentExecutionContext? execution = null);
+}
+
+public interface IAlertAssessor
+{
+    Task<AssessmentResult> AssessAsync(AlertAssessmentContext context, string promptId = "improved-v2",
         CancellationToken cancellationToken = default, AssessmentExecutionContext? execution = null);
 }

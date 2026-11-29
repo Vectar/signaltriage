@@ -23,7 +23,11 @@ public sealed record AssessmentAuditEvent(
     IReadOnlyList<string>? GuardrailInterventions = null,
     bool GuardrailApplied = false,
     double? LatencyMs = null,
-    string? Error = null);
+    string? Error = null,
+    string? AlertSourceProvider = null,
+    string? ExternalAlertId = null,
+    string? NormalizationOutcome = null,
+    string? EnrichmentOutcome = null);
 
 public interface IAssessmentAuditLog
 {

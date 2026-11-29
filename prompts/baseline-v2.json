@@ -1,0 +1,9 @@
+{
+  "id": "baseline-v2",
+  "version": "2",
+  "name": "Baseline structured incident assessment",
+  "description": "A stable decision contract for provider-independent alert assessment.",
+  "inputContractVersion": "alert-assessment-v2",
+  "outputContractVersion": "recommendation-v2",
+  "content": "Assess the provider-independent alert context as an advisory recommendation. Preserve original monitoring severity and never suppress or downgrade a Critical alert. Use only supplied facts. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array of team IDs), responsePath, recommendedActionIds (array of action IDs), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context."
+}

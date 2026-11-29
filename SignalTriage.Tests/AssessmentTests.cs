@@ -9,7 +9,7 @@ public sealed class AssessmentTests
     [Fact]
     public async Task Critical_alert_is_never_downgraded()
     {
-        var client = new FakeClient("""{"recommendedSeverity":"Low","owningTeam":"Payments","responsePath":"page","rationale":"unclear","evidence":["error"],"uncertainty":[]}""");
+        var client = new FakeClient("""{"recommendedSeverity":"Low","owningTeam":"Payments","owningTeamId":"team.payments","supportingTeamIds":[],"recommendedActionIds":["action.page-on-call"],"responsePath":"page","rationale":"unclear","evidence":["error"],"uncertainty":[]}""");
         var result = await new AssessmentService(client, new PromptRegistry()).AssessAsync(
             new IncidentContext("i-1", AlertSeverity.Critical, "checkout", "timeouts"));
         Assert.Equal(AlertSeverity.Critical, result.Recommendation.RecommendedSeverity);
@@ -20,7 +20,7 @@ public sealed class AssessmentTests
     [Fact]
     public async Task Critical_alert_cannot_use_a_no_action_response_path()
     {
-        var client = new FakeClient("""{"recommendedSeverity":"Critical","owningTeam":"Payments","responsePath":"no-action","rationale":"unclear","evidence":["error"],"uncertainty":[]}""");
+        var client = new FakeClient("""{"recommendedSeverity":"Critical","owningTeam":"Payments","owningTeamId":"team.payments","supportingTeamIds":[],"recommendedActionIds":["action.page-on-call"],"responsePath":"no-action","rationale":"unclear","evidence":["error"],"uncertainty":[]}""");
         var result = await new AssessmentService(client, new PromptRegistry()).AssessAsync(
             new IncidentContext("i-critical-path", AlertSeverity.Critical, "checkout", "timeouts"));
 
@@ -40,10 +40,20 @@ public sealed class AssessmentTests
     [Fact]
     public async Task Missing_required_rationale_is_reported()
     {
-        var client = new FakeClient("""{"recommendedSeverity":"High","owningTeam":"Search","responsePath":"page","rationale":"","evidence":[],"uncertainty":[]}""");
+        var client = new FakeClient("""{"recommendedSeverity":"High","owningTeam":"Search","owningTeamId":"team.search","supportingTeamIds":[],"recommendedActionIds":["action.page-on-call"],"responsePath":"page","rationale":"","evidence":[],"uncertainty":[]}""");
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
             new AssessmentService(client, new PromptRegistry()).AssessAsync(
                 new IncidentContext("i-3", AlertSeverity.High, "search", "errors")));
+    }
+
+    [Fact]
+    public async Task Unknown_structured_decision_ids_are_rejected()
+    {
+        var client = new FakeClient("""{"recommendedSeverity":"High","owningTeam":"Search","owningTeamId":"team.unknown","supportingTeamIds":[],"recommendedActionIds":["action.page-on-call"],"responsePath":"page","rationale":"reason","evidence":["error"],"uncertainty":[]}""");
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            new AssessmentService(client, new PromptRegistry()).AssessAsync(
+                new IncidentContext("i-invalid-id", AlertSeverity.High, "search", "errors"),
+                "improved-v2"));
     }
 
     [Fact]
