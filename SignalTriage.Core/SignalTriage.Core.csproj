@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <None Include="..\prompts\*.json" LinkBase="prompts" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\rubrics\*.json" LinkBase="rubrics" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

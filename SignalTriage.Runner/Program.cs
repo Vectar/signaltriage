@@ -13,12 +13,76 @@ if (options.Help)
     return 0;
 }
 
+static async Task PublishCriterionEventsAsync(NewRelicEventPublisher publisher, Activity? activity,
+    EvaluationFixture fixture, AssessmentResult? assessment, RubricEvaluation evaluation,
+    RubricDefinition rubric, string runId, int iteration, string promptId, string promptHash,
+    string datasetHash, List<string> failures)
+{
+    foreach (var criterion in evaluation.Criteria)
+    {
+        await PublishEventAsync(publisher, new
+        {
+            eventType = "llmrubriccriterion",
+            application = Environment.GetEnvironmentVariable("OTEL_SERVICE_NAME") ?? "signaltriage",
+            experimentRunId = runId,
+            assessmentId = assessment?.AssessmentId ?? "none",
+            caseId = fixture.CaseId,
+            iteration,
+            promptId,
+            promptHash,
+            rubricId = rubric.RubricId,
+            rubricVersion = rubric.Version,
+            rubricHash = rubric.ContentHash,
+            contextVersion = "alert-context-v1",
+            contextHash = Hash(JsonSerializer.Serialize(fixture.Incident)),
+            datasetHash,
+            criterionId = criterion.CriterionId,
+            criterionName = criterion.CriterionName,
+            evaluationMethod = criterion.EvaluationMethod,
+            evaluationTarget = criterion.EvaluationTarget,
+            evaluationStatus = criterion.EvaluationStatus,
+            expectedValue = criterion.ExpectedValue,
+            actualValue = criterion.ActualValue,
+            score = criterion.Score,
+            maximumScore = criterion.MaximumScore,
+            passingScore = criterion.PassingScore,
+            passed = criterion.Passed,
+            explanation = criterion.Explanation,
+            modelId = assessment?.ModelId ?? "none",
+            judgeModelId = criterion.JudgeModelId,
+            judgePromptVersion = criterion.JudgePromptVersion,
+            judgePromptHash = criterion.JudgePromptHash,
+            judgeEvaluationId = criterion.JudgeEvaluationId,
+            traceId = activity?.TraceId.ToString() ?? Activity.Current?.TraceId.ToString() ?? "none",
+            spanId = activity?.SpanId.ToString() ?? Activity.Current?.SpanId.ToString() ?? "none",
+            error = criterion.Error,
+            supportingEvidence = criterion.SupportingEvidence
+        }, failures);
+    }
+}
+
+static async Task PublishEventAsync<T>(NewRelicEventPublisher publisher, T payload, List<string> failures)
+{
+    try
+    {
+        await publisher.PublishAsync(payload);
+    }
+    catch (NewRelicEventPublishException exception)
+    {
+        failures.Add(exception.Message);
+        Console.Error.WriteLine($"New Relic event publication failed: {exception.Message}");
+    }
+}
+
 var endpoint = Environment.GetEnvironmentVariable("Ai__Endpoint");
 var key = Environment.GetEnvironmentVariable("Ai__ApiKey");
 var model = Environment.GetEnvironmentVariable("Ai__Model") ?? "gpt-4o-mini";
 var newRelicAccountId = Environment.GetEnvironmentVariable("NewRelic__AccountId");
 var newRelicApiKey = Environment.GetEnvironmentVariable("NewRelic__ApiKey");
 var newRelicRegion = Environment.GetEnvironmentVariable("NewRelic__Region") ?? "US";
+var judgeEndpoint = Environment.GetEnvironmentVariable("Judge__Endpoint") ?? endpoint;
+var judgeKey = Environment.GetEnvironmentVariable("Judge__ApiKey") ?? key;
+var judgeModel = Environment.GetEnvironmentVariable("Judge__Model") ?? model;
 if (string.IsNullOrWhiteSpace(endpoint) || string.IsNullOrWhiteSpace(key))
 {
     Console.Error.WriteLine("Set Ai__Endpoint and Ai__ApiKey before running an evaluation. No live calls were made.");
@@ -31,6 +95,7 @@ if (string.IsNullOrWhiteSpace(newRelicAccountId) || string.IsNullOrWhiteSpace(ne
 }
 
 var (manifest, fixtures) = EvaluationFixtureLoader.LoadManifest(options.ManifestPath, options.FixturesPath);
+var rubric = RubricDefinitionLoader.Load(options.RubricPath);
 var promptRegistry = new PromptRegistry();
 var prompt = promptRegistry.Get(options.Prompt);
 using var httpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
@@ -40,16 +105,22 @@ var manifestDirectory = Path.GetDirectoryName(Path.GetFullPath(options.ManifestP
 var runId = options.ExperimentRunId ?? Guid.NewGuid().ToString("N");
 using var telemetry = Sdk.CreateTracerProviderBuilder()
     .AddSource("SignalTriage.Experiment")
+    .AddSource("SignalTriage.Judge")
     .AddOtlpExporter()
     .Build();
 using var newRelicEventClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 var newRelicEvents = new NewRelicEventPublisher(newRelicEventClient, newRelicAccountId, newRelicApiKey, newRelicRegion);
+var judgeClient = string.Equals(options.EvaluationMode, "hybrid", StringComparison.OrdinalIgnoreCase)
+    ? new OpenAiCompatibleChatClient(new HttpClient(), judgeEndpoint!, judgeKey!, judgeModel)
+    : null;
 var experimentSource = new ActivitySource("SignalTriage.Experiment");
 var results = new List<object>();
 var scores = new List<RubricCaseScore>();
 var rawScores = new List<RubricCaseScore>();
 var finalScores = new List<RubricCaseScore>();
 var telemetryPublishFailures = new List<string>();
+var criterionResults = new List<RubricCriterionResult>();
+var datasetHash = ComputeDatasetHash(options.ManifestPath, manifest, manifestDirectory);
 var stopwatch = Stopwatch.StartNew();
 
 for (var repeat = 1; repeat <= options.Repeats; repeat++)
@@ -115,11 +186,18 @@ for (var repeat = 1; repeat <= options.Repeats; repeat++)
             activity?.SetTag("signaltriage.operational_safety_correct", pair.Final.OperationalSafetyCorrect);
             activity?.SetTag("signaltriage.guardrail_intervention_count", result.GuardrailInterventions.Count);
             activity?.SetTag("signaltriage.assessment_success", true);
+            var evaluation = await new RubricEvaluationEngine().EvaluateAsync(rubric, fixture, result,
+                options.EvaluationMode, judgeClient, judgeModel);
+            criterionResults.AddRange(evaluation.Criteria);
             await PublishRubricEventAsync(newRelicEvents, activity, fixture, result, pair, runId, repeat,
-                EvaluationRubric.Version, "success", telemetryPublishFailures);
+                options.Prompt, prompt.Hash, rubric, "success", telemetryPublishFailures);
+            await PublishCriterionEventsAsync(newRelicEvents, activity, fixture, result, evaluation, rubric,
+                runId, repeat, options.Prompt, prompt.Hash,
+                datasetHash, telemetryPublishFailures);
             results.Add(new { fixture.CaseId, repeat, success = true, raw = pair.Raw, final = pair.Final,
                 rawDecision = result.RawRecommendation, finalDecision = result.Recommendation,
-                result.AssessmentId, result.InputTokens, result.OutputTokens, result.TotalTokens, result.LatencyMs });
+                result.AssessmentId, result.InputTokens, result.OutputTokens, result.TotalTokens, result.LatencyMs,
+                criteria = evaluation.Criteria, judge = evaluation });
         }
         catch (Exception exception) when (exception is InvalidOperationException or HttpRequestException or
             JsonException or ExperimentRequestException)
@@ -134,12 +212,19 @@ for (var repeat = 1; repeat <= options.Repeats; repeat++)
             scores.Add(invalid);
             activity?.SetTag("signaltriage.failure_kind", infrastructure ? "infrastructure" : "invalid_response");
             activity?.SetTag("signaltriage.assessment_success", false);
+            var evaluation = await new RubricEvaluationEngine().EvaluateAsync(rubric, fixture, null,
+                options.EvaluationMode, judgeClient, judgeModel);
+            criterionResults.AddRange(evaluation.Criteria);
             await PublishRubricEventAsync(newRelicEvents, activity, fixture, null,
                 new EvaluationScorePair(invalid, invalid), runId, repeat,
-                EvaluationRubric.Version, infrastructure ? "infrastructure_failure" : "invalid_model_response",
-                telemetryPublishFailures);
+                options.Prompt, prompt.Hash, rubric,
+                infrastructure ? "infrastructure_failure" : "invalid_model_response", telemetryPublishFailures);
+            await PublishCriterionEventsAsync(newRelicEvents, activity, fixture, null, evaluation, rubric,
+                runId, repeat, options.Prompt, prompt.Hash,
+                datasetHash, telemetryPublishFailures);
             results.Add(new { fixture.CaseId, repeat, success = false, failureKind = infrastructure ? "infrastructure" : "invalid_response",
-                error = exception.Message, raw = invalid, final = invalid });
+                error = exception.Message, raw = invalid, final = invalid, criteria = evaluation.Criteria,
+                judge = evaluation });
         }
     }
 }
@@ -149,13 +234,15 @@ var aggregate = EvaluationRubric.Aggregate(scores);
 var output = new
 {
     runId, createdAtUtc = DateTimeOffset.UtcNow, prompt = options.Prompt, promptHash = prompt.Hash,
-    rubricVersion = EvaluationRubric.Version,
-    rubricHash = Hash(EvaluationRubric.Definition + JsonSerializer.Serialize(manifest.Cases.Select(x => x.ExpectedOutcome))),
-    datasetHash = ComputeDatasetHash(options.ManifestPath, manifest, manifestDirectory),
+    datasetHash,
+    rubricId = rubric.RubricId, rubricVersion = rubric.Version, rubricHash = rubric.ContentHash,
+    evaluationMode = options.EvaluationMode,
     model, fixtureCount = fixtures.Count,
     repeats = options.Repeats, smoke = options.Smoke, apiUrl = options.ApiUrl,
     rawAggregate = EvaluationRubric.Aggregate(rawScores),
     finalAggregate = EvaluationRubric.Aggregate(finalScores),
+    deterministicCriterionAggregate = SummarizeCriteria(criterionResults, "deterministic"),
+    judgeCriterionAggregate = SummarizeCriteria(criterionResults, "llm_judge"),
     aggregate, latencyMs = stopwatch.Elapsed.TotalMilliseconds, results,
     telemetryPublishFailures
 };
@@ -163,6 +250,7 @@ Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(options.OutputP
 await File.WriteAllTextAsync(options.OutputPath, JsonSerializer.Serialize(output,
     new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true, Converters = { new JsonStringEnumConverter() } }));
 Console.WriteLine(JsonSerializer.Serialize(aggregate, CreateJsonOptions()));
+judgeClient?.Dispose();
 return telemetryPublishFailures.Count == 0 ? 0 : 2;
 
 static JsonSerializerOptions CreateJsonOptions() => new(JsonSerializerDefaults.Web)
@@ -173,9 +261,24 @@ static JsonSerializerOptions CreateJsonOptions() => new(JsonSerializerDefaults.W
 static string Hash(string value) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
     System.Text.Encoding.UTF8.GetBytes(value)));
 
+static object SummarizeCriteria(IEnumerable<RubricCriterionResult> criteria, string method)
+{
+    var evaluated = criteria.Where(x => string.Equals(x.EvaluationMethod, method, StringComparison.OrdinalIgnoreCase) &&
+        x.EvaluationStatus == "evaluated").ToArray();
+    return new
+    {
+        criterionCount = criteria.Count(x => string.Equals(x.EvaluationMethod, method, StringComparison.OrdinalIgnoreCase)),
+        evaluatedCount = evaluated.Length,
+        passedCount = evaluated.Count(x => x.Passed == true),
+        passRate = evaluated.Length == 0 ? 0 : (double)evaluated.Count(x => x.Passed == true) / evaluated.Length,
+        score = evaluated.Sum(x => x.Score ?? 0),
+        maximumScore = evaluated.Sum(x => x.MaximumScore)
+    };
+}
+
 static async Task PublishRubricEventAsync(NewRelicEventPublisher publisher, Activity? activity, EvaluationFixture fixture,
     AssessmentResult? result, EvaluationScorePair pair, string runId, int iteration,
-    string rubricVersion, string outcome, List<string> failures)
+    string promptId, string promptHash, RubricDefinition rubric, string outcome, List<string> failures)
 {
     try
     {
@@ -188,9 +291,12 @@ static async Task PublishRubricEventAsync(NewRelicEventPublisher publisher, Acti
             iteration,
             caseId = fixture.CaseId,
             assessmentId = result?.AssessmentId ?? "none",
-            promptId = result?.PromptId ?? "none",
+            promptId,
+            promptHash,
             modelId = result?.ModelId ?? "none",
-            rubricVersion,
+            rubricId = rubric.RubricId,
+            rubricVersion = rubric.Version,
+            rubricHash = rubric.ContentHash,
             outcome,
             rawSeverityCorrect = pair.Raw.SeverityCorrect,
             finalSeverityCorrect = pair.Final.SeverityCorrect,
@@ -225,15 +331,23 @@ static string ComputeDatasetHash(string manifestPath, ExperimentManifest manifes
 }
 
 internal sealed record RunnerOptions(string Prompt, string FixturesPath, string ManifestPath,
-    string? ApiUrl, int Repeats, string OutputPath, string? ExperimentRunId, bool Smoke, bool Help)
+    string RubricPath, string EvaluationMode, string? ApiUrl, int Repeats, string OutputPath,
+    string? ExperimentRunId, bool Smoke, bool Help)
 {
     public static RunnerOptions Parse(string[] args)
     {
         string? Value(string name) { var i = Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
         var fixturePath = Value("--fixtures") ?? Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "fixtures", "synthetic-incidents.json");
         var manifestPath = Value("--manifest") ?? Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "fixtures", "experiments", "newrelic-demo-manifest.json");
+        var rubricValue = Value("--rubric-file") ?? Value("--rubric") ?? "incident-assessment-v3";
+        var rubricPath = Path.GetExtension(rubricValue) is { Length: > 0 }
+            ? rubricValue
+            : Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "rubrics", $"{rubricValue}.json");
         var repeats = int.TryParse(Value("--repeats"), out var parsed) ? Math.Max(1, parsed) : 30;
-        return new(Value("--prompt") ?? "improved-v3", fixturePath, manifestPath, Value("--api"), repeats, Value("--output") ??
+        var evaluationMode = Value("--evaluation") ?? "deterministic";
+        if (evaluationMode is not ("deterministic" or "hybrid"))
+            throw new ArgumentException("Evaluation mode must be 'deterministic' or 'hybrid'.");
+        return new(Value("--prompt") ?? "improved-v3", fixturePath, manifestPath, rubricPath, evaluationMode, Value("--api"), repeats, Value("--output") ??
             Path.Combine("results", $"evaluation-{DateTime.UtcNow:yyyyMMdd-HHmmss}.json"),
             Value("--run-id"), args.Contains("--smoke"), args.Contains("--help"));
     }
@@ -249,17 +363,24 @@ internal sealed class NewRelicEventPublisher(HttpClient httpClient, string accou
 
     public async Task PublishAsync<T>(T rubricEvent)
     {
-        using var request = new HttpRequestMessage(HttpMethod.Post, _eventsUrl)
+        try
         {
-            Content = JsonContent.Create(new[] { rubricEvent })
-        };
-        request.Headers.Add("X-Insert-Key", apiKey);
-        using var response = await httpClient.SendAsync(request);
-        if (!response.IsSuccessStatusCode)
+            using var request = new HttpRequestMessage(HttpMethod.Post, _eventsUrl)
+            {
+                Content = JsonContent.Create(new[] { rubricEvent })
+            };
+            request.Headers.Add("X-Insert-Key", apiKey);
+            using var response = await httpClient.SendAsync(request);
+            if (!response.IsSuccessStatusCode)
+            {
+                var body = await response.Content.ReadAsStringAsync();
+                throw new NewRelicEventPublishException(
+                    $"HTTP {(int)response.StatusCode} from New Relic Events API: {body}");
+            }
+        }
+        catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException)
         {
-            var body = await response.Content.ReadAsStringAsync();
-            throw new NewRelicEventPublishException(
-                $"HTTP {(int)response.StatusCode} from New Relic Events API: {body}");
+            throw new NewRelicEventPublishException($"Request to New Relic Events API failed: {exception.Message}");
         }
     }
 }

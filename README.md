@@ -225,12 +225,37 @@ dotnet run --project SignalTriage.Runner -- --api http://localhost:5000 --smoke 
 
 Reports include dataset/rubric hashes, run/case identifiers, prompt hashes,
 actual response model IDs, raw and final decisions, independent advisory
-severity/team/safety scores, denominators, latency, and per-request failures
-without aborting the whole run. Evaluation spans are exported through the
-existing OTLP configuration and correlate run ID, assessment ID, iteration,
-prompt, model, and rubric without exporting payloads. When the provider reports
-usage, reports include token observations; otherwise usage remains null. Live
-runs are explicit and are never part of build or test commands.
+severity/team/safety scores, criterion results, denominators, latency, and
+per-request failures without aborting the whole run. Evaluation spans are
+exported through the existing OTLP configuration and correlate run ID,
+assessment ID, iteration, prompt, model, and rubric without exporting payloads.
+When the provider reports usage, reports include token observations; otherwise
+usage remains null. Live runs are explicit and are never part of build or test
+commands.
+
+Rubrics are loaded from `rubrics/` and can be selected without recompiling:
+
+```powershell
+dotnet run --project SignalTriage.Runner -- `
+  --prompt baseline-v3 `
+  --rubric incident-assessment-v3 `
+  --evaluation deterministic `
+  --repeats 1
+```
+
+Use `--evaluation hybrid` to run the semantic criteria through the independently
+configured judge gateway. `Judge__Endpoint`, `Judge__ApiKey`, and
+`Judge__Model` are supported; each falls back to the corresponding `Ai__`
+setting when absent. A hybrid smoke run is:
+
+```powershell
+dotnet run --project SignalTriage.Runner -- `
+  --prompt baseline-v3 `
+  --rubric incident-assessment-v3 `
+  --evaluation hybrid `
+  --smoke `
+  --repeats 1
+```
 
 Each rubric evaluation is published as a New Relic custom event with
 `eventType=llmrubrictest` through the New Relic Events API. The event includes
@@ -249,3 +274,33 @@ The runner requires `NewRelic__AccountId` and `NewRelic__ApiKey`. The setup
 script persists the account ID as a user variable. Evaluation traces continue
 to use OTLP; rubric events use the Events API so `eventType` becomes the
 custom event type rather than a field on a generic `Log` record.
+
+Each criterion evaluation is also published as `llmrubriccriterion`, including
+its expected and actual values, score, threshold, status, explanation,
+evaluation method and target, rubric hashes, correlation IDs, and judge
+metadata when applicable. Judge latency and token usage are recorded once on
+the `SignalTriage.Judge` span for a batch; criterion events share its
+`judgeEvaluationId` and do not duplicate usage.
+
+Example queries:
+
+```sql
+FROM llmrubriccriterion
+SELECT percentage(count(*), WHERE passed = true)
+FACET criterionId
+SINCE 30 minutes ago
+```
+
+```sql
+FROM llmrubriccriterion
+SELECT percentage(count(*), WHERE passed = true)
+FACET promptId, criterionId, evaluationMethod
+SINCE 30 minutes ago
+```
+
+```sql
+FROM llmrubriccriterion
+SELECT *
+WHERE evaluationStatus IN ('evaluator_failure', 'not_evaluated')
+SINCE 30 minutes ago
+```

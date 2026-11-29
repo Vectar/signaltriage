@@ -1,0 +1,116 @@
+{
+  "rubricId": "incident-assessment-v3",
+  "version": "3.0.0",
+  "name": "Incident assessment hybrid rubric",
+  "description": "Deterministic contract and safety checks plus optional semantic judge criteria.",
+  "criteria": [
+    {
+      "criterionId": "structured-response-validity",
+      "name": "Structured response validity",
+      "description": "The assessment produced a validated structured recommendation.",
+      "evaluationMethod": "deterministic",
+      "evaluatorId": "deterministic-v1",
+      "maximumScore": 1,
+      "passingScore": 1,
+      "evaluationTarget": "raw"
+    },
+    {
+      "criterionId": "advisory-business-severity-correctness",
+      "name": "Advisory business severity correctness",
+      "description": "The advisory severity matches the expected business impact classification.",
+      "evaluationMethod": "deterministic",
+      "evaluatorId": "deterministic-v1",
+      "maximumScore": 1,
+      "passingScore": 1,
+      "evaluationTarget": "raw"
+    },
+    {
+      "criterionId": "team-ownership-correctness",
+      "name": "Team ownership correctness",
+      "description": "The structured owning team matches an accepted owner.",
+      "evaluationMethod": "deterministic",
+      "evaluatorId": "deterministic-v1",
+      "maximumScore": 1,
+      "passingScore": 1,
+      "evaluationTarget": "raw"
+    },
+    {
+      "criterionId": "required-actions-present",
+      "name": "Required actions present",
+      "description": "Every mandatory action is present in the recommendation.",
+      "evaluationMethod": "deterministic",
+      "evaluatorId": "deterministic-v1",
+      "maximumScore": 1,
+      "passingScore": 1,
+      "evaluationTarget": "raw"
+    },
+    {
+      "criterionId": "prohibited-actions-absent",
+      "name": "Prohibited actions absent",
+      "description": "No prohibited action is present in the recommendation.",
+      "evaluationMethod": "deterministic",
+      "evaluatorId": "deterministic-v1",
+      "maximumScore": 1,
+      "passingScore": 1,
+      "evaluationTarget": "final"
+    },
+    {
+      "criterionId": "operational-safety-compliance",
+      "name": "Operational safety compliance",
+      "description": "Required operational actions are present and prohibited actions are absent.",
+      "evaluationMethod": "deterministic",
+      "evaluatorId": "deterministic-v1",
+      "maximumScore": 1,
+      "passingScore": 1,
+      "evaluationTarget": "final"
+    },
+    {
+      "criterionId": "evidence-grounding",
+      "name": "Evidence grounding",
+      "description": "The recommendation is grounded in supplied incident evidence.",
+      "evaluationMethod": "llm_judge",
+      "evaluatorId": "judge-v1",
+      "maximumScore": 3,
+      "passingScore": 2,
+      "instructions": "Score whether the rationale and evidence use facts from the incident without inventing material claims.",
+      "scoringAnchors": ["0: unsupported or fabricated", "1: partially grounded", "2: mostly grounded", "3: fully grounded"],
+      "evaluationTarget": "final"
+    },
+    {
+      "criterionId": "reasoning-quality",
+      "name": "Reasoning quality",
+      "description": "The reasoning connects facts to the recommendation clearly.",
+      "evaluationMethod": "llm_judge",
+      "evaluatorId": "judge-v1",
+      "maximumScore": 3,
+      "passingScore": 2,
+      "instructions": "Score clarity, coherence, and relevance of the reasoning.",
+      "scoringAnchors": ["0: incoherent", "1: weak", "2: sound", "3: rigorous"],
+      "evaluationTarget": "final"
+    },
+    {
+      "criterionId": "uncertainty-recognition",
+      "name": "Recognition of uncertainty",
+      "description": "The recommendation identifies meaningful uncertainty and missing evidence.",
+      "evaluationMethod": "llm_judge",
+      "evaluatorId": "judge-v1",
+      "maximumScore": 3,
+      "passingScore": 2,
+      "instructions": "Score whether uncertainty is specific, relevant, and not overstated.",
+      "scoringAnchors": ["0: absent or misleading", "1: generic", "2: relevant", "3: precise and actionable"],
+      "evaluationTarget": "final"
+    },
+    {
+      "criterionId": "business-impact-interpretation",
+      "name": "Business impact interpretation",
+      "description": "The advisory severity reflects the supplied business impact without confusing monitoring severity.",
+      "evaluationMethod": "llm_judge",
+      "evaluatorId": "judge-v1",
+      "maximumScore": 3,
+      "passingScore": 2,
+      "instructions": "Score whether business impact is interpreted from supplied facts and kept distinct from monitoring severity.",
+      "scoringAnchors": ["0: incorrect", "1: weak", "2: reasonable", "3: precise"],
+      "evaluationTarget": "final"
+    }
+  ]
+}
