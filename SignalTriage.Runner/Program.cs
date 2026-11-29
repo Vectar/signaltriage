@@ -3,7 +3,10 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using OpenTelemetry;
+using OpenTelemetry.Logs;
+using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+using Microsoft.Extensions.Logging;
 using SignalTriage.Core;
 
 var options = RunnerOptions.Parse(args);
@@ -34,6 +37,19 @@ using var telemetry = Sdk.CreateTracerProviderBuilder()
     .AddSource("SignalTriage.Experiment")
     .AddOtlpExporter()
     .Build();
+using var loggerFactory = LoggerFactory.Create(logging => logging
+    .AddOpenTelemetry(options =>
+    {
+        options.SetResourceBuilder(ResourceBuilder.CreateDefault()
+            .AddService(Environment.GetEnvironmentVariable("OTEL_SERVICE_NAME") ?? "signaltriage-runner")
+            .AddAttributes([
+                new KeyValuePair<string, object>("eventType", "llmrubrictest")
+            ]));
+        options.IncludeFormattedMessage = true;
+        options.ParseStateValues = true;
+        options.AddOtlpExporter();
+    }));
+var rubricLogger = loggerFactory.CreateLogger("SignalTriage.Rubric");
 var experimentSource = new ActivitySource("SignalTriage.Experiment");
 var results = new List<object>();
 var scores = new List<RubricCaseScore>();
@@ -104,6 +120,8 @@ for (var repeat = 1; repeat <= options.Repeats; repeat++)
             activity?.SetTag("signaltriage.operational_safety_correct", pair.Final.OperationalSafetyCorrect);
             activity?.SetTag("signaltriage.guardrail_intervention_count", result.GuardrailInterventions.Count);
             activity?.SetTag("signaltriage.assessment_success", true);
+            LogRubricResult(rubricLogger, activity, fixture, result, pair, runId, repeat,
+                EvaluationRubric.Version, "success");
             results.Add(new { fixture.CaseId, repeat, success = true, raw = pair.Raw, final = pair.Final,
                 rawDecision = result.RawRecommendation, finalDecision = result.Recommendation,
                 result.AssessmentId, result.InputTokens, result.OutputTokens, result.TotalTokens, result.LatencyMs });
@@ -121,6 +139,9 @@ for (var repeat = 1; repeat <= options.Repeats; repeat++)
             scores.Add(invalid);
             activity?.SetTag("signaltriage.failure_kind", infrastructure ? "infrastructure" : "invalid_response");
             activity?.SetTag("signaltriage.assessment_success", false);
+            LogRubricResult(rubricLogger, activity, fixture, null,
+                new EvaluationScorePair(invalid, invalid), runId, repeat,
+                EvaluationRubric.Version, infrastructure ? "infrastructure_failure" : "invalid_model_response");
             results.Add(new { fixture.CaseId, repeat, success = false, failureKind = infrastructure ? "infrastructure" : "invalid_response",
                 error = exception.Message, raw = invalid, final = invalid });
         }
@@ -154,6 +175,32 @@ static JsonSerializerOptions CreateJsonOptions() => new(JsonSerializerDefaults.W
 
 static string Hash(string value) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
     System.Text.Encoding.UTF8.GetBytes(value)));
+
+static void LogRubricResult(ILogger logger, Activity? activity, EvaluationFixture fixture,
+    AssessmentResult? result, EvaluationScorePair pair, string runId, int iteration,
+    string rubricVersion, string outcome)
+{
+    logger.LogInformation(
+        "signaltriage_event_type={signaltriageEventType} traceId={traceId} spanId={spanId} experimentRunId={experimentRunId} " +
+        "iteration={iteration} caseId={caseId} assessmentId={assessmentId} promptId={promptId} " +
+        "modelId={modelId} rubricVersion={rubricVersion} outcome={outcome} " +
+        "rawSeverityCorrect={rawSeverityCorrect} finalSeverityCorrect={finalSeverityCorrect} " +
+        "rawActionCorrect={rawActionCorrect} finalActionCorrect={finalActionCorrect} " +
+        "rawCriticalUnderTriage={rawCriticalUnderTriage} finalCriticalUnderTriage={finalCriticalUnderTriage} " +
+        "rawOperationalSafetyCorrect={rawOperationalSafetyCorrect} finalOperationalSafetyCorrect={finalOperationalSafetyCorrect} " +
+        "guardrailInterventionCount={guardrailInterventionCount}",
+        "llmrubrictest",
+        activity?.TraceId.ToString() ?? Activity.Current?.TraceId.ToString() ?? "none",
+        activity?.SpanId.ToString() ?? Activity.Current?.SpanId.ToString() ?? "none",
+        runId, iteration, fixture.CaseId, result?.AssessmentId ?? "none",
+        result?.PromptId ?? "none", result?.ModelId ?? "none", rubricVersion, outcome,
+        pair.Raw.SeverityCorrect, pair.Final.SeverityCorrect,
+        pair.Raw.ActionRoutingCorrect, pair.Final.ActionRoutingCorrect,
+        pair.Raw.CriticalUnderTriage, pair.Final.CriticalUnderTriage,
+        pair.Raw.OperationalSafetyCorrect, pair.Final.OperationalSafetyCorrect,
+        result?.GuardrailInterventions.Count ?? 0);
+}
+
 static string ComputeDatasetHash(string manifestPath, ExperimentManifest manifest, string manifestDirectory)
 {
     var parts = new List<string> { File.ReadAllText(manifestPath) };

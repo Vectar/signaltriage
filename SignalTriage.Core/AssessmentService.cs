@@ -47,6 +47,9 @@ public sealed class AssessmentService(
         activity?.SetTag("signaltriage.prompt_id", prompt.Id);
         activity?.SetTag("signaltriage.original_severity", incident.AlertSeverity.ToString());
         activity?.SetTag("gen_ai.system", "OpenAI-compatible");
+        activity?.SetTag("signaltriage.demo_content_capture", true);
+        activity?.SetTag("signaltriage.prompt_content", prompt.Content);
+        activity?.SetTag("signaltriage.assessment_context", input);
         var stopwatch = Stopwatch.StartNew();
         await WriteAuditAsync(new(
             Event: "assessment.started", TimestampUtc: DateTimeOffset.UtcNow,
@@ -75,6 +78,7 @@ public sealed class AssessmentService(
                 Input: incident, RawModelOutput: response.Text, AlertSourceProvider: incident.AlertProvider,
                 ExternalAlertId: incident.Id, NormalizationOutcome: incident.AlertProvider is null ? null : "succeeded",
                 EnrichmentOutcome: "succeeded"), cancellationToken);
+            activity?.SetTag("signaltriage.model_response", response.Text);
 
             AssessmentRecommendation recommendation;
             try

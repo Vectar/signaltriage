@@ -186,10 +186,14 @@ metrics are `signaltriage.assessments.total` with an `outcome` dimension and
 `signaltriage.assessment.duration` in milliseconds. Assessment spans use the
 `SignalTriage.Assessment` source and include provider, external alert ID,
 normalization/enrichment outcomes, incident ID, prompt ID, original severity,
-and guardrail status. Prompt and completion content is not put in
-telemetry, and API keys are not added to spans, metrics, or logs. Run the app
-with the configured variables, make an assessment, and verify the OTLP data in
-the selected New Relic account before claiming telemetry arrived.
+and guardrail status. For this educational demo, assessment spans also include
+the prompt text, serialized assessment context, and raw model response so the
+full AI interaction can be reviewed in New Relic. API keys are not added to
+spans, metrics, or logs. Do not send real customer data through this demo
+configuration; a production deployment should scrub or disable content-bearing
+telemetry before export. Run the app with the configured variables, make an
+assessment, and verify the OTLP data in the selected New Relic account before
+claiming telemetry arrived.
 
 ## Independent batch runner
 
@@ -225,3 +229,14 @@ existing OTLP configuration and correlate run ID, assessment ID, iteration,
 prompt, model, and rubric without exporting payloads. When the provider reports
 usage, reports include token observations; otherwise usage remains null. Live
 runs are explicit and are never part of build or test commands.
+
+Each rubric evaluation also emits an OpenTelemetry log whose OTLP resource has
+`eventType=llmrubrictest`, following New Relic's OpenTelemetry custom-event
+pattern. The record also includes a namespaced `signaltriage_event_type`
+attribute for filtering if the backend stores resource attributes separately.
+The log includes the evaluation span trace ID, span
+ID, assessment ID, run/iteration, model and prompt identifiers, raw/final
+severity and action scores, critical under-triage, operational safety, and
+guardrail intervention count. It does not include alert payloads or model
+content. Query it with `FROM Log WHERE signaltriage_event_type =
+'llmrubrictest'` or inspect the resource-level `eventType` field in New Relic.
