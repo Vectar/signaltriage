@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.Extensions.AI;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
@@ -14,6 +15,14 @@ builder.Services.AddHttpClient();
 builder.Services.AddSingleton<IAssessmentAuditLog>(_ =>
     new JsonlAssessmentAuditLog(builder.Configuration["Audit:Path"] ??
         Path.Combine(builder.Environment.ContentRootPath, "..", "results", "assessment-audit.jsonl")));
+builder.Services.AddSingleton<JsonlWebhookAuditLog>(_ =>
+    new JsonlWebhookAuditLog(builder.Configuration["WebhookAudit:Path"] ??
+        Path.Combine(builder.Environment.ContentRootPath, "..", "results", "webhook-audit.jsonl")));
+builder.Services.AddSingleton<NewRelicAlertNormalizer>();
+builder.Services.AddSingleton<GenericAlertNormalizer>();
+builder.Services.AddSingleton<IAlertContextProvider>(_ =>
+    new JsonAlertContextProvider(Path.Combine(builder.Environment.ContentRootPath, "..",
+        "fixtures", "provider", "alert-context.json")));
 builder.Services.AddOpenTelemetry()
     .ConfigureResource(resource => resource.AddService(builder.Configuration["OTEL_SERVICE_NAME"] ?? "signaltriage"))
     .WithTracing(tracing => tracing
@@ -59,6 +68,54 @@ app.MapPost("/incidents/assess", async (IncidentContext incident, HttpContext ht
     }
     catch (InvalidOperationException exception)
     {
+        return Results.UnprocessableEntity(new { error = exception.Message });
+    }
+});
+app.MapPost("/webhooks/{provider}", async (
+    string provider,
+    HttpRequest request,
+    HttpContext httpContext,
+    JsonlWebhookAuditLog webhookAudit,
+    IAlertContextProvider contextProvider,
+    CancellationToken cancellationToken) =>
+{
+    using var reader = new StreamReader(request.Body);
+    var payload = await reader.ReadToEndAsync(cancellationToken);
+    if (string.IsNullOrWhiteSpace(payload))
+        return Results.BadRequest(new { error = "Webhook payload is required." });
+
+    IAlertNormalizer? normalizer = provider.ToLowerInvariant() switch
+    {
+        "newrelic" or "new-relic" => httpContext.RequestServices.GetRequiredService<NewRelicAlertNormalizer>(),
+        "generic" => httpContext.RequestServices.GetRequiredService<GenericAlertNormalizer>(),
+        _ => null
+    };
+    if (normalizer is null)
+        return Results.NotFound(new { error = $"Unsupported alert provider '{provider}'." });
+
+    try
+    {
+        var normalized = normalizer.Normalize(payload);
+        await webhookAudit.WriteAsync(new("alert.normalized", DateTimeOffset.UtcNow,
+            normalized.Provider, normalized.Id, payload, normalized), cancellationToken);
+        var incident = await contextProvider.EnrichAsync(normalized, cancellationToken);
+        var assessor = httpContext.RequestServices.GetService<IIncidentAssessor>();
+        if (assessor is null)
+            return Results.Problem("AI is not configured.", statusCode: StatusCodes.Status503ServiceUnavailable);
+        var result = await assessor.AssessAsync(incident, "improved-v1", cancellationToken,
+            new AssessmentExecutionContext(Guid.NewGuid().ToString("N")));
+        return Results.Ok(new { alert = normalized, enrichment = incident, assessment = result });
+    }
+    catch (JsonException exception)
+    {
+        await webhookAudit.WriteAsync(new("alert.rejected", DateTimeOffset.UtcNow,
+            provider, "unknown", payload, Error: exception.Message), cancellationToken);
+        return Results.BadRequest(new { error = "Webhook payload must be valid JSON." });
+    }
+    catch (FormatException exception)
+    {
+        await webhookAudit.WriteAsync(new("alert.rejected", DateTimeOffset.UtcNow,
+            provider, "unknown", payload, Error: exception.Message), cancellationToken);
         return Results.UnprocessableEntity(new { error = exception.Message });
     }
 });

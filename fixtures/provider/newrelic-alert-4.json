@@ -1,0 +1,1 @@
+{"provider":"newrelic","issue":{"id":"nr-004","issueTitle":"Reports dependency","issueSeverity":"medium","entityName":"reports","description":"Optional dependency is delayed","startedAt":"2026-11-28T12:03:00Z"}}

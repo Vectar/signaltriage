@@ -1,0 +1,1 @@
+{"provider":"newrelic","incidentId":"nr-002","title":"Catalog latency","severity":"warning","serviceName":"catalog","message":"p95 latency is elevated","createdAt":"2026-11-28T12:01:00Z"}

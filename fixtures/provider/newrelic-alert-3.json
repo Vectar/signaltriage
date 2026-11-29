@@ -1,0 +1,1 @@
+{"provider":"newrelic","data":{"issue_id":"nr-003","policyName":"Identity failures","level":"high","applicationName":"identity","incidentMessage":"Authentication failures increased","timestamp":"2026-11-28T12:02:00Z"}}

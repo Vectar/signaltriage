@@ -90,6 +90,48 @@ model recommendation is retained separately from the final recommendation so a
 guardrail cannot mask an unsafe output. A missing key returns HTTP 503; malformed
 model JSON returns HTTP 422.
 
+## Provider-agnostic alert webhooks
+
+Monitoring systems detect problems; SignalTriage interprets their significance.
+The webhook boundary normalizes provider-native payloads before enrichment or AI
+assessment:
+
+```text
+POST /webhooks/newrelic
+POST /webhooks/generic
+```
+
+New Relic payload example:
+
+```powershell
+$payload = Get-Content .\fixtures\provider\newrelic-alert-1.json -Raw
+Invoke-RestMethod http://localhost:5000/webhooks/newrelic -Method Post `
+  -ContentType "application/json" -Body $payload
+```
+
+Generic normalized alert example:
+
+```powershell
+$payload = @{
+  externalAlertId = "generic-demo-01"
+  sourceProvider = "generic"
+  title = "Queue depth"
+  severity = "High"
+  affectedService = "fulfillment"
+  description = "Queue is growing"
+} | ConvertTo-Json
+Invoke-RestMethod http://localhost:5000/webhooks/generic -Method Post `
+  -ContentType "application/json" -Body $payload
+```
+
+Unsupported providers return HTTP 404. Invalid JSON returns HTTP 400, and
+unknown or missing severity values return HTTP 422. Provider-native payloads are
+written only to the local ignored `results/webhook-audit.jsonl`; raw provider
+metadata is not sent to the model. Enrichment is loaded from
+`fixtures/provider/alert-context.json` and operates on the normalized alert.
+The response contains the normalized alert, enriched incident context, and the
+existing AI assessment.
+
 ## Reviewable assessment log
 
 Each assessment appends three JSONL records to
