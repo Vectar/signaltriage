@@ -9,7 +9,6 @@
     <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.0.0" />
     <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
     <PackageReference Include="OpenTelemetry" Version="1.21.0" />
-    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SignalTriage.Core\SignalTriage.Core.csproj" />

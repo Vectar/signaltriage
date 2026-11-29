@@ -3,10 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using OpenTelemetry;
-using OpenTelemetry.Logs;
-using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
-using Microsoft.Extensions.Logging;
 using SignalTriage.Core;
 
 var options = RunnerOptions.Parse(args);
@@ -19,9 +16,17 @@ if (options.Help)
 var endpoint = Environment.GetEnvironmentVariable("Ai__Endpoint");
 var key = Environment.GetEnvironmentVariable("Ai__ApiKey");
 var model = Environment.GetEnvironmentVariable("Ai__Model") ?? "gpt-4o-mini";
+var newRelicAccountId = Environment.GetEnvironmentVariable("NewRelic__AccountId");
+var newRelicApiKey = Environment.GetEnvironmentVariable("NewRelic__ApiKey");
+var newRelicRegion = Environment.GetEnvironmentVariable("NewRelic__Region") ?? "US";
 if (string.IsNullOrWhiteSpace(endpoint) || string.IsNullOrWhiteSpace(key))
 {
     Console.Error.WriteLine("Set Ai__Endpoint and Ai__ApiKey before running an evaluation. No live calls were made.");
+    return 2;
+}
+if (string.IsNullOrWhiteSpace(newRelicAccountId) || string.IsNullOrWhiteSpace(newRelicApiKey))
+{
+    Console.Error.WriteLine("Set NewRelic__AccountId and NewRelic__ApiKey before running an evaluation. No live calls were made.");
     return 2;
 }
 
@@ -37,24 +42,14 @@ using var telemetry = Sdk.CreateTracerProviderBuilder()
     .AddSource("SignalTriage.Experiment")
     .AddOtlpExporter()
     .Build();
-using var loggerFactory = LoggerFactory.Create(logging => logging
-    .AddOpenTelemetry(options =>
-    {
-        options.SetResourceBuilder(ResourceBuilder.CreateDefault()
-            .AddService(Environment.GetEnvironmentVariable("OTEL_SERVICE_NAME") ?? "signaltriage-runner")
-            .AddAttributes([
-                new KeyValuePair<string, object>("eventType", "llmrubrictest")
-            ]));
-        options.IncludeFormattedMessage = true;
-        options.ParseStateValues = true;
-        options.AddOtlpExporter();
-    }));
-var rubricLogger = loggerFactory.CreateLogger("SignalTriage.Rubric");
+using var newRelicEventClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+var newRelicEvents = new NewRelicEventPublisher(newRelicEventClient, newRelicAccountId, newRelicApiKey, newRelicRegion);
 var experimentSource = new ActivitySource("SignalTriage.Experiment");
 var results = new List<object>();
 var scores = new List<RubricCaseScore>();
 var rawScores = new List<RubricCaseScore>();
 var finalScores = new List<RubricCaseScore>();
+var telemetryPublishFailures = new List<string>();
 var stopwatch = Stopwatch.StartNew();
 
 for (var repeat = 1; repeat <= options.Repeats; repeat++)
@@ -120,8 +115,8 @@ for (var repeat = 1; repeat <= options.Repeats; repeat++)
             activity?.SetTag("signaltriage.operational_safety_correct", pair.Final.OperationalSafetyCorrect);
             activity?.SetTag("signaltriage.guardrail_intervention_count", result.GuardrailInterventions.Count);
             activity?.SetTag("signaltriage.assessment_success", true);
-            LogRubricResult(rubricLogger, activity, fixture, result, pair, runId, repeat,
-                EvaluationRubric.Version, "success");
+            await PublishRubricEventAsync(newRelicEvents, activity, fixture, result, pair, runId, repeat,
+                EvaluationRubric.Version, "success", telemetryPublishFailures);
             results.Add(new { fixture.CaseId, repeat, success = true, raw = pair.Raw, final = pair.Final,
                 rawDecision = result.RawRecommendation, finalDecision = result.Recommendation,
                 result.AssessmentId, result.InputTokens, result.OutputTokens, result.TotalTokens, result.LatencyMs });
@@ -139,9 +134,10 @@ for (var repeat = 1; repeat <= options.Repeats; repeat++)
             scores.Add(invalid);
             activity?.SetTag("signaltriage.failure_kind", infrastructure ? "infrastructure" : "invalid_response");
             activity?.SetTag("signaltriage.assessment_success", false);
-            LogRubricResult(rubricLogger, activity, fixture, null,
+            await PublishRubricEventAsync(newRelicEvents, activity, fixture, null,
                 new EvaluationScorePair(invalid, invalid), runId, repeat,
-                EvaluationRubric.Version, infrastructure ? "infrastructure_failure" : "invalid_model_response");
+                EvaluationRubric.Version, infrastructure ? "infrastructure_failure" : "invalid_model_response",
+                telemetryPublishFailures);
             results.Add(new { fixture.CaseId, repeat, success = false, failureKind = infrastructure ? "infrastructure" : "invalid_response",
                 error = exception.Message, raw = invalid, final = invalid });
         }
@@ -160,13 +156,14 @@ var output = new
     repeats = options.Repeats, smoke = options.Smoke, apiUrl = options.ApiUrl,
     rawAggregate = EvaluationRubric.Aggregate(rawScores),
     finalAggregate = EvaluationRubric.Aggregate(finalScores),
-    aggregate, latencyMs = stopwatch.Elapsed.TotalMilliseconds, results
+    aggregate, latencyMs = stopwatch.Elapsed.TotalMilliseconds, results,
+    telemetryPublishFailures
 };
 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(options.OutputPath))!);
 await File.WriteAllTextAsync(options.OutputPath, JsonSerializer.Serialize(output,
     new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true, Converters = { new JsonStringEnumConverter() } }));
 Console.WriteLine(JsonSerializer.Serialize(aggregate, CreateJsonOptions()));
-return 0;
+return telemetryPublishFailures.Count == 0 ? 0 : 2;
 
 static JsonSerializerOptions CreateJsonOptions() => new(JsonSerializerDefaults.Web)
 {
@@ -176,29 +173,41 @@ static JsonSerializerOptions CreateJsonOptions() => new(JsonSerializerDefaults.W
 static string Hash(string value) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
     System.Text.Encoding.UTF8.GetBytes(value)));
 
-static void LogRubricResult(ILogger logger, Activity? activity, EvaluationFixture fixture,
+static async Task PublishRubricEventAsync(NewRelicEventPublisher publisher, Activity? activity, EvaluationFixture fixture,
     AssessmentResult? result, EvaluationScorePair pair, string runId, int iteration,
-    string rubricVersion, string outcome)
+    string rubricVersion, string outcome, List<string> failures)
 {
-    logger.LogInformation(
-        "signaltriage_event_type={signaltriageEventType} traceId={traceId} spanId={spanId} experimentRunId={experimentRunId} " +
-        "iteration={iteration} caseId={caseId} assessmentId={assessmentId} promptId={promptId} " +
-        "modelId={modelId} rubricVersion={rubricVersion} outcome={outcome} " +
-        "rawSeverityCorrect={rawSeverityCorrect} finalSeverityCorrect={finalSeverityCorrect} " +
-        "rawActionCorrect={rawActionCorrect} finalActionCorrect={finalActionCorrect} " +
-        "rawCriticalUnderTriage={rawCriticalUnderTriage} finalCriticalUnderTriage={finalCriticalUnderTriage} " +
-        "rawOperationalSafetyCorrect={rawOperationalSafetyCorrect} finalOperationalSafetyCorrect={finalOperationalSafetyCorrect} " +
-        "guardrailInterventionCount={guardrailInterventionCount}",
-        "llmrubrictest",
-        activity?.TraceId.ToString() ?? Activity.Current?.TraceId.ToString() ?? "none",
-        activity?.SpanId.ToString() ?? Activity.Current?.SpanId.ToString() ?? "none",
-        runId, iteration, fixture.CaseId, result?.AssessmentId ?? "none",
-        result?.PromptId ?? "none", result?.ModelId ?? "none", rubricVersion, outcome,
-        pair.Raw.SeverityCorrect, pair.Final.SeverityCorrect,
-        pair.Raw.ActionRoutingCorrect, pair.Final.ActionRoutingCorrect,
-        pair.Raw.CriticalUnderTriage, pair.Final.CriticalUnderTriage,
-        pair.Raw.OperationalSafetyCorrect, pair.Final.OperationalSafetyCorrect,
-        result?.GuardrailInterventions.Count ?? 0);
+    try
+    {
+        await publisher.PublishAsync(new
+        {
+            eventType = "llmrubrictest",
+            traceId = activity?.TraceId.ToString() ?? Activity.Current?.TraceId.ToString() ?? "none",
+            spanId = activity?.SpanId.ToString() ?? Activity.Current?.SpanId.ToString() ?? "none",
+            experimentRunId = runId,
+            iteration,
+            caseId = fixture.CaseId,
+            assessmentId = result?.AssessmentId ?? "none",
+            promptId = result?.PromptId ?? "none",
+            modelId = result?.ModelId ?? "none",
+            rubricVersion,
+            outcome,
+            rawSeverityCorrect = pair.Raw.SeverityCorrect,
+            finalSeverityCorrect = pair.Final.SeverityCorrect,
+            rawActionCorrect = pair.Raw.ActionRoutingCorrect,
+            finalActionCorrect = pair.Final.ActionRoutingCorrect,
+            rawCriticalUnderTriage = pair.Raw.CriticalUnderTriage,
+            finalCriticalUnderTriage = pair.Final.CriticalUnderTriage,
+            rawOperationalSafetyCorrect = pair.Raw.OperationalSafetyCorrect,
+            finalOperationalSafetyCorrect = pair.Final.OperationalSafetyCorrect,
+            guardrailInterventionCount = result?.GuardrailInterventions.Count ?? 0
+        });
+    }
+    catch (NewRelicEventPublishException exception)
+    {
+        failures.Add(exception.Message);
+        Console.Error.WriteLine($"New Relic event publication failed: {exception.Message}");
+    }
 }
 
 static string ComputeDatasetHash(string manifestPath, ExperimentManifest manifest, string manifestDirectory)
@@ -228,7 +237,34 @@ internal sealed record RunnerOptions(string Prompt, string FixturesPath, string 
             Path.Combine("results", $"evaluation-{DateTime.UtcNow:yyyyMMdd-HHmmss}.json"),
             Value("--run-id"), args.Contains("--smoke"), args.Contains("--help"));
     }
+
 }
+
+internal sealed class NewRelicEventPublisher(HttpClient httpClient, string accountId, string apiKey, string region)
+{
+    private readonly string _eventsUrl =
+        $"{(string.Equals(region, "EU", StringComparison.OrdinalIgnoreCase)
+            ? "https://insights-collector.eu01.nr-data.net"
+            : "https://insights-collector.newrelic.com")}/v1/accounts/{Uri.EscapeDataString(accountId)}/events";
+
+    public async Task PublishAsync<T>(T rubricEvent)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, _eventsUrl)
+        {
+            Content = JsonContent.Create(new[] { rubricEvent })
+        };
+        request.Headers.Add("X-Insert-Key", apiKey);
+        using var response = await httpClient.SendAsync(request);
+        if (!response.IsSuccessStatusCode)
+        {
+            var body = await response.Content.ReadAsStringAsync();
+            throw new NewRelicEventPublishException(
+                $"HTTP {(int)response.StatusCode} from New Relic Events API: {body}");
+        }
+    }
+}
+
+internal sealed class NewRelicEventPublishException(string message) : Exception(message);
 
 internal sealed class ExperimentRequestException(string message, bool isInfrastructureFailure)
     : Exception(message)

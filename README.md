@@ -20,9 +20,9 @@ dotnet test SignalTriage.Tests\SignalTriage.Tests.csproj
 ## Run the API
 
 An AI-compatible endpoint is opt-in. The interactive setup script asks for the
-endpoint, model, AI key, New Relic region, and New Relic key the first time. It
-saves them as Windows user-scoped environment variables, so subsequent terminals
-and runs reuse them:
+endpoint, model, AI key, New Relic region, New Relic account ID, and New Relic
+key the first time. It saves them as Windows user-scoped environment variables,
+so subsequent terminals and runs reuse them:
 
 ```powershell
 .\Set-SignalTriageEnvironment.ps1
@@ -36,6 +36,7 @@ Use parameters to change non-secret values later:
   -AiEndpoint "https://api.openai.com/v1" `
   -AiModel "gpt-6-luna" `
   -NewRelicRegion "US" `
+  -NewRelicAccountId "8507331" `
   -NewRelicServiceName "signaltriage-demo"
 ```
 
@@ -46,8 +47,9 @@ metrics when these variables are present. Verify delivery in New Relic rather
 than assuming that a configured exporter has been received.
 
 The keys are stored in the Windows user environment under `Ai__ApiKey` and
-`NewRelic__ApiKey`; the script does not print them after entry. The prompt accepts
-pasted values in the VS Code terminal. Remove the keys when no longer needed with:
+`NewRelic__ApiKey`; the account ID is stored under `NewRelic__AccountId`. The
+script does not print secrets after entry. The prompt accepts pasted values in
+the VS Code terminal. Remove the keys when no longer needed with:
 
 ```powershell
 [Environment]::SetEnvironmentVariable("Ai__ApiKey", $null, "User")
@@ -230,13 +232,20 @@ prompt, model, and rubric without exporting payloads. When the provider reports
 usage, reports include token observations; otherwise usage remains null. Live
 runs are explicit and are never part of build or test commands.
 
-Each rubric evaluation also emits an OpenTelemetry log whose OTLP resource has
-`eventType=llmrubrictest`, following New Relic's OpenTelemetry custom-event
-pattern. The record also includes a namespaced `signaltriage_event_type`
-attribute for filtering if the backend stores resource attributes separately.
-The log includes the evaluation span trace ID, span
-ID, assessment ID, run/iteration, model and prompt identifiers, raw/final
-severity and action scores, critical under-triage, operational safety, and
-guardrail intervention count. It does not include alert payloads or model
-content. Query it with `FROM Log WHERE signaltriage_event_type =
-'llmrubrictest'` or inspect the resource-level `eventType` field in New Relic.
+Each rubric evaluation is published as a New Relic custom event with
+`eventType=llmrubrictest` through the New Relic Events API. The event includes
+the evaluation span trace ID, span ID, assessment ID, run/iteration, model and
+prompt identifiers, raw/final severity and action scores, critical
+under-triage, operational safety, and guardrail intervention count. It does
+not include alert payloads or model content. Query it with:
+
+```sql
+FROM llmrubrictest
+SELECT *
+SINCE 30 minutes ago
+```
+
+The runner requires `NewRelic__AccountId` and `NewRelic__ApiKey`. The setup
+script persists the account ID as a user variable. Evaluation traces continue
+to use OTLP; rubric events use the Events API so `eventType` becomes the
+custom event type rather than a field on a generic `Log` record.

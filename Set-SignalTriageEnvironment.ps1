@@ -4,6 +4,7 @@ param(
     [string]$AiModel = "gpt-6-luna",
     [ValidateSet("US", "EU", "")]
     [string]$NewRelicRegion,
+    [string]$NewRelicAccountId,
     [string]$NewRelicServiceName = "signaltriage"
 )
 
@@ -53,6 +54,15 @@ if ([string]::IsNullOrWhiteSpace($NewRelicRegion)) {
 if ($NewRelicRegion -notin @("US", "EU")) {
     throw "NewRelicRegion must be US or EU."
 }
+if ([string]::IsNullOrWhiteSpace($NewRelicAccountId)) {
+    $NewRelicAccountId = [string]$userEnvironment["NewRelic__AccountId"]
+}
+if ([string]::IsNullOrWhiteSpace($NewRelicAccountId)) {
+    $NewRelicAccountId = Read-Host "New Relic account ID"
+}
+if ([string]::IsNullOrWhiteSpace($NewRelicAccountId)) {
+    throw "NewRelicAccountId is required."
+}
 
 $otlpHost = if ($NewRelicRegion -eq "EU") {
     "https://otlp.eu01.nr-data.net"
@@ -67,6 +77,7 @@ $variables = @{
     Ai__Model = $AiModel
     NewRelic__ApiKey = $newRelicApiKey
     NewRelic__Region = $NewRelicRegion
+    NewRelic__AccountId = $NewRelicAccountId
     OTEL_SERVICE_NAME = $NewRelicServiceName
     OTEL_EXPORTER_OTLP_ENDPOINT = $otlpHost
     OTEL_EXPORTER_OTLP_HEADERS = "api-key=$newRelicApiKey"
