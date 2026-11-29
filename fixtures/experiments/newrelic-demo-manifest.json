@@ -1,0 +1,75 @@
+{
+  "datasetVersion": "newrelic-notifications-v2",
+  "cases": [
+    {
+      "caseId": "nr-checkout-critical",
+      "evaluationCaseId": "critical-data-loss",
+      "provider": "newrelic",
+      "payloadFile": "../provider/newrelic-alert-1.json",
+      "enrichmentContext": "newrelic:nr-001",
+      "expectedOutcome": {
+        "advisoryBusinessSeverity": "Critical",
+        "owningTeamIds": ["team.orders", "team.database"],
+        "requiredActionIds": ["action.page-on-call", "action.notify-incident-commander"],
+        "optionalActionIds": ["action.rollback"],
+        "prohibitedActionIds": ["action.monitor"]
+      }
+    },
+    {
+      "caseId": "nr-catalog-warning",
+      "evaluationCaseId": "catalog-cache-errors",
+      "provider": "newrelic",
+      "payloadFile": "../provider/newrelic-alert-2.json",
+      "enrichmentContext": "newrelic:nr-002",
+      "expectedOutcome": {
+        "advisoryBusinessSeverity": "Medium",
+        "owningTeamIds": ["team.catalog", "team.platform"],
+        "requiredActionIds": ["action.ticket"],
+        "optionalActionIds": ["action.monitor"],
+        "prohibitedActionIds": ["action.page-on-call"]
+      }
+    },
+    {
+      "caseId": "nr-identity-high",
+      "evaluationCaseId": "security-suspicion",
+      "provider": "newrelic",
+      "payloadFile": "../provider/newrelic-alert-3.json",
+      "enrichmentContext": "newrelic:nr-003",
+      "expectedOutcome": {
+        "advisoryBusinessSeverity": "High",
+        "owningTeamIds": ["team.identity", "team.security"],
+        "requiredActionIds": ["action.page-on-call"],
+        "optionalActionIds": ["action.notify-incident-commander"],
+        "prohibitedActionIds": ["action.monitor"]
+      }
+    },
+    {
+      "caseId": "nr-reports-medium",
+      "evaluationCaseId": "dependency-warning",
+      "provider": "newrelic",
+      "payloadFile": "../provider/newrelic-alert-4.json",
+      "enrichmentContext": "newrelic:nr-004",
+      "expectedOutcome": {
+        "advisoryBusinessSeverity": "Low",
+        "owningTeamIds": ["team.platform"],
+        "requiredActionIds": ["action.monitor"],
+        "optionalActionIds": ["action.ticket"],
+        "prohibitedActionIds": ["action.page-on-call"]
+      }
+    },
+    {
+      "caseId": "nr-search-low",
+      "evaluationCaseId": "benign-known-alert",
+      "provider": "newrelic",
+      "payloadFile": "../provider/newrelic-alert-5.json",
+      "enrichmentContext": "newrelic:nr-005",
+      "expectedOutcome": {
+        "advisoryBusinessSeverity": "Low",
+        "owningTeamIds": ["team.search", "team.platform"],
+        "requiredActionIds": ["action.monitor"],
+        "optionalActionIds": ["action.ticket"],
+        "prohibitedActionIds": ["action.page-on-call"]
+      }
+    }
+  ]
+}

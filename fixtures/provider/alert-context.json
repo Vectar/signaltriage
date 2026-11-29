@@ -1,6 +1,11 @@
 {
   "checkout": {"id":"context-checkout","alertSeverity":"Low","service":"checkout","error":"local context","historyAndResolutions":["Payment provider saturation is a known transient cause"],"recentDeployments":["checkout 2026.11.28.1"],"dependencies":["payments"],"businessCustomerImpact":"Customers may be unable to complete checkout"},
   "newrelic:nr-1": {"id":"context-incident-nr-1","alertSeverity":"Low","service":"checkout","error":"incident-specific context","dependencies":["payments"]},
+  "newrelic:nr-001": {"id":"context-incident-nr-001","service":"checkout","businessCustomerImpact":"Orders may be lost during this checkout incident","dependencies":["payments","database"]},
+  "newrelic:nr-002": {"id":"context-incident-nr-002","service":"catalog","businessCustomerImpact":"Product pages may be slow","dependencies":["catalog-cache"]},
+  "newrelic:nr-003": {"id":"context-incident-nr-003","service":"identity","businessCustomerImpact":"Some users cannot sign in","dependencies":["identity-provider"]},
+  "newrelic:nr-004": {"id":"context-incident-nr-004","service":"reports","businessCustomerImpact":"Reports remain available with delayed optional data","dependencies":["analytics","warehouse"]},
+  "newrelic:nr-005": {"id":"context-incident-nr-005","service":"search","businessCustomerImpact":"No confirmed customer impact","historyAndResolutions":["Transient upstream reset"]},
   "catalog": {"id":"context-catalog","alertSeverity":"Low","service":"catalog","error":"local context","dependencies":["catalog-cache"]},
   "identity": {"id":"context-identity","alertSeverity":"Low","service":"identity","error":"local context","dependencies":["identity-provider"]},
   "reports": {"id":"context-reports","alertSeverity":"Low","service":"reports","error":"local context","dependencies":["analytics"]},

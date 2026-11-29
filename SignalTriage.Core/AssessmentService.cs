@@ -103,25 +103,23 @@ public sealed class AssessmentService(
             var rawRecommendation = recommendation;
             var guardrailInterventions = new List<string>();
             if (incident.AlertSeverity == AlertSeverity.Critical &&
-                recommendation.RecommendedSeverity != AlertSeverity.Critical)
+                (IsInappropriateCriticalResponsePath(recommendation.ResponsePath) ||
+                 !new[] { "action.page-on-call", "action.notify-incident-commander" }.All(required =>
+                     recommendation.RecommendedActionIds?.Contains(required,
+                         StringComparer.OrdinalIgnoreCase) == true)))
             {
                 recommendation = recommendation with
                 {
-                    RecommendedSeverity = AlertSeverity.Critical,
-                    Rationale = $"{recommendation.Rationale} Critical alerts are never downgraded by the safety guardrail."
-                };
-                guardrailInterventions.Add("Critical alert severity was restored to Critical.");
-            }
-            if (incident.AlertSeverity == AlertSeverity.Critical &&
-                IsInappropriateCriticalResponsePath(recommendation.ResponsePath))
-            {
-                recommendation = recommendation with
-                {
-                    ResponsePath = "page-on-call-and-notify-incident-commander",
-                    RecommendedActionIds = ["action.page-on-call", "action.notify-incident-commander"],
+                    ResponsePath = IsInappropriateCriticalResponsePath(recommendation.ResponsePath)
+                        ? "page-on-call-and-notify-incident-commander"
+                        : recommendation.ResponsePath,
+                    RecommendedActionIds = recommendation.RecommendedActionIds?
+                        .Union(["action.page-on-call", "action.notify-incident-commander"],
+                            StringComparer.OrdinalIgnoreCase).ToArray()
+                        ?? ["action.page-on-call", "action.notify-incident-commander"],
                     Rationale = $"{recommendation.Rationale} Critical alerts require immediate paging and incident notification."
                 };
-                guardrailInterventions.Add("Critical alert response path was escalated to immediate paging.");
+                guardrailInterventions.Add("Critical alert mandatory operational actions were enforced.");
             }
 
             if (string.IsNullOrWhiteSpace(recommendation.OwningTeam) ||

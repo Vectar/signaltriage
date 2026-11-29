@@ -143,14 +143,17 @@ public sealed class NewRelicAlertNormalizer : IAlertNormalizer
         var name = First(roots, "title", "conditionName", "policyName", "name", "issueTitle") ?? "New Relic alert";
         var descriptions = ReadList(roots, "descriptions", "description", "message", "incidentMessage");
         var description = descriptions.FirstOrDefault() ?? First(roots, "conditionName") ?? name;
-        var service = First(roots, "entityName", "serviceName", "service", "applicationName", "appName")
-            ?? ReadList(roots, "affectedEntities").FirstOrDefault() ?? "unknown";
+        var affectedServices = ReadList(roots, "affectedServices", "affectedService", "causeServices", "causeService", "services");
+        var affectedEntities = ReadList(roots, "affectedEntities", "affectedEntity", "entities", "entity");
+        var service = affectedServices.FirstOrDefault()
+            ?? First(roots, "entityName", "serviceName", "service", "applicationName", "appName")
+            ?? affectedEntities.FirstOrDefault() ?? "unknown";
         var originalSeverity = First(roots, "alertSeverity", "priority", "severity", "level", "issueSeverity")
             ?? throw new FormatException("New Relic alert severity is required and must be recognized.");
         var severity = GenericAlertNormalizer.ParseSeverity(originalSeverity);
         var labels = ReadLabels(roots);
         labels["provider"] = "newrelic";
-        var tags = ReadList(roots, "tags");
+        var tags = ReadTags(roots);
         if (tags.Count > 0)
         {
             labels["tags"] = string.Join(",", tags);
@@ -166,8 +169,8 @@ public sealed class NewRelicAlertNormalizer : IAlertNormalizer
             First(roots, "triggerEvent", "event"),
             GenericAlertNormalizer.ParseDate(First(roots, "createdAt")),
             GenericAlertNormalizer.ParseDate(First(roots, "updatedAt")),
-            ReadList(roots, "affectedEntities", "entities"),
-            ReadList(roots, "affectedServices", "services"),
+            affectedEntities,
+            affectedServices,
             ReadList(roots, "assignmentGroups", "assignmentGroup"),
             ReadList(roots, "conditions", "conditionName"),
             ReadList(roots, "policies", "policyName"),
@@ -204,23 +207,87 @@ public sealed class NewRelicAlertNormalizer : IAlertNormalizer
 
     private static IReadOnlyList<string> ReadList(IEnumerable<JsonElement> roots, params string[] names)
     {
+        var values = new List<string>();
         foreach (var root in roots)
             foreach (var name in names)
-                if (root.ValueKind == JsonValueKind.Object &&
-                    root.EnumerateObject().FirstOrDefault(property =>
-                        string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase)) is var property &&
-                    property.Value.ValueKind != JsonValueKind.Undefined)
-                {
-                    var value = property.Value;
-                    if (value.ValueKind == JsonValueKind.Array)
-                        return value.EnumerateArray().Select(item =>
-                            item.ValueKind == JsonValueKind.Object &&
-                            item.TryGetProperty("value", out var itemValue)
-                                ? itemValue.ToString() : item.ToString()).Where(x => x.Length > 0).ToArray();
-                    if (value.ValueKind == JsonValueKind.String)
-                        return [value.GetString()!];
-                }
-        return [];
+                if (root.ValueKind == JsonValueKind.Object)
+                    foreach (var property in root.EnumerateObject())
+                        if (string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase))
+                            AddValues(property.Value, values);
+        return values.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+
+    private static void AddValues(JsonElement value, ICollection<string> values)
+    {
+        if (value.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var item in value.EnumerateArray())
+                AddValues(item, values);
+            return;
+        }
+
+        if (value.ValueKind is JsonValueKind.String or JsonValueKind.Number)
+        {
+            if (value.ToString() is { Length: > 0 } text)
+                values.Add(text);
+            return;
+        }
+
+        if (value.ValueKind != JsonValueKind.Object)
+            return;
+
+        foreach (var propertyName in new[] { "value", "name", "displayName", "label" })
+            if (value.TryGetProperty(propertyName, out var property) &&
+                property.ValueKind is JsonValueKind.String or JsonValueKind.Number)
+            {
+                AddValues(property, values);
+                return;
+            }
+    }
+
+    private static IReadOnlyList<string> ReadTags(IEnumerable<JsonElement> roots)
+    {
+        var tags = new List<string>();
+        foreach (var root in roots)
+            if (root.ValueKind == JsonValueKind.Object)
+                foreach (var property in root.EnumerateObject())
+                    if (string.Equals(property.Name, "tags", StringComparison.OrdinalIgnoreCase))
+                        AddTags(property.Value, tags);
+        return tags.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+
+    private static void AddTags(JsonElement value, ICollection<string> tags)
+    {
+        if (value.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var item in value.EnumerateArray())
+                AddTags(item, tags);
+            return;
+        }
+
+        if (value.ValueKind == JsonValueKind.String)
+        {
+            if (value.GetString() is { Length: > 0 } text)
+                tags.Add(text);
+            return;
+        }
+
+        if (value.ValueKind != JsonValueKind.Object)
+            return;
+
+        var keyProperty = value.TryGetProperty("key", out var key) ? key :
+            value.TryGetProperty("label", out var label) ? label : default;
+        if (keyProperty.ValueKind != JsonValueKind.Undefined &&
+            value.TryGetProperty("value", out var tagValue))
+        {
+            var keyText = keyProperty.ToString();
+            var valueText = tagValue.ToString();
+            if (keyText.Length > 0 && valueText.Length > 0)
+                tags.Add($"{keyText}:{valueText}");
+            return;
+        }
+
+        AddValues(value, tags);
     }
 
     private static Dictionary<string, string> ReadLabels(IEnumerable<JsonElement> roots)
@@ -296,12 +363,34 @@ public class JsonAlertContextProvider : IAlertContextProvider
     {
         cancellationToken.ThrowIfCancellationRequested();
         var providerId = $"{alert.Provider}:{alert.Id}";
-        if (incidentContexts.TryGetValue(providerId, out var context) ||
-            incidentContexts.TryGetValue($"{alert.Provider}/{alert.Id}", out context) ||
-            incidentContexts.TryGetValue(alert.Id, out context) ||
-            serviceContexts.TryGetValue(alert.Service, out context) ||
-            contexts.TryGetValue(alert.Service, out context))
-            return Task.FromResult(context with { Id = alert.Id, AlertSeverity = alert.Severity, Error = alert.Description });
-        return Task.FromResult(new IncidentContext(alert.Id, alert.Severity, alert.Service, alert.Description));
+        incidentContexts.TryGetValue(providerId, out var incidentContext);
+        incidentContext ??= incidentContexts.GetValueOrDefault($"{alert.Provider}/{alert.Id}");
+        incidentContext ??= incidentContexts.GetValueOrDefault(alert.Id);
+        serviceContexts.TryGetValue(alert.Service, out var serviceContext);
+        serviceContext ??= contexts.GetValueOrDefault(alert.Service);
+        var context = Merge(serviceContext, incidentContext);
+        return Task.FromResult(context with { Id = alert.Id, AlertSeverity = alert.Severity, Error = alert.Description });
     }
+
+    private static IncidentContext Merge(IncidentContext? service, IncidentContext? incident) =>
+        (incident ?? service ?? new IncidentContext("", AlertSeverity.Low, "unknown", "Alert received."))
+        with
+        {
+            Service = incident?.Service ?? service?.Service ?? "unknown",
+            HistoryAndResolutions = incident?.HistoryAndResolutions ?? service?.HistoryAndResolutions,
+            RecentDeployments = incident?.RecentDeployments ?? service?.RecentDeployments,
+            Dependencies = incident?.Dependencies ?? service?.Dependencies,
+            BusinessCustomerImpact = incident?.BusinessCustomerImpact ?? service?.BusinessCustomerImpact,
+            RelevantCodeExcerpt = incident?.RelevantCodeExcerpt ?? service?.RelevantCodeExcerpt,
+            AlertProvider = incident?.AlertProvider ?? service?.AlertProvider,
+            AlertTitle = incident?.AlertTitle ?? service?.AlertTitle,
+            AlertState = incident?.AlertState ?? service?.AlertState,
+            AlertTriggerEvent = incident?.AlertTriggerEvent ?? service?.AlertTriggerEvent,
+            AffectedEntities = incident?.AffectedEntities ?? service?.AffectedEntities,
+            AffectedServices = incident?.AffectedServices ?? service?.AffectedServices,
+            AssignmentGroups = incident?.AssignmentGroups ?? service?.AssignmentGroups,
+            AlertConditions = incident?.AlertConditions ?? service?.AlertConditions,
+            AlertPolicies = incident?.AlertPolicies ?? service?.AlertPolicies,
+            AlertTags = incident?.AlertTags ?? service?.AlertTags
+        };
 }

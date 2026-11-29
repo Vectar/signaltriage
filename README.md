@@ -190,13 +190,20 @@ the selected New Relic account before claiming telemetry arrived.
 
 ## Independent batch runner
 
-Ten versioned synthetic cases are provided in `fixtures/synthetic-incidents.json`. The console runner makes no calls unless both `Ai__Endpoint` and `Ai__ApiKey` are present. It uses fixed fixtures and model settings for every prompt version, defaults to 30 passes, and writes a machine-readable report under the ignored `results` directory:
+The explicit experiment manifest at
+`fixtures/experiments/newrelic-demo-manifest.json` associates each evaluation
+case with one provider, one payload file, one enrichment context, and one
+expected outcome. It rejects missing cases, missing enrichment, unsupported
+providers, and context/configuration files used as webhook payloads before any
+AI request. The console runner makes no calls unless both `Ai__Endpoint` and
+`Ai__ApiKey` are present, defaults to 30 passes, and writes a machine-readable
+report under the ignored `results` directory:
 
 ```powershell
 $env:Ai__Endpoint = "https://api.openai.com/v1"
 $env:Ai__Model = "gpt-6-luna"
-dotnet run --project SignalTriage.Runner -- --prompt baseline-v1 --repeats 30
-dotnet run --project SignalTriage.Runner -- --prompt improved-v1 --repeats 30
+dotnet run --project SignalTriage.Runner -- --prompt baseline-v2 --repeats 30
+dotnet run --project SignalTriage.Runner -- --prompt improved-v2 --repeats 30
 ```
 
 Use `--fixtures`, `--repeats`, and `--output` to override defaults. To exercise
@@ -204,11 +211,14 @@ the end-to-end webhook path against a locally running API, use a small smoke
 run:
 
 ```powershell
-dotnet run --project SignalTriage.Runner -- --api http://localhost:5000 --provider newrelic --smoke --repeats 1
+dotnet run --project SignalTriage.Runner -- --api http://localhost:5000 --smoke --repeats 1
 ```
 
-Reports include run/case identifiers, prompt and rubric versions, raw and final
-scores, denominators, latency, and per-request failures without aborting the
-whole run. When the provider reports usage, reports include token observations;
-otherwise usage remains null. Live runs are explicit and are never part of build
-or test commands.
+Reports include dataset/rubric hashes, run/case identifiers, prompt hashes,
+actual response model IDs, raw and final decisions, independent advisory
+severity/team/safety scores, denominators, latency, and per-request failures
+without aborting the whole run. Evaluation spans are exported through the
+existing OTLP configuration and correlate run ID, assessment ID, iteration,
+prompt, model, and rubric without exporting payloads. When the provider reports
+usage, reports include token observations; otherwise usage remains null. Live
+runs are explicit and are never part of build or test commands.

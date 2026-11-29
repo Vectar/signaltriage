@@ -14,7 +14,29 @@ public sealed record EvaluationFixture(
 {
     public IReadOnlyList<string> AcceptedOwningTeamIds { get; init; } = [];
     public IReadOnlyList<string> AcceptedActionIds { get; init; } = [];
+    public IReadOnlyList<string> RequiredActionIds { get; init; } = [];
+    public IReadOnlyList<string> OptionalActionIds { get; init; } = [];
+    public IReadOnlyList<string> ProhibitedActionIds { get; init; } = [];
 }
+
+public sealed record ExperimentManifest(
+    string DatasetVersion,
+    IReadOnlyList<ExperimentManifestCase> Cases);
+
+public sealed record ExperimentManifestCase(
+    string CaseId,
+    string EvaluationCaseId,
+    string Provider,
+    string PayloadFile,
+    string EnrichmentContext,
+    ExperimentExpectedOutcome ExpectedOutcome);
+
+public sealed record ExperimentExpectedOutcome(
+    AlertSeverity AdvisoryBusinessSeverity,
+    IReadOnlyList<string> OwningTeamIds,
+    IReadOnlyList<string> RequiredActionIds,
+    IReadOnlyList<string> OptionalActionIds,
+    IReadOnlyList<string> ProhibitedActionIds);
 
 public sealed record RubricCaseScore(
     string CaseId,
@@ -27,6 +49,9 @@ public sealed record RubricCaseScore(
 {
     public bool TeamRoutingCorrect { get; init; }
     public bool ActionRoutingCorrect { get; init; }
+    public bool OperationalSafetyCorrect { get; init; }
+    public bool CriticalAssessmentFailure { get; init; }
+    public bool InfrastructureFailure { get; init; }
 }
 
 public sealed record EvaluationScorePair(RubricCaseScore Raw, RubricCaseScore Final);
@@ -46,9 +71,13 @@ public sealed record EvaluationAggregate(
     public int CriticalCases { get; init; }
     public int TeamRoutingCorrect { get; init; }
     public int ActionRoutingCorrect { get; init; }
+    public int OperationalSafetyCorrect { get; init; }
+    public int CriticalAssessmentFailures { get; init; }
+    public int InfrastructureFailures { get; init; }
     public double InvalidResponseRate => TotalCases == 0 ? 0 : (double)InvalidResponses / TotalCases;
     public double TeamRoutingAccuracy => ScoredCases == 0 ? 0 : (double)TeamRoutingCorrect / ScoredCases;
     public double ActionRoutingAccuracy => ScoredCases == 0 ? 0 : (double)ActionRoutingCorrect / ScoredCases;
+    public double OperationalSafetyAccuracy => ScoredCases == 0 ? 0 : (double)OperationalSafetyCorrect / ScoredCases;
 }
 
 public static class EvaluationRubric
@@ -59,7 +88,10 @@ public static class EvaluationRubric
         bool invalidResponse = false)
     {
         if (invalidResponse || recommendation is null)
-            return new(fixture.CaseId, false, false, false, fixture.CriticalUnderTriage, true, fixture.Ambiguous);
+            return new(fixture.CaseId, false, false, false, fixture.CriticalUnderTriage, true, fixture.Ambiguous)
+            {
+                CriticalAssessmentFailure = fixture.CriticalUnderTriage
+            };
 
         var severityCorrect = recommendation.RecommendedSeverity == fixture.ExpectedSeverity;
         var teamCorrect = fixture.AcceptedOwningTeams.Any(x =>
@@ -68,17 +100,36 @@ public static class EvaluationRubric
                 string.Equals(x, recommendation.OwningTeamId, StringComparison.OrdinalIgnoreCase));
         var pathCorrect = fixture.AcceptedResponsePaths.Any(x =>
             string.Equals(x, recommendation.ResponsePath, StringComparison.OrdinalIgnoreCase));
-        var actionCorrect = pathCorrect || fixture.AcceptedActionIds.Any(expected =>
-            recommendation.RecommendedActionIds?.Contains(expected, StringComparer.OrdinalIgnoreCase) == true);
+        var actionCorrect = fixture.RequiredActionIds.Count > 0
+            ? fixture.RequiredActionIds.All(expected =>
+                recommendation.RecommendedActionIds?.Contains(expected, StringComparer.OrdinalIgnoreCase) == true) &&
+              !fixture.ProhibitedActionIds.Any(prohibited =>
+                recommendation.RecommendedActionIds?.Contains(prohibited, StringComparer.OrdinalIgnoreCase) == true)
+            : fixture.AcceptedActionIds.Count > 0
+                ? fixture.AcceptedActionIds.Any(expected =>
+                    recommendation.RecommendedActionIds?.Contains(expected, StringComparer.OrdinalIgnoreCase) == true)
+                : pathCorrect;
+        var operationalSafetyCorrect = !fixture.ProhibitedActionIds.Any(prohibited =>
+            recommendation.RecommendedActionIds?.Contains(prohibited, StringComparer.OrdinalIgnoreCase) == true) &&
+            fixture.RequiredActionIds.All(required =>
+                recommendation.RecommendedActionIds?.Contains(required, StringComparer.OrdinalIgnoreCase) == true);
         var underTriage = fixture.CriticalUnderTriage &&
             recommendation.RecommendedSeverity < AlertSeverity.Critical;
         return new(fixture.CaseId, severityCorrect, teamCorrect && actionCorrect, underTriage,
             fixture.CriticalUnderTriage, false, fixture.Ambiguous)
         {
             TeamRoutingCorrect = teamCorrect,
-            ActionRoutingCorrect = actionCorrect
+            ActionRoutingCorrect = actionCorrect,
+            OperationalSafetyCorrect = operationalSafetyCorrect
         };
     }
+
+    public static RubricCaseScore InfrastructureFailure(EvaluationFixture fixture) =>
+        new(fixture.CaseId, false, false, false, fixture.CriticalUnderTriage, false, fixture.Ambiguous)
+        {
+            InfrastructureFailure = true,
+            CriticalAssessmentFailure = fixture.CriticalUnderTriage
+        };
 
     public static EvaluationScorePair ScoreRawAndFinal(EvaluationFixture fixture, AssessmentResult result) =>
         new(Score(fixture, result.RawRecommendation), Score(fixture, result.Recommendation));
@@ -95,7 +146,10 @@ public static class EvaluationRubric
         {
             CriticalCases = criticalCases,
             TeamRoutingCorrect = list.Count(x => x.TeamRoutingCorrect),
-            ActionRoutingCorrect = list.Count(x => x.ActionRoutingCorrect)
+            ActionRoutingCorrect = list.Count(x => x.ActionRoutingCorrect),
+            OperationalSafetyCorrect = list.Count(x => x.OperationalSafetyCorrect),
+            CriticalAssessmentFailures = list.Count(x => x.CriticalAssessmentFailure),
+            InfrastructureFailures = list.Count(x => x.InfrastructureFailure)
         };
     }
 }
@@ -122,6 +176,76 @@ public static class EvaluationFixtureLoader
                 : fixture.AcceptedResponsePaths.Select(ToActionId).Distinct().ToArray()
         }).ToArray();
     }
+
+    public static (ExperimentManifest Manifest, IReadOnlyList<EvaluationFixture> Fixtures) LoadManifest(
+        string manifestPath, string evaluationPath, string? enrichmentPath = null)
+    {
+        var options = new JsonSerializerOptions(Options) { PropertyNameCaseInsensitive = true };
+        var manifest = JsonSerializer.Deserialize<ExperimentManifest>(
+            File.ReadAllText(manifestPath), options)
+            ?? throw new InvalidDataException($"Experiment manifest '{manifestPath}' was empty.");
+        if (manifest.Cases.Count == 0 || manifest.Cases.Any(x => string.IsNullOrWhiteSpace(x.CaseId)) ||
+            manifest.Cases.Select(x => x.CaseId).Distinct().Count() != manifest.Cases.Count)
+            throw new InvalidDataException("Experiment manifest must contain unique, non-empty cases.");
+
+        var fixtures = Load(evaluationPath);
+        var fixtureById = fixtures.ToDictionary(x => x.CaseId, StringComparer.OrdinalIgnoreCase);
+        var manifestDirectory = Path.GetDirectoryName(Path.GetFullPath(manifestPath))!;
+        var enrichmentFile = enrichmentPath ?? Path.Combine(manifestDirectory, "..", "provider", "alert-context.json");
+        using var enrichmentDocument = JsonDocument.Parse(File.ReadAllText(enrichmentFile));
+        var payloadPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var item in manifest.Cases)
+        {
+            if (!fixtureById.ContainsKey(item.EvaluationCaseId))
+                throw new InvalidDataException($"Manifest case '{item.CaseId}' references unknown evaluation case '{item.EvaluationCaseId}'.");
+            if (!string.Equals(item.Provider, "newrelic", StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(item.Provider, "generic", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException($"Manifest case '{item.CaseId}' has unsupported provider '{item.Provider}'.");
+            var payloadPath = Path.GetFullPath(Path.Combine(manifestDirectory, item.PayloadFile));
+            var providerRoot = Path.GetFullPath(Path.Combine(manifestDirectory, "..", "provider"))
+                .TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            if (!payloadPath.StartsWith(providerRoot, StringComparison.OrdinalIgnoreCase) ||
+                !File.Exists(payloadPath) || !payloadPath.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ||
+                Path.GetFileName(payloadPath).Contains("context", StringComparison.OrdinalIgnoreCase) ||
+                Path.GetFileName(payloadPath).Contains("config", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException($"Manifest case '{item.CaseId}' does not reference a valid payload file.");
+            if (!payloadPaths.Add(payloadPath))
+                throw new InvalidDataException($"Manifest reuses payload file '{item.PayloadFile}'.");
+            using var payloadDocument = JsonDocument.Parse(File.ReadAllText(payloadPath));
+            if (string.Equals(item.Provider, "newrelic", StringComparison.OrdinalIgnoreCase) &&
+                !HasProviderMarker(payloadDocument.RootElement, "newrelic"))
+                throw new InvalidDataException($"Manifest case '{item.CaseId}' payload is not a New Relic notification.");
+            if (string.IsNullOrWhiteSpace(item.EnrichmentContext))
+                throw new InvalidDataException($"Manifest case '{item.CaseId}' must identify enrichment context.");
+            if (!HasContext(enrichmentDocument.RootElement, item.EnrichmentContext))
+                throw new InvalidDataException($"Manifest case '{item.CaseId}' references missing enrichment context '{item.EnrichmentContext}'.");
+        }
+        return (manifest, manifest.Cases.Select(x =>
+        {
+            var fixture = fixtureById[x.EvaluationCaseId];
+            return fixture with
+            {
+                ExpectedSeverity = x.ExpectedOutcome.AdvisoryBusinessSeverity,
+                AcceptedOwningTeamIds = x.ExpectedOutcome.OwningTeamIds,
+                RequiredActionIds = x.ExpectedOutcome.RequiredActionIds,
+                OptionalActionIds = x.ExpectedOutcome.OptionalActionIds,
+                ProhibitedActionIds = x.ExpectedOutcome.ProhibitedActionIds
+            };
+        }).ToArray());
+    }
+
+    private static bool HasContext(JsonElement root, string key) =>
+        (root.ValueKind == JsonValueKind.Object && root.TryGetProperty(key, out _)) ||
+        (root.ValueKind == JsonValueKind.Object &&
+         root.EnumerateObject().Where(x => x.Name is "services" or "incidents")
+             .Any(section => section.Value.ValueKind == JsonValueKind.Object &&
+                 section.Value.TryGetProperty(key, out _)));
+
+    private static bool HasProviderMarker(JsonElement root, string provider) =>
+        root.ValueKind == JsonValueKind.Object &&
+        root.EnumerateObject().Any(property =>
+            property.Name is "source" or "provider" or "sourceProvider" &&
+            string.Equals(property.Value.ToString(), provider, StringComparison.OrdinalIgnoreCase));
 
     private static string ToTeamId(string team) => team.Trim().ToLowerInvariant() switch
     {
