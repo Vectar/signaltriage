@@ -121,4 +121,14 @@ public sealed class AlertIngestionTests
         Assert.Equal("gateway timeout", context.Error);
         Assert.Contains("payments", context.Dependencies!);
     }
+
+    [Fact]
+    public async Task Json_context_provider_preserves_normalized_service_without_context()
+    {
+        var path = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "fixtures", "provider", "alert-context.json"));
+        var provider = new JsonAlertContextProvider(path);
+        var context = await provider.EnrichAsync(new("unmapped", "generic", "Unmapped service", AlertSeverity.Low, "new-service", "alert"));
+
+        Assert.Equal("new-service", context.Service);
+    }
 }

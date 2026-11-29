@@ -368,15 +368,15 @@ public class JsonAlertContextProvider : IAlertContextProvider
         incidentContext ??= incidentContexts.GetValueOrDefault(alert.Id);
         serviceContexts.TryGetValue(alert.Service, out var serviceContext);
         serviceContext ??= contexts.GetValueOrDefault(alert.Service);
-        var context = Merge(serviceContext, incidentContext);
+        var context = Merge(serviceContext, incidentContext, alert.Service);
         return Task.FromResult(context with { Id = alert.Id, AlertSeverity = alert.Severity, Error = alert.Description });
     }
 
-    private static IncidentContext Merge(IncidentContext? service, IncidentContext? incident) =>
-        (incident ?? service ?? new IncidentContext("", AlertSeverity.Low, "unknown", "Alert received."))
+    private static IncidentContext Merge(IncidentContext? service, IncidentContext? incident, string serviceId) =>
+        (incident ?? service ?? new IncidentContext("", AlertSeverity.Low, serviceId, "Alert received."))
         with
         {
-            Service = incident?.Service ?? service?.Service ?? "unknown",
+            Service = incident?.Service ?? service?.Service ?? serviceId,
             HistoryAndResolutions = incident?.HistoryAndResolutions ?? service?.HistoryAndResolutions,
             RecentDeployments = incident?.RecentDeployments ?? service?.RecentDeployments,
             Dependencies = incident?.Dependencies ?? service?.Dependencies,

@@ -27,7 +27,7 @@ public sealed class AssessmentService(
             namingPolicy: null, allowIntegerValues: false) }
     };
 
-    public async Task<AssessmentResult> AssessAsync(IncidentContext incident, string promptId = "improved-v1",
+    public async Task<AssessmentResult> AssessAsync(IncidentContext incident, string promptId = "improved-v3",
         CancellationToken cancellationToken = default, AssessmentExecutionContext? execution = null)
     {
         ArgumentNullException.ThrowIfNull(incident);
@@ -83,7 +83,7 @@ public sealed class AssessmentService(
                 var responseRoot = responseJson.RootElement;
                 var requiredFields = new[] { "recommendedSeverity", "owningTeam", "responsePath",
                     "rationale", "evidence", "uncertainty" };
-                if (prompt.InputContractVersion == "alert-assessment-v2")
+                if (prompt.InputContractVersion.StartsWith("alert-assessment-v", StringComparison.Ordinal))
                     requiredFields = [.. requiredFields, "owningTeamId", "supportingTeamIds", "recommendedActionIds"];
                 if (responseRoot.ValueKind != JsonValueKind.Object ||
                     requiredFields.Any(field => !responseRoot.TryGetProperty(field, out _)))
@@ -100,6 +100,7 @@ public sealed class AssessmentService(
                 throw new InvalidOperationException("The AI response was not valid assessment JSON.", exception);
             }
 
+            ValidateRecommendation(recommendation, prompt);
             var rawRecommendation = recommendation;
             var guardrailInterventions = new List<string>();
             if (incident.AlertSeverity == AlertSeverity.Critical &&
@@ -122,20 +123,7 @@ public sealed class AssessmentService(
                 guardrailInterventions.Add("Critical alert mandatory operational actions were enforced.");
             }
 
-            if (string.IsNullOrWhiteSpace(recommendation.OwningTeam) ||
-                string.IsNullOrWhiteSpace(recommendation.ResponsePath) ||
-                string.IsNullOrWhiteSpace(recommendation.Rationale) ||
-                recommendation.Evidence is null || recommendation.Uncertainty is null ||
-                prompt.InputContractVersion == "alert-assessment-v2" &&
-                (string.IsNullOrWhiteSpace(recommendation.OwningTeamId) ||
-                 recommendation.SupportingTeamIds is null ||
-                 recommendation.RecommendedActionIds is null ||
-                 !DecisionCatalog.Demo.TeamIds.Contains(recommendation.OwningTeamId, StringComparer.OrdinalIgnoreCase) ||
-                 recommendation.SupportingTeamIds.Any(id => !DecisionCatalog.Demo.TeamIds.Contains(id, StringComparer.OrdinalIgnoreCase)) ||
-                 recommendation.RecommendedActionIds.Any(id => !DecisionCatalog.Demo.ActionIds.Contains(id, StringComparer.OrdinalIgnoreCase))))
-            {
-                throw new InvalidOperationException("The AI response omitted required recommendation fields.");
-            }
+            ValidateRecommendation(recommendation, prompt);
 
             stopwatch.Stop();
             activity?.SetTag("signaltriage.guardrail_applied", guardrailInterventions.Count > 0);
@@ -192,7 +180,7 @@ public sealed class AssessmentService(
         }
     }
 
-    public Task<AssessmentResult> AssessAsync(AlertAssessmentContext context, string promptId = "improved-v2",
+    public Task<AssessmentResult> AssessAsync(AlertAssessmentContext context, string promptId = "improved-v3",
         CancellationToken cancellationToken = default, AssessmentExecutionContext? execution = null)
     {
         ArgumentNullException.ThrowIfNull(context);
@@ -217,6 +205,24 @@ public sealed class AssessmentService(
 
     private Task WriteAuditAsync(AssessmentAuditEvent auditEvent, CancellationToken cancellationToken) =>
         auditLog?.WriteAsync(auditEvent, cancellationToken) ?? Task.CompletedTask;
+
+    private static void ValidateRecommendation(AssessmentRecommendation recommendation, PromptDefinition prompt)
+    {
+        if (string.IsNullOrWhiteSpace(recommendation.OwningTeam) ||
+            string.IsNullOrWhiteSpace(recommendation.ResponsePath) ||
+            string.IsNullOrWhiteSpace(recommendation.Rationale) ||
+            recommendation.Evidence is null || recommendation.Uncertainty is null ||
+            prompt.InputContractVersion.StartsWith("alert-assessment-v", StringComparison.Ordinal) &&
+            (string.IsNullOrWhiteSpace(recommendation.OwningTeamId) ||
+             recommendation.SupportingTeamIds is null ||
+             recommendation.RecommendedActionIds is null ||
+             !DecisionCatalog.Demo.TeamIds.Contains(recommendation.OwningTeamId, StringComparer.OrdinalIgnoreCase) ||
+             recommendation.SupportingTeamIds.Any(id => !DecisionCatalog.Demo.TeamIds.Contains(id, StringComparer.OrdinalIgnoreCase)) ||
+             recommendation.RecommendedActionIds.Any(id => !DecisionCatalog.Demo.ActionIds.Contains(id, StringComparer.OrdinalIgnoreCase))))
+        {
+            throw new InvalidOperationException("The AI response omitted required recommendation fields.");
+        }
+    }
 
     private static void RecordTokenMetric(long? count, string tokenType, string? modelId)
     {

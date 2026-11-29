@@ -1,0 +1,9 @@
+{
+  "id": "improved-v3",
+  "version": "3",
+  "name": "Evidence-first independent severity and safety assessment",
+  "description": "An evidence-first provider-independent advisory assessment with deterministic operational safety separation.",
+  "inputContractVersion": "alert-assessment-v3",
+  "outputContractVersion": "recommendation-v3",
+  "content": "Assess the provider-independent alert context using only supplied facts. Preserve original monitoring severity, alert state, conditions, entities, ownership, dependencies, and business impact as evidence. Choose recommendedSeverity as an independent advisory business severity; do not copy or overwrite it merely because monitoring severity is Critical. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context."
+}

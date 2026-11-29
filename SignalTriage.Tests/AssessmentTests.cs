@@ -58,6 +58,17 @@ public sealed class AssessmentTests
     }
 
     [Fact]
+    public async Task Critical_guardrail_cannot_repair_an_invalid_raw_action_contract()
+    {
+        var client = new FakeClient("""{"recommendedSeverity":"Low","owningTeam":"Orders","owningTeamId":"team.orders","supportingTeamIds":[],"recommendedActionIds":null,"responsePath":"no-action","rationale":"reason","evidence":["loss"],"uncertainty":[]}""");
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            new AssessmentService(client, new PromptRegistry()).AssessAsync(
+                new IncidentContext("critical-invalid-actions", AlertSeverity.Critical, "orders", "loss"),
+                "improved-v3"));
+    }
+
+    [Fact]
     public void Prompt_selection_is_versioned_and_hashed()
     {
         var registry = new PromptRegistry();
@@ -138,6 +149,29 @@ public sealed class AssessmentTests
         finally
         {
             File.Delete(source);
+        }
+    }
+
+    [Fact]
+    public void Manifest_rejects_notification_and_enrichment_identity_mismatch()
+    {
+        var manifest = Path.GetFullPath(Path.Combine(
+            AppContext.BaseDirectory, "..", "..", "..", "..", "fixtures", "experiments", "newrelic-demo-manifest.json"));
+        var context = Path.GetFullPath(Path.Combine(
+            AppContext.BaseDirectory, "..", "..", "..", "..", "fixtures", "provider", "alert-context.json"));
+        var invalidManifest = Path.Combine(Path.GetDirectoryName(manifest)!, $".identity-test-{Guid.NewGuid():N}.json");
+        try
+        {
+            File.WriteAllText(invalidManifest, File.ReadAllText(manifest).Replace(
+                "newrelic:nr-001", "newrelic:nr-002", StringComparison.Ordinal));
+            Assert.Throws<InvalidDataException>(() => EvaluationFixtureLoader.LoadManifest(
+                invalidManifest,
+                Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "fixtures", "synthetic-incidents.json")),
+                context));
+        }
+        finally
+        {
+            File.Delete(invalidManifest);
         }
     }
 

@@ -1,0 +1,9 @@
+{
+  "id": "baseline-v3",
+  "version": "3",
+  "name": "Baseline independent severity and safety assessment",
+  "description": "A provider-independent advisory decision contract with separate operational safety requirements.",
+  "inputContractVersion": "alert-assessment-v3",
+  "outputContractVersion": "recommendation-v3",
+  "content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context."
+}

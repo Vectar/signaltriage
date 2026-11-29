@@ -83,6 +83,10 @@ public sealed record EvaluationAggregate(
 public static class EvaluationRubric
 {
     public const string Version = "rubric-v2";
+    public const string Definition =
+        "Score advisory severity exactly; use structured owningTeamId when supplied; " +
+        "require every required action; optional actions are informative; reject prohibited actions; " +
+        "score raw and final recommendations separately; exclude invalid and infrastructure failures from accuracy denominators.";
 
     public static RubricCaseScore Score(EvaluationFixture fixture, AssessmentRecommendation? recommendation,
         bool invalidResponse = false)
@@ -94,10 +98,11 @@ public static class EvaluationRubric
             };
 
         var severityCorrect = recommendation.RecommendedSeverity == fixture.ExpectedSeverity;
-        var teamCorrect = fixture.AcceptedOwningTeams.Any(x =>
-            string.Equals(x, recommendation.OwningTeam, StringComparison.OrdinalIgnoreCase)) ||
-            fixture.AcceptedOwningTeamIds.Any(x =>
-                string.Equals(x, recommendation.OwningTeamId, StringComparison.OrdinalIgnoreCase));
+        var teamCorrect = fixture.AcceptedOwningTeamIds.Count > 0
+            ? fixture.AcceptedOwningTeamIds.Any(x =>
+                string.Equals(x, recommendation.OwningTeamId, StringComparison.OrdinalIgnoreCase))
+            : fixture.AcceptedOwningTeams.Any(x =>
+                string.Equals(x, recommendation.OwningTeam, StringComparison.OrdinalIgnoreCase));
         var pathCorrect = fixture.AcceptedResponsePaths.Any(x =>
             string.Equals(x, recommendation.ResponsePath, StringComparison.OrdinalIgnoreCase));
         var actionCorrect = fixture.RequiredActionIds.Count > 0
@@ -137,7 +142,7 @@ public static class EvaluationRubric
     public static EvaluationAggregate Aggregate(IEnumerable<RubricCaseScore> scores)
     {
         var list = scores.ToArray();
-        var scored = list.Count(x => !x.InvalidResponse);
+        var scored = list.Count(x => !x.InvalidResponse && !x.InfrastructureFailure);
         var critical = list.Count(x => x.CriticalUnderTriage);
         var criticalCases = list.Count(x => x.CriticalCase);
         return new EvaluationAggregate(list.Length, scored, list.Count(x => x.SeverityCorrect),
@@ -215,10 +220,27 @@ public static class EvaluationFixtureLoader
             if (string.Equals(item.Provider, "newrelic", StringComparison.OrdinalIgnoreCase) &&
                 !HasProviderMarker(payloadDocument.RootElement, "newrelic"))
                 throw new InvalidDataException($"Manifest case '{item.CaseId}' payload is not a New Relic notification.");
+            NormalizedAlert normalized;
+            try
+            {
+                normalized = string.Equals(item.Provider, "newrelic", StringComparison.OrdinalIgnoreCase)
+                    ? new NewRelicAlertNormalizer().Normalize(payloadDocument.RootElement.GetRawText())
+                    : new GenericAlertNormalizer().Normalize(payloadDocument.RootElement.GetRawText());
+            }
+            catch (FormatException exception)
+            {
+                throw new InvalidDataException($"Manifest case '{item.CaseId}' payload could not be normalized.", exception);
+            }
             if (string.IsNullOrWhiteSpace(item.EnrichmentContext))
                 throw new InvalidDataException($"Manifest case '{item.CaseId}' must identify enrichment context.");
             if (!HasContext(enrichmentDocument.RootElement, item.EnrichmentContext))
                 throw new InvalidDataException($"Manifest case '{item.CaseId}' references missing enrichment context '{item.EnrichmentContext}'.");
+            if ((item.EnrichmentContext.Contains(':') || item.EnrichmentContext.Contains('/')) &&
+                !string.Equals(item.EnrichmentContext, $"{normalized.Provider}:{normalized.Id}",
+                    StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(item.EnrichmentContext, $"{normalized.Provider}/{normalized.Id}",
+                    StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException($"Manifest case '{item.CaseId}' enrichment context does not match notification identity '{normalized.Provider}:{normalized.Id}'.");
         }
         return (manifest, manifest.Cases.Select(x =>
         {

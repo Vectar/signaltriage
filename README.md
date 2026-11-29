@@ -84,9 +84,12 @@ Invoke-RestMethod http://localhost:5000/incidents/assess -Method Post `
   -ContentType "application/json" -Body $body
 ```
 
-Use `?prompt=baseline-v1`, `?prompt=improved-v1`, `?prompt=baseline-v2`, or
-`?prompt=improved-v2` to compare immutable prompt versions. The v2 prompts use
-stable owning-team and recommended-action identifiers. Every result includes the prompt ID and SHA-256 content hash. The raw
+Use `?prompt=baseline-v1`, `?prompt=improved-v1`, `?prompt=baseline-v2`,
+`?prompt=improved-v2`, `?prompt=baseline-v3`, or `?prompt=improved-v3` to
+compare immutable prompt versions. The v2/v3 prompts use stable owning-team
+and recommended-action identifiers. V3 explicitly separates original monitoring
+severity, advisory business severity, and mandatory operational actions. Every
+result includes the prompt ID and SHA-256 content hash. The raw
 model recommendation is retained separately from the final recommendation so a
 guardrail cannot mask an unsafe output. A missing key returns HTTP 503; malformed
 model JSON returns HTTP 422.
@@ -132,7 +135,7 @@ metadata is not sent to the model. Enrichment is loaded from
 `fixtures/provider/alert-context.json` and operates on the normalized alert.
 Service-level context can be supplemented by incident-specific entries keyed
 by provider and external alert ID. The response contains the normalized alert,
-enriched incident context, and the existing AI assessment. The v2 assessment
+enriched incident context, and the existing AI assessment. The v2/v3 assessment
 input includes sanitized alert title, state, conditions, entities, services,
 ownership, dependencies, and business impact, plus the synthetic decision
 catalog; it never includes the raw webhook payload or evaluation expectations.
@@ -202,8 +205,8 @@ report under the ignored `results` directory:
 ```powershell
 $env:Ai__Endpoint = "https://api.openai.com/v1"
 $env:Ai__Model = "gpt-6-luna"
-dotnet run --project SignalTriage.Runner -- --prompt baseline-v2 --repeats 30
-dotnet run --project SignalTriage.Runner -- --prompt improved-v2 --repeats 30
+dotnet run --project SignalTriage.Runner -- --prompt baseline-v3 --repeats 30
+dotnet run --project SignalTriage.Runner -- --prompt improved-v3 --repeats 30
 ```
 
 Use `--fixtures`, `--repeats`, and `--output` to override defaults. To exercise

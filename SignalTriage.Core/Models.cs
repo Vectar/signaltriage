@@ -76,12 +76,12 @@ public sealed record AlertAssessmentContext(
 
 public interface IIncidentAssessor
 {
-    Task<AssessmentResult> AssessAsync(IncidentContext incident, string promptId = "improved-v1",
+    Task<AssessmentResult> AssessAsync(IncidentContext incident, string promptId = "improved-v3",
         CancellationToken cancellationToken = default, AssessmentExecutionContext? execution = null);
 }
 
 public interface IAlertAssessor
 {
-    Task<AssessmentResult> AssessAsync(AlertAssessmentContext context, string promptId = "improved-v2",
+    Task<AssessmentResult> AssessAsync(AlertAssessmentContext context, string promptId = "improved-v3",
         CancellationToken cancellationToken = default, AssessmentExecutionContext? execution = null);
 }

@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Diagnostics.Metrics;
 using OpenTelemetry;
 using OpenTelemetry.Trace;
 using SignalTriage.Core;
@@ -70,7 +69,9 @@ for (var repeat = 1; repeat <= options.Repeats; repeat++)
                     webhookUrl, payload.RootElement);
                 var body = await response.Content.ReadAsStringAsync();
                 if (!response.IsSuccessStatusCode)
-                    throw new HttpRequestException($"Webhook returned {(int)response.StatusCode}: {body}");
+                    throw new ExperimentRequestException(
+                        $"Webhook returned {(int)response.StatusCode}: {body}",
+                        response.StatusCode != System.Net.HttpStatusCode.UnprocessableEntity);
                 using var document = JsonDocument.Parse(body);
                 result = document.RootElement.GetProperty("assessment")
                     .Deserialize<AssessmentResult>(CreateJsonOptions())
@@ -94,21 +95,33 @@ for (var repeat = 1; repeat <= options.Repeats; repeat++)
             activity?.SetTag("gen_ai.response.model", result.ModelId);
             activity?.SetTag("signaltriage.severity_correct", pair.Final.SeverityCorrect);
             activity?.SetTag("signaltriage.team_routing_correct", pair.Final.TeamRoutingCorrect);
+            activity?.SetTag("signaltriage.raw_severity_correct", pair.Raw.SeverityCorrect);
+            activity?.SetTag("signaltriage.final_severity_correct", pair.Final.SeverityCorrect);
+            activity?.SetTag("signaltriage.raw_action_correct", pair.Raw.ActionRoutingCorrect);
+            activity?.SetTag("signaltriage.final_action_correct", pair.Final.ActionRoutingCorrect);
+            activity?.SetTag("signaltriage.raw_critical_under_triage", pair.Raw.CriticalUnderTriage);
+            activity?.SetTag("signaltriage.final_critical_under_triage", pair.Final.CriticalUnderTriage);
             activity?.SetTag("signaltriage.operational_safety_correct", pair.Final.OperationalSafetyCorrect);
+            activity?.SetTag("signaltriage.guardrail_intervention_count", result.GuardrailInterventions.Count);
+            activity?.SetTag("signaltriage.assessment_success", true);
             results.Add(new { fixture.CaseId, repeat, success = true, raw = pair.Raw, final = pair.Final,
                 rawDecision = result.RawRecommendation, finalDecision = result.Recommendation,
                 result.AssessmentId, result.InputTokens, result.OutputTokens, result.TotalTokens, result.LatencyMs });
         }
-        catch (Exception exception) when (exception is InvalidOperationException or HttpRequestException or JsonException)
+        catch (Exception exception) when (exception is InvalidOperationException or HttpRequestException or
+            JsonException or ExperimentRequestException)
         {
-            var invalid = exception is HttpRequestException
+            var infrastructure = exception is HttpRequestException ||
+                exception is ExperimentRequestException { IsInfrastructureFailure: true };
+            var invalid = infrastructure
                 ? EvaluationRubric.InfrastructureFailure(fixture)
                 : EvaluationRubric.Score(fixture, null, invalidResponse: true);
             rawScores.Add(invalid);
             finalScores.Add(invalid);
             scores.Add(invalid);
-            activity?.SetTag("signaltriage.failure_kind", exception is HttpRequestException ? "infrastructure" : "invalid_response");
-            results.Add(new { fixture.CaseId, repeat, success = false, failureKind = exception is HttpRequestException ? "infrastructure" : "invalid_response",
+            activity?.SetTag("signaltriage.failure_kind", infrastructure ? "infrastructure" : "invalid_response");
+            activity?.SetTag("signaltriage.assessment_success", false);
+            results.Add(new { fixture.CaseId, repeat, success = false, failureKind = infrastructure ? "infrastructure" : "invalid_response",
                 error = exception.Message, raw = invalid, final = invalid });
         }
     }
@@ -119,8 +132,9 @@ var aggregate = EvaluationRubric.Aggregate(scores);
 var output = new
 {
     runId, createdAtUtc = DateTimeOffset.UtcNow, prompt = options.Prompt, promptHash = prompt.Hash,
-    rubricVersion = EvaluationRubric.Version, rubricHash = Hash(EvaluationRubric.Version),
-    datasetHash = HashBytes(await File.ReadAllBytesAsync(options.ManifestPath)),
+    rubricVersion = EvaluationRubric.Version,
+    rubricHash = Hash(EvaluationRubric.Definition + JsonSerializer.Serialize(manifest.Cases.Select(x => x.ExpectedOutcome))),
+    datasetHash = ComputeDatasetHash(options.ManifestPath, manifest, manifestDirectory),
     model, fixtureCount = fixtures.Count,
     repeats = options.Repeats, smoke = options.Smoke, apiUrl = options.ApiUrl,
     rawAggregate = EvaluationRubric.Aggregate(rawScores),
@@ -140,7 +154,19 @@ static JsonSerializerOptions CreateJsonOptions() => new(JsonSerializerDefaults.W
 
 static string Hash(string value) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
     System.Text.Encoding.UTF8.GetBytes(value)));
-static string HashBytes(byte[] value) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(value));
+static string ComputeDatasetHash(string manifestPath, ExperimentManifest manifest, string manifestDirectory)
+{
+    var parts = new List<string> { File.ReadAllText(manifestPath) };
+    foreach (var item in manifest.Cases)
+    {
+        var path = Path.GetFullPath(Path.Combine(manifestDirectory, item.PayloadFile));
+        parts.Add(item.CaseId);
+        parts.Add(Convert.ToHexString(File.ReadAllBytes(path)));
+    }
+    var enrichmentPath = Path.GetFullPath(Path.Combine(manifestDirectory, "..", "provider", "alert-context.json"));
+    parts.Add(File.ReadAllText(enrichmentPath));
+    return Hash(string.Join("\n", parts));
+}
 
 internal sealed record RunnerOptions(string Prompt, string FixturesPath, string ManifestPath,
     string? ApiUrl, int Repeats, string OutputPath, string? ExperimentRunId, bool Smoke, bool Help)
@@ -151,8 +177,14 @@ internal sealed record RunnerOptions(string Prompt, string FixturesPath, string 
         var fixturePath = Value("--fixtures") ?? Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "fixtures", "synthetic-incidents.json");
         var manifestPath = Value("--manifest") ?? Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "fixtures", "experiments", "newrelic-demo-manifest.json");
         var repeats = int.TryParse(Value("--repeats"), out var parsed) ? Math.Max(1, parsed) : 30;
-        return new(Value("--prompt") ?? "improved-v2", fixturePath, manifestPath, Value("--api"), repeats, Value("--output") ??
+        return new(Value("--prompt") ?? "improved-v3", fixturePath, manifestPath, Value("--api"), repeats, Value("--output") ??
             Path.Combine("results", $"evaluation-{DateTime.UtcNow:yyyyMMdd-HHmmss}.json"),
             Value("--run-id"), args.Contains("--smoke"), args.Contains("--help"));
     }
+}
+
+internal sealed class ExperimentRequestException(string message, bool isInfrastructureFailure)
+    : Exception(message)
+{
+    public bool IsInfrastructureFailure { get; } = isInfrastructureFailure;
 }
