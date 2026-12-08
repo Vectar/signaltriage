@@ -1,0 +1,9 @@
+{
+  "command": "dotnet run --no-build --project SignalTriage.Runner -- --prompt revision1-v3 --rubric incident-assessment-v3 --evaluation hybrid --repeats 5 --run-id revision1-v3-0fe62d8-20261208T045540Z-b2a7b216 --output results\\revision1-v3-0fe62d8-20261208T045540Z-b2a7b216.json",
+  "runId": "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216",
+  "startUtc": "2026-12-08T04:55:55.6749277+00:00",
+  "exitCode": 0,
+  "commit": "0fe62d87b9e75ec996a7a94dca4621afccb82291",
+  "captureContent": true,
+  "endUtc": "2026-12-08T05:00:16.4162571+00:00"
+}

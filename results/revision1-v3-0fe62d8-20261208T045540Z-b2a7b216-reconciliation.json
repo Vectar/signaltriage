@@ -1,0 +1,32 @@
+{
+  "runId": "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216",
+  "executionCommit": "0fe62d87b9e75ec996a7a94dca4621afccb82291",
+  "executionStartUtc": "2026-12-08T04:55:55.6749277+00:00",
+  "executionEndUtc": "2026-12-08T05:00:16.4162571+00:00",
+  "queryWindow": {
+    "endEpochMs": 1796706076000,
+    "beginEpochMs": 1796705745000
+  },
+  "counts": {
+    "attempts": 25,
+    "experimentSpans": 25,
+    "assessmentSpans": 25,
+    "judgeSpans": 25,
+    "rubricEvents": 25,
+    "criterionEvents": 275,
+    "evaluatedCriteria": 275,
+    "interactionRecords": 25,
+    "contextRequests": 0,
+    "contextEvents": 0
+  },
+  "checks": [
+    "IDs, iterations, parent spans and trace IDs",
+    "assessment-event outcomes and decisions",
+    "assessment and judge model IDs, token usage and latency",
+    "captured prompt and model response fields",
+    "fixture context consistency across iterations",
+    "criterion scores, statuses, explanations and correlations",
+    "dashboard-window event and span isolation"
+  ],
+  "discrepancies": []
+}

@@ -1,0 +1,67 @@
+{
+  "experimentRunId": "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216",
+  "executionCommit": "0fe62d87b9e75ec996a7a94dca4621afccb82291",
+  "dashboardWindow": {
+    "startUtc": "2026-12-08T04:55:45.000Z",
+    "endUtc": "2026-12-08T05:01:16.000Z",
+    "beginEpochMs": 1796705745000,
+    "endEpochMs": 1796706076000
+  },
+  "pages": [
+    {
+      "dashboardPage": "01 - Quality overview",
+      "permalink": "https://onenr.io/0OQM0M1pNjG",
+      "screenshotPrefix": "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-01",
+      "screenshots": [
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-01.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-01-presentation.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-01-horizontal-02.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-01-horizontal-02-presentation.png"
+      ]
+    },
+    {
+      "dashboardPage": "02 - Prompt and context experiments",
+      "permalink": "https://onenr.io/0ERPyg1AkjW",
+      "screenshotPrefix": "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-02",
+      "screenshots": [
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-02.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-02-presentation.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-02-horizontal-02.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-02-horizontal-02-presentation.png"
+      ]
+    },
+    {
+      "dashboardPage": "03 - Investigate decisions",
+      "permalink": "https://onenr.io/0vwBgxdlVRp",
+      "screenshotPrefix": "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-03",
+      "screenshots": [
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-03.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-03-presentation.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-03-horizontal-02.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-03-horizontal-02-presentation.png"
+      ]
+    },
+    {
+      "dashboardPage": "04 - Efficiency and evaluation cost",
+      "permalink": "https://onenr.io/0qwLNo1vzj5",
+      "screenshotPrefix": "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-04",
+      "screenshots": [
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-04.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-04-presentation.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-04-horizontal-02.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-04-horizontal-02-presentation.png"
+      ]
+    },
+    {
+      "dashboardPage": "05 - Knowledge Discovery & Context Quality",
+      "permalink": "https://onenr.io/0Bj3aEdYZwX",
+      "screenshotPrefix": "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-05",
+      "screenshots": [
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-05.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-05-presentation.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-05-horizontal-02.png",
+        "revision1-v3-0fe62d8-20261208T045540Z-b2a7b216-dashboard-05-horizontal-02-presentation.png"
+      ]
+    }
+  ]
+}
