@@ -1,0 +1,57 @@
+{
+  "experimentRunId": "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c",
+  "executionCommit": "f9c564f17089e848aa5e42f2bbb37007ae22d74c",
+  "dashboardWindow": {
+    "startUtc": "2026-12-08T01:45:15.037Z",
+    "endUtc": "2026-12-08T02:15:15.037Z",
+    "beginEpochMs": 1796694315037,
+    "endEpochMs": 1796696115037
+  },
+  "pages": [
+    {
+      "dashboardPage": "01 - Quality overview",
+      "permalink": "https://onenr.io/08wo05DxYRx",
+      "screenshotPrefix": "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-01",
+      "screenshots": [
+        "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-01.png",
+        "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-01-horizontal-02.png"
+      ]
+    },
+    {
+      "dashboardPage": "02 - Prompt and context experiments",
+      "permalink": "https://onenr.io/0dQel2Pp5je",
+      "screenshotPrefix": "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-02",
+      "screenshots": [
+        "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-02.png",
+        "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-02-horizontal-02.png"
+      ]
+    },
+    {
+      "dashboardPage": "03 - Investigate decisions",
+      "permalink": "https://onenr.io/0bRmK7gYWQy",
+      "screenshotPrefix": "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-03",
+      "screenshots": [
+        "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-03.png",
+        "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-03-horizontal-02.png"
+      ]
+    },
+    {
+      "dashboardPage": "04 - Efficiency and evaluation cost",
+      "permalink": "https://onenr.io/0bRKKmeG9RE",
+      "screenshotPrefix": "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-04",
+      "screenshots": [
+        "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-04.png",
+        "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-04-horizontal-02.png"
+      ]
+    },
+    {
+      "dashboardPage": "05 - Knowledge Discovery & Context Quality",
+      "permalink": "https://onenr.io/0MRNGVor5jn",
+      "screenshotPrefix": "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-05",
+      "screenshots": [
+        "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-05.png",
+        "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-dashboard-05-horizontal-02.png"
+      ]
+    }
+  ]
+}

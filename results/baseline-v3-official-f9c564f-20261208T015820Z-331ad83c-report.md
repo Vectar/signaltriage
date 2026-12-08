@@ -31,8 +31,27 @@ dotnet run --no-build --project SignalTriage.Runner -- --prompt baseline-v3 --ru
 - [New Relic count and span reconciliation](./baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-newrelic.json).
 - [Assessment-level New Relic events](./baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-events.json).
 - [Captured synthetic interactions and criterion explanations](./baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-content.json).
+- [Dashboard permalink and screenshot manifest](./baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-permalinks.json): all five pages use the fixed window `2026-12-08T01:45:15.037Z` to `2026-12-08T02:15:15.037Z`, which contains the complete run. Each page has an overview and a horizontally scrolled view for table columns.
 
-The content artifact contains synthetic prompts, incident contexts, model responses, and judge explanations. These local experiment artifacts are ignored by Git and should be handled as content-bearing data.
+The raw results, synthetic interactions, telemetry reconciliation, and dashboard screenshots are intentionally committed as presentation evidence. They contain synthetic prompts, incident contexts, model responses, and judge explanations and must still be reviewed as content-bearing data before sharing. Do not commit browser profiles, authentication state, API keys, or other credentials; this policy does not authorize committing real incident content.
+
+The [reusable Playwright collector](../scripts/capture-dashboard-evidence.cjs) uses an already authenticated browser and does not save browser state. For example, install `playwright-core` outside the repository and launch Edge with a separate profile outside the repository:
+
+```powershell
+npm install --prefix "$env:LOCALAPPDATA\SignalTriagePlaywright" --no-save --no-package-lock playwright-core
+$env:NODE_PATH = "$env:LOCALAPPDATA\SignalTriagePlaywright\node_modules"
+$profile = Join-Path $env:TEMP "SignalTriageEvidence-$([guid]::NewGuid())"
+Start-Process 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' -ArgumentList @('--remote-debugging-port=9222', "--user-data-dir=`"$profile`"")
+```
+
+Log in, focus the New Relic dashboard tab, and reduce browser zoom until the complete dashboard fits vertically (25% was used for these captures). The debugging endpoint grants control of the browser: keep it on loopback, and protect and remove the separate profile when finished. From the repository root:
+
+```powershell
+$env:SIGNALTRIAGE_CDP_URL = 'http://127.0.0.1:9222'
+node scripts\capture-dashboard-evidence.cjs results\baseline-v3-official-f9c564f-20261208T015820Z-331ad83c-permalinks.json
+```
+
+The collector validates the selected page, absolute time range, and widget titles; it stops if the dashboard is hidden, loading, or vertically clipped. It captures additional horizontal views where needed and updates the manifest after all pages succeed. Browser tables can still truncate individual cell text and display only visible rows; use the raw JSON artifacts for complete interaction content and evaluation details. Review screenshots and the manifest before committing them.
 
 ## Evaluation results
 
