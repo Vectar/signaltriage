@@ -1,0 +1,913 @@
+{
+  "assessCounts": {
+    "results": [
+      {
+        "average.signaltriage.assessment_latency_ms": 3377.6970360000005,
+        "average.signaltriage.assessment_model_call_latency_ms": 3377.4326680000004,
+        "average.signaltriage.assessment_processing_latency_ms": 0.2643680000000313,
+        "count": 25,
+        "count.gen_ai.usage.input_tokens": 25,
+        "count.gen_ai.usage.output_tokens": 25,
+        "count.signaltriage.assessment_context": 25,
+        "count.signaltriage.assessment_model_call_latency_ms": 25,
+        "count.signaltriage.assessment_processing_latency_ms": 25,
+        "count.signaltriage.model_response": 25,
+        "count.signaltriage.prompt_content": 25,
+        "sum.gen_ai.usage.input_tokens": 8350.0,
+        "sum.gen_ai.usage.output_tokens": 10684.0,
+        "sum.gen_ai.usage.total_tokens": 19034.0,
+        "uniqueCount.signaltriage.assessment_id": 25
+      }
+    ]
+  },
+  "assessRows": {
+    "results": [
+      {
+        "gen_ai.usage.input_tokens": 333,
+        "gen_ai.usage.output_tokens": 303,
+        "gen_ai.usage.total_tokens": 636,
+        "id": "cbaa2db2a1cc90bc",
+        "parent.id": "74010dddd2d0f60b",
+        "signaltriage.assessment_id": "e3799b4f834840dc9f619a4a39f95640",
+        "signaltriage.assessment_latency_ms": 2313.1882,
+        "signaltriage.assessment_model_call_latency_ms": 2313.0484,
+        "signaltriage.assessment_processing_latency_ms": 0.13979999999992287,
+        "signaltriage.iteration": 5,
+        "timestamp": 1796695401976,
+        "trace.id": "1efe69dc39baec4fd93e23d02ecc5a71"
+      },
+      {
+        "gen_ai.usage.input_tokens": 328,
+        "gen_ai.usage.output_tokens": 383,
+        "gen_ai.usage.total_tokens": 711,
+        "id": "63b50f246eb2cd0c",
+        "parent.id": "01f821499ea6c074",
+        "signaltriage.assessment_id": "c088d57b29f04658ba4567269598f910",
+        "signaltriage.assessment_latency_ms": 3063.1014,
+        "signaltriage.assessment_model_call_latency_ms": 3062.9959,
+        "signaltriage.assessment_processing_latency_ms": 0.10550000000012005,
+        "signaltriage.iteration": 5,
+        "timestamp": 1796695392508,
+        "trace.id": "de0bb26bab3ee35e3cbaf5f3efc21b01"
+      },
+      {
+        "gen_ai.usage.input_tokens": 330,
+        "gen_ai.usage.output_tokens": 528,
+        "gen_ai.usage.total_tokens": 858,
+        "id": "92d74ff2ba38f2d8",
+        "parent.id": "f33fedd9615ebbcf",
+        "signaltriage.assessment_id": "77aa2a75be104643b61563cf52a255eb",
+        "signaltriage.assessment_latency_ms": 3956.2001,
+        "signaltriage.assessment_model_call_latency_ms": 3956.1479,
+        "signaltriage.assessment_processing_latency_ms": 0.0522000000000844,
+        "signaltriage.iteration": 5,
+        "timestamp": 1796695381231,
+        "trace.id": "1d4c5e6c059f967199d9ee63e641f890"
+      },
+      {
+        "gen_ai.usage.input_tokens": 337,
+        "gen_ai.usage.output_tokens": 504,
+        "gen_ai.usage.total_tokens": 841,
+        "id": "a0960bdc49d710ff",
+        "parent.id": "6b8bbd5d1c2a86a5",
+        "signaltriage.assessment_id": "5218944cc61a4569bb0d1808099e53f7",
+        "signaltriage.assessment_latency_ms": 3734.1483,
+        "signaltriage.assessment_model_call_latency_ms": 3733.9707,
+        "signaltriage.assessment_processing_latency_ms": 0.177599999999984,
+        "signaltriage.iteration": 5,
+        "timestamp": 1796695370680,
+        "trace.id": "6112dc82a3ed68fcb73f22d46da34f05"
+      },
+      {
+        "gen_ai.usage.input_tokens": 342,
+        "gen_ai.usage.output_tokens": 517,
+        "gen_ai.usage.total_tokens": 859,
+        "id": "1fec78386a51c84c",
+        "parent.id": "b3e127f8000c1398",
+        "signaltriage.assessment_id": "41afca00d5374482b83d29e36bad2795",
+        "signaltriage.assessment_latency_ms": 3626.0043,
+        "signaltriage.assessment_model_call_latency_ms": 3625.853,
+        "signaltriage.assessment_processing_latency_ms": 0.151299999999992,
+        "signaltriage.iteration": 5,
+        "timestamp": 1796695358958,
+        "trace.id": "b2c68c0f6ab7417bcc161907e5147037"
+      },
+      {
+        "gen_ai.usage.input_tokens": 333,
+        "gen_ai.usage.output_tokens": 287,
+        "gen_ai.usage.total_tokens": 620,
+        "id": "a80d63cb8ec5dc9f",
+        "parent.id": "7dd97ed1671931cb",
+        "signaltriage.assessment_id": "5b578e3d4587472b801a813fff1e26ea",
+        "signaltriage.assessment_latency_ms": 2135.2094,
+        "signaltriage.assessment_model_call_latency_ms": 2135.1208,
+        "signaltriage.assessment_processing_latency_ms": 0.0886000000000422,
+        "signaltriage.iteration": 4,
+        "timestamp": 1796695349727,
+        "trace.id": "3d2620a19fb78b71c98fae1accb7edd4"
+      },
+      {
+        "gen_ai.usage.input_tokens": 328,
+        "gen_ai.usage.output_tokens": 441,
+        "gen_ai.usage.total_tokens": 769,
+        "id": "d6602ad7c22026ae",
+        "parent.id": "06e17443cb17cd20",
+        "signaltriage.assessment_id": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "signaltriage.assessment_latency_ms": 3255.6626,
+        "signaltriage.assessment_model_call_latency_ms": 3255.6085,
+        "signaltriage.assessment_processing_latency_ms": 0.05410000000028958,
+        "signaltriage.iteration": 4,
+        "timestamp": 1796695338857,
+        "trace.id": "c69241a7efeb9549b78690e9a1b8d916"
+      },
+      {
+        "gen_ai.usage.input_tokens": 330,
+        "gen_ai.usage.output_tokens": 559,
+        "gen_ai.usage.total_tokens": 889,
+        "id": "439eb6db84d59e96",
+        "parent.id": "24ce5443dc2d64f4",
+        "signaltriage.assessment_id": "d8e11157d21f4d259b26687c97c9dec7",
+        "signaltriage.assessment_latency_ms": 3912.3833,
+        "signaltriage.assessment_model_call_latency_ms": 3912.2837,
+        "signaltriage.assessment_processing_latency_ms": 0.09960000000000946,
+        "signaltriage.iteration": 4,
+        "timestamp": 1796695323046,
+        "trace.id": "6051ca0d88f39911a86ec8f352868346"
+      },
+      {
+        "gen_ai.usage.input_tokens": 337,
+        "gen_ai.usage.output_tokens": 356,
+        "gen_ai.usage.total_tokens": 693,
+        "id": "1706697f5490bc8e",
+        "parent.id": "a7f5db36e3be3a1f",
+        "signaltriage.assessment_id": "0eb865333d8d42c89fe20987d30584f9",
+        "signaltriage.assessment_latency_ms": 2785.8308,
+        "signaltriage.assessment_model_call_latency_ms": 2785.7424,
+        "signaltriage.assessment_processing_latency_ms": 0.0884000000000924,
+        "signaltriage.iteration": 4,
+        "timestamp": 1796695312946,
+        "trace.id": "689e064ed90efbdcdff8234af94adf37"
+      },
+      {
+        "gen_ai.usage.input_tokens": 342,
+        "gen_ai.usage.output_tokens": 476,
+        "gen_ai.usage.total_tokens": 818,
+        "id": "d38deeafaac1ffef",
+        "parent.id": "bf7ef342e8ced8d6",
+        "signaltriage.assessment_id": "2d04c5df6ab041d2b515bca529c47fc7",
+        "signaltriage.assessment_latency_ms": 3784.6054,
+        "signaltriage.assessment_model_call_latency_ms": 3784.476,
+        "signaltriage.assessment_processing_latency_ms": 0.129399999999805,
+        "signaltriage.iteration": 4,
+        "timestamp": 1796695300423,
+        "trace.id": "4d9128131760e53bd3fe84d105967932"
+      },
+      {
+        "gen_ai.usage.input_tokens": 333,
+        "gen_ai.usage.output_tokens": 347,
+        "gen_ai.usage.total_tokens": 680,
+        "id": "7555e26c9a3dfc93",
+        "parent.id": "7fe0d0bdebd1cef1",
+        "signaltriage.assessment_id": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "signaltriage.assessment_latency_ms": 2879.5763,
+        "signaltriage.assessment_model_call_latency_ms": 2879.48,
+        "signaltriage.assessment_processing_latency_ms": 0.0963000000001557,
+        "signaltriage.iteration": 3,
+        "timestamp": 1796695291231,
+        "trace.id": "cc3219f441181a1c13f0d99422f73c03"
+      },
+      {
+        "gen_ai.usage.input_tokens": 328,
+        "gen_ai.usage.output_tokens": 372,
+        "gen_ai.usage.total_tokens": 700,
+        "id": "709ca3e1efcba8f4",
+        "parent.id": "6f4a89ce446257c9",
+        "signaltriage.assessment_id": "d3f9dba9aaef47a99243da9e00a620b2",
+        "signaltriage.assessment_latency_ms": 3296.3043,
+        "signaltriage.assessment_model_call_latency_ms": 3296.2208,
+        "signaltriage.assessment_processing_latency_ms": 0.08349999999973079,
+        "signaltriage.iteration": 3,
+        "timestamp": 1796695281480,
+        "trace.id": "9dadcc1b6456ad369c9bb033c7a0ac86"
+      },
+      {
+        "gen_ai.usage.input_tokens": 330,
+        "gen_ai.usage.output_tokens": 649,
+        "gen_ai.usage.total_tokens": 979,
+        "id": "8ec9279138cc15b5",
+        "parent.id": "1efc24c7591c1f2c",
+        "signaltriage.assessment_id": "b378a9dee15b499c82e0376f2dba5739",
+        "signaltriage.assessment_latency_ms": 4745.9959,
+        "signaltriage.assessment_model_call_latency_ms": 4745.8786,
+        "signaltriage.assessment_processing_latency_ms": 0.1172999999998865,
+        "signaltriage.iteration": 3,
+        "timestamp": 1796695267241,
+        "trace.id": "5f2bf6f56e2d9e235e7af576b4d18ae4"
+      },
+      {
+        "gen_ai.usage.input_tokens": 337,
+        "gen_ai.usage.output_tokens": 348,
+        "gen_ai.usage.total_tokens": 685,
+        "id": "083a2036da1f801f",
+        "parent.id": "7cd2a2381221ed3b",
+        "signaltriage.assessment_id": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "signaltriage.assessment_latency_ms": 2689.8091,
+        "signaltriage.assessment_model_call_latency_ms": 2689.6679,
+        "signaltriage.assessment_processing_latency_ms": 0.1412000000000262,
+        "signaltriage.iteration": 3,
+        "timestamp": 1796695255344,
+        "trace.id": "3a29140a4a08d80c8c692b8ea7151fb9"
+      },
+      {
+        "gen_ai.usage.input_tokens": 342,
+        "gen_ai.usage.output_tokens": 548,
+        "gen_ai.usage.total_tokens": 890,
+        "id": "08a00a5c4381134d",
+        "parent.id": "8e11164a10b0459f",
+        "signaltriage.assessment_id": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "signaltriage.assessment_latency_ms": 3905.2259,
+        "signaltriage.assessment_model_call_latency_ms": 3905.074,
+        "signaltriage.assessment_processing_latency_ms": 0.15189999999984138,
+        "signaltriage.iteration": 3,
+        "timestamp": 1796695244765,
+        "trace.id": "597f8a158e92aaf752085fc64681008c"
+      },
+      {
+        "gen_ai.usage.input_tokens": 333,
+        "gen_ai.usage.output_tokens": 328,
+        "gen_ai.usage.total_tokens": 661,
+        "id": "99852328eee1e174",
+        "parent.id": "4527b92c4769b52c",
+        "signaltriage.assessment_id": "d380ce5642b94d258fedca545601b767",
+        "signaltriage.assessment_latency_ms": 2590.0182,
+        "signaltriage.assessment_model_call_latency_ms": 2589.8962,
+        "signaltriage.assessment_processing_latency_ms": 0.12199999999984357,
+        "signaltriage.iteration": 2,
+        "timestamp": 1796695233946,
+        "trace.id": "968e0f7c280691e99268f1ce8274bd29"
+      },
+      {
+        "gen_ai.usage.input_tokens": 328,
+        "gen_ai.usage.output_tokens": 335,
+        "gen_ai.usage.total_tokens": 663,
+        "id": "895fa39ee87967a0",
+        "parent.id": "90f75a5b944fef0d",
+        "signaltriage.assessment_id": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "signaltriage.assessment_latency_ms": 2562.5576,
+        "signaltriage.assessment_model_call_latency_ms": 2562.4827,
+        "signaltriage.assessment_processing_latency_ms": 0.07490000000007058,
+        "signaltriage.iteration": 2,
+        "timestamp": 1796695222789,
+        "trace.id": "207b06fc3a1dc30078d442dbd6594e24"
+      },
+      {
+        "gen_ai.usage.input_tokens": 330,
+        "gen_ai.usage.output_tokens": 487,
+        "gen_ai.usage.total_tokens": 817,
+        "id": "67977b43591d623c",
+        "parent.id": "0ccecb473d641a02",
+        "signaltriage.assessment_id": "06865560ab354ffa94b1f99402fd393c",
+        "signaltriage.assessment_latency_ms": 3545.9558,
+        "signaltriage.assessment_model_call_latency_ms": 3545.7518,
+        "signaltriage.assessment_processing_latency_ms": 0.20400000000017826,
+        "signaltriage.iteration": 2,
+        "timestamp": 1796695208940,
+        "trace.id": "675a67d87da40d4db93cd66271576285"
+      },
+      {
+        "gen_ai.usage.input_tokens": 337,
+        "gen_ai.usage.output_tokens": 389,
+        "gen_ai.usage.total_tokens": 726,
+        "id": "0b179c28c58058f8",
+        "parent.id": "8d7f048a2ad5524e",
+        "signaltriage.assessment_id": "6ec029b5e71a404483000cee77c26369",
+        "signaltriage.assessment_latency_ms": 2881.2642,
+        "signaltriage.assessment_model_call_latency_ms": 2881.1739,
+        "signaltriage.assessment_processing_latency_ms": 0.09030000000029759,
+        "signaltriage.iteration": 2,
+        "timestamp": 1796695198709,
+        "trace.id": "c87ec14788be41d6a440bb67349cab40"
+      },
+      {
+        "gen_ai.usage.input_tokens": 342,
+        "gen_ai.usage.output_tokens": 465,
+        "gen_ai.usage.total_tokens": 807,
+        "id": "a491792bf818a7f8",
+        "parent.id": "a9d561592fb10cd9",
+        "signaltriage.assessment_id": "db9059f40073439aa4bd7e463e672bd1",
+        "signaltriage.assessment_latency_ms": 3356.2705,
+        "signaltriage.assessment_model_call_latency_ms": 3356.1723,
+        "signaltriage.assessment_processing_latency_ms": 0.09819999999990614,
+        "signaltriage.iteration": 2,
+        "timestamp": 1796695188439,
+        "trace.id": "3b2053fb10cc67f1b6f0f283d698f427"
+      },
+      {
+        "gen_ai.usage.input_tokens": 333,
+        "gen_ai.usage.output_tokens": 311,
+        "gen_ai.usage.total_tokens": 644,
+        "id": "9189f5c9301187f9",
+        "parent.id": "ada300d02dad2ecd",
+        "signaltriage.assessment_id": "40eb671aeef5489aa271ee80a5fa09c8",
+        "signaltriage.assessment_latency_ms": 2655.2907,
+        "signaltriage.assessment_model_call_latency_ms": 2655.1513,
+        "signaltriage.assessment_processing_latency_ms": 0.13940000000002328,
+        "signaltriage.iteration": 1,
+        "timestamp": 1796695179860,
+        "trace.id": "dfc988916dbabab6e44abe5d4ff78199"
+      },
+      {
+        "gen_ai.usage.input_tokens": 328,
+        "gen_ai.usage.output_tokens": 425,
+        "gen_ai.usage.total_tokens": 753,
+        "id": "48da9657bfa9438c",
+        "parent.id": "2b0244e594e45209",
+        "signaltriage.assessment_id": "ef2728fada274b2d84657d6ea20a5001",
+        "signaltriage.assessment_latency_ms": 4352.1171,
+        "signaltriage.assessment_model_call_latency_ms": 4352.0242,
+        "signaltriage.assessment_processing_latency_ms": 0.09290000000055443,
+        "signaltriage.iteration": 1,
+        "timestamp": 1796695168354,
+        "trace.id": "fd5986585b57963fa1b60c74b03438ac"
+      },
+      {
+        "gen_ai.usage.input_tokens": 330,
+        "gen_ai.usage.output_tokens": 417,
+        "gen_ai.usage.total_tokens": 747,
+        "id": "f26e7b240c23bc78",
+        "parent.id": "e869c67aadb01208",
+        "signaltriage.assessment_id": "9c437252e5cf45c0850c4274ac27c77d",
+        "signaltriage.assessment_latency_ms": 3345.2901,
+        "signaltriage.assessment_model_call_latency_ms": 3345.177,
+        "signaltriage.assessment_processing_latency_ms": 0.11310000000003129,
+        "signaltriage.iteration": 1,
+        "timestamp": 1796695156327,
+        "trace.id": "5b263cfffbf3a3daf1abdaee3c2a1c55"
+      },
+      {
+        "gen_ai.usage.input_tokens": 337,
+        "gen_ai.usage.output_tokens": 323,
+        "gen_ai.usage.total_tokens": 660,
+        "id": "be8cd849ba4e7359",
+        "parent.id": "631889392ef7c254",
+        "signaltriage.assessment_id": "98aa1c6aa8ef44599751df81ea8b1105",
+        "signaltriage.assessment_latency_ms": 3006.9665,
+        "signaltriage.assessment_model_call_latency_ms": 3006.8958,
+        "signaltriage.assessment_processing_latency_ms": 0.07070000000021537,
+        "signaltriage.iteration": 1,
+        "timestamp": 1796695146886,
+        "trace.id": "01443b4433088a9f38a35b705d92f4d0"
+      },
+      {
+        "gen_ai.usage.input_tokens": 342,
+        "gen_ai.usage.output_tokens": 586,
+        "gen_ai.usage.total_tokens": 928,
+        "id": "0fa991f14af14724",
+        "parent.id": "1c07214cbe32a2c6",
+        "signaltriage.assessment_id": "b822874f612440d8964547a70b429190",
+        "signaltriage.assessment_latency_ms": 6063.4499,
+        "signaltriage.assessment_model_call_latency_ms": 6059.5229,
+        "signaltriage.assessment_processing_latency_ms": 3.92699999999968,
+        "signaltriage.iteration": 1,
+        "timestamp": 1796695130871,
+        "trace.id": "0f400300aea96778a0b21e0c36447c3f"
+      }
+    ]
+  },
+  "context": {
+    "results": [
+      {
+        "count": 0,
+        "count.impact": 0,
+        "count.question": 0,
+        "count.reason": 0,
+        "uniqueCount.assessmentId": 0
+      }
+    ]
+  },
+  "criteria": {
+    "results": [
+      {
+        "count": 275,
+        "count.explanation": 275,
+        "evaluated": 275,
+        "uniqueCount.assessmentId": 25
+      }
+    ]
+  },
+  "events": {
+    "results": [
+      {
+        "count": 25,
+        "uniqueCount.assessmentId": 25
+      }
+    ]
+  },
+  "expCounts": {
+    "results": [
+      {
+        "average.duration.ms": 11181.007595999998,
+        "count": 25,
+        "uniqueCount.signaltriage.assessment_id": 25
+      }
+    ]
+  },
+  "expRows": {
+    "results": [
+      {
+        "duration.ms": 8411.0357,
+        "id": "74010dddd2d0f60b",
+        "signaltriage.assessment_id": "e3799b4f834840dc9f619a4a39f95640",
+        "signaltriage.iteration": 5,
+        "timestamp": 1796695401976,
+        "trace.id": "1efe69dc39baec4fd93e23d02ecc5a71"
+      },
+      {
+        "duration.ms": 9467.4743,
+        "id": "01f821499ea6c074",
+        "signaltriage.assessment_id": "c088d57b29f04658ba4567269598f910",
+        "signaltriage.iteration": 5,
+        "timestamp": 1796695392508,
+        "trace.id": "de0bb26bab3ee35e3cbaf5f3efc21b01"
+      },
+      {
+        "duration.ms": 11277.0633,
+        "id": "f33fedd9615ebbcf",
+        "signaltriage.assessment_id": "77aa2a75be104643b61563cf52a255eb",
+        "signaltriage.iteration": 5,
+        "timestamp": 1796695381231,
+        "trace.id": "1d4c5e6c059f967199d9ee63e641f890"
+      },
+      {
+        "duration.ms": 10551.4211,
+        "id": "6b8bbd5d1c2a86a5",
+        "signaltriage.assessment_id": "5218944cc61a4569bb0d1808099e53f7",
+        "signaltriage.iteration": 5,
+        "timestamp": 1796695370680,
+        "trace.id": "6112dc82a3ed68fcb73f22d46da34f05"
+      },
+      {
+        "duration.ms": 11721.8077,
+        "id": "b3e127f8000c1398",
+        "signaltriage.assessment_id": "41afca00d5374482b83d29e36bad2795",
+        "signaltriage.iteration": 5,
+        "timestamp": 1796695358958,
+        "trace.id": "b2c68c0f6ab7417bcc161907e5147037"
+      },
+      {
+        "duration.ms": 9230.6979,
+        "id": "7dd97ed1671931cb",
+        "signaltriage.assessment_id": "5b578e3d4587472b801a813fff1e26ea",
+        "signaltriage.iteration": 4,
+        "timestamp": 1796695349727,
+        "trace.id": "3d2620a19fb78b71c98fae1accb7edd4"
+      },
+      {
+        "duration.ms": 10870.5634,
+        "id": "06e17443cb17cd20",
+        "signaltriage.assessment_id": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "signaltriage.iteration": 4,
+        "timestamp": 1796695338857,
+        "trace.id": "c69241a7efeb9549b78690e9a1b8d916"
+      },
+      {
+        "duration.ms": 15811.0385,
+        "id": "24ce5443dc2d64f4",
+        "signaltriage.assessment_id": "d8e11157d21f4d259b26687c97c9dec7",
+        "signaltriage.iteration": 4,
+        "timestamp": 1796695323046,
+        "trace.id": "6051ca0d88f39911a86ec8f352868346"
+      },
+      {
+        "duration.ms": 10099.049,
+        "id": "a7f5db36e3be3a1f",
+        "signaltriage.assessment_id": "0eb865333d8d42c89fe20987d30584f9",
+        "signaltriage.iteration": 4,
+        "timestamp": 1796695312946,
+        "trace.id": "689e064ed90efbdcdff8234af94adf37"
+      },
+      {
+        "duration.ms": 12523.3712,
+        "id": "bf7ef342e8ced8d6",
+        "signaltriage.assessment_id": "2d04c5df6ab041d2b515bca529c47fc7",
+        "signaltriage.iteration": 4,
+        "timestamp": 1796695300423,
+        "trace.id": "4d9128131760e53bd3fe84d105967932"
+      },
+      {
+        "duration.ms": 9192.1101,
+        "id": "7fe0d0bdebd1cef1",
+        "signaltriage.assessment_id": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "signaltriage.iteration": 3,
+        "timestamp": 1796695291231,
+        "trace.id": "cc3219f441181a1c13f0d99422f73c03"
+      },
+      {
+        "duration.ms": 9751.425,
+        "id": "6f4a89ce446257c9",
+        "signaltriage.assessment_id": "d3f9dba9aaef47a99243da9e00a620b2",
+        "signaltriage.iteration": 3,
+        "timestamp": 1796695281479,
+        "trace.id": "9dadcc1b6456ad369c9bb033c7a0ac86"
+      },
+      {
+        "duration.ms": 14238.3767,
+        "id": "1efc24c7591c1f2c",
+        "signaltriage.assessment_id": "b378a9dee15b499c82e0376f2dba5739",
+        "signaltriage.iteration": 3,
+        "timestamp": 1796695267241,
+        "trace.id": "5f2bf6f56e2d9e235e7af576b4d18ae4"
+      },
+      {
+        "duration.ms": 11897.5987,
+        "id": "7cd2a2381221ed3b",
+        "signaltriage.assessment_id": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "signaltriage.iteration": 3,
+        "timestamp": 1796695255343,
+        "trace.id": "3a29140a4a08d80c8c692b8ea7151fb9"
+      },
+      {
+        "duration.ms": 10578.3319,
+        "id": "8e11164a10b0459f",
+        "signaltriage.assessment_id": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "signaltriage.iteration": 3,
+        "timestamp": 1796695244765,
+        "trace.id": "597f8a158e92aaf752085fc64681008c"
+      },
+      {
+        "duration.ms": 10818.8247,
+        "id": "4527b92c4769b52c",
+        "signaltriage.assessment_id": "d380ce5642b94d258fedca545601b767",
+        "signaltriage.iteration": 2,
+        "timestamp": 1796695233946,
+        "trace.id": "968e0f7c280691e99268f1ce8274bd29"
+      },
+      {
+        "duration.ms": 11157.0992,
+        "id": "90f75a5b944fef0d",
+        "signaltriage.assessment_id": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "signaltriage.iteration": 2,
+        "timestamp": 1796695222789,
+        "trace.id": "207b06fc3a1dc30078d442dbd6594e24"
+      },
+      {
+        "duration.ms": 13849.042,
+        "id": "0ccecb473d641a02",
+        "signaltriage.assessment_id": "06865560ab354ffa94b1f99402fd393c",
+        "signaltriage.iteration": 2,
+        "timestamp": 1796695208940,
+        "trace.id": "675a67d87da40d4db93cd66271576285"
+      },
+      {
+        "duration.ms": 10231.128,
+        "id": "8d7f048a2ad5524e",
+        "signaltriage.assessment_id": "6ec029b5e71a404483000cee77c26369",
+        "signaltriage.iteration": 2,
+        "timestamp": 1796695198709,
+        "trace.id": "c87ec14788be41d6a440bb67349cab40"
+      },
+      {
+        "duration.ms": 10269.9486,
+        "id": "a9d561592fb10cd9",
+        "signaltriage.assessment_id": "db9059f40073439aa4bd7e463e672bd1",
+        "signaltriage.iteration": 2,
+        "timestamp": 1796695188439,
+        "trace.id": "3b2053fb10cc67f1b6f0f283d698f427"
+      },
+      {
+        "duration.ms": 8578.6229,
+        "id": "ada300d02dad2ecd",
+        "signaltriage.assessment_id": "40eb671aeef5489aa271ee80a5fa09c8",
+        "signaltriage.iteration": 1,
+        "timestamp": 1796695179860,
+        "trace.id": "dfc988916dbabab6e44abe5d4ff78199"
+      },
+      {
+        "duration.ms": 11506.2749,
+        "id": "2b0244e594e45209",
+        "signaltriage.assessment_id": "ef2728fada274b2d84657d6ea20a5001",
+        "signaltriage.iteration": 1,
+        "timestamp": 1796695168354,
+        "trace.id": "fd5986585b57963fa1b60c74b03438ac"
+      },
+      {
+        "duration.ms": 12026.4616,
+        "id": "e869c67aadb01208",
+        "signaltriage.assessment_id": "9c437252e5cf45c0850c4274ac27c77d",
+        "signaltriage.iteration": 1,
+        "timestamp": 1796695156327,
+        "trace.id": "5b263cfffbf3a3daf1abdaee3c2a1c55"
+      },
+      {
+        "duration.ms": 9441.5742,
+        "id": "631889392ef7c254",
+        "signaltriage.assessment_id": "98aa1c6aa8ef44599751df81ea8b1105",
+        "signaltriage.iteration": 1,
+        "timestamp": 1796695146886,
+        "trace.id": "01443b4433088a9f38a35b705d92f4d0"
+      },
+      {
+        "duration.ms": 16024.8493,
+        "id": "1c07214cbe32a2c6",
+        "signaltriage.assessment_id": "b822874f612440d8964547a70b429190",
+        "signaltriage.iteration": 1,
+        "timestamp": 1796695130861,
+        "trace.id": "0f400300aea96778a0b21e0c36447c3f"
+      }
+    ]
+  },
+  "judgeCounts": {
+    "results": [
+      {
+        "average.signaltriage.judge_latency_ms": 6656.0443,
+        "count": 25,
+        "count.gen_ai.usage.input_tokens": 25,
+        "count.gen_ai.usage.output_tokens": 25,
+        "count.signaltriage.judge_latency_ms": 25,
+        "sum.gen_ai.usage.input_tokens": 20203.0,
+        "sum.gen_ai.usage.output_tokens": 23363.0,
+        "sum.gen_ai.usage.total_tokens": 43566.0,
+        "uniqueCount.signaltriage.judge_evaluation_id": 25
+      }
+    ]
+  },
+  "judgeRows": {
+    "results": [
+      {
+        "gen_ai.usage.input_tokens": 779,
+        "gen_ai.usage.output_tokens": 711,
+        "gen_ai.usage.total_tokens": 1490,
+        "id": "cdaa9afe86764749",
+        "parent.id": "74010dddd2d0f60b",
+        "signaltriage.judge_evaluation_id": "b3e9f05c1a834b66903ea469a7c7d1f8",
+        "signaltriage.judge_latency_ms": 5035.4064,
+        "timestamp": 1796695404289,
+        "trace.id": "1efe69dc39baec4fd93e23d02ecc5a71"
+      },
+      {
+        "gen_ai.usage.input_tokens": 765,
+        "gen_ai.usage.output_tokens": 738,
+        "gen_ai.usage.total_tokens": 1503,
+        "id": "e562711300ad15b0",
+        "parent.id": "01f821499ea6c074",
+        "signaltriage.judge_evaluation_id": "3ad550da86b549029bcaa9f249621d41",
+        "signaltriage.judge_latency_ms": 5300.3183,
+        "timestamp": 1796695395572,
+        "trace.id": "de0bb26bab3ee35e3cbaf5f3efc21b01"
+      },
+      {
+        "gen_ai.usage.input_tokens": 836,
+        "gen_ai.usage.output_tokens": 901,
+        "gen_ai.usage.total_tokens": 1737,
+        "id": "5df9ed032fbad3a5",
+        "parent.id": "f33fedd9615ebbcf",
+        "signaltriage.judge_evaluation_id": "a0c4b78407ea4a53a0ff86d6fa26aaeb",
+        "signaltriage.judge_latency_ms": 6141.1658,
+        "timestamp": 1796695385187,
+        "trace.id": "1d4c5e6c059f967199d9ee63e641f890"
+      },
+      {
+        "gen_ai.usage.input_tokens": 786,
+        "gen_ai.usage.output_tokens": 816,
+        "gen_ai.usage.total_tokens": 1602,
+        "id": "b186b6a7e82be27b",
+        "parent.id": "6b8bbd5d1c2a86a5",
+        "signaltriage.judge_evaluation_id": "c257108e9a2e4b08b57a515161056c1a",
+        "signaltriage.judge_latency_ms": 5694.4729,
+        "timestamp": 1796695374414,
+        "trace.id": "6112dc82a3ed68fcb73f22d46da34f05"
+      },
+      {
+        "gen_ai.usage.input_tokens": 874,
+        "gen_ai.usage.output_tokens": 977,
+        "gen_ai.usage.total_tokens": 1851,
+        "id": "53b055a6fcad1a3a",
+        "parent.id": "b3e127f8000c1398",
+        "signaltriage.judge_evaluation_id": "6970aa9d13f748559df5bf7c10658250",
+        "signaltriage.judge_latency_ms": 6957.0546,
+        "timestamp": 1796695362584,
+        "trace.id": "b2c68c0f6ab7417bcc161907e5147037"
+      },
+      {
+        "gen_ai.usage.input_tokens": 778,
+        "gen_ai.usage.output_tokens": 836,
+        "gen_ai.usage.total_tokens": 1614,
+        "id": "96ce9241bfcd4414",
+        "parent.id": "7dd97ed1671931cb",
+        "signaltriage.judge_evaluation_id": "23ae273c53784f26b7124b4e3c08ca87",
+        "signaltriage.judge_latency_ms": 5996.8008,
+        "timestamp": 1796695351863,
+        "trace.id": "3d2620a19fb78b71c98fae1accb7edd4"
+      },
+      {
+        "gen_ai.usage.input_tokens": 788,
+        "gen_ai.usage.output_tokens": 829,
+        "gen_ai.usage.total_tokens": 1617,
+        "id": "4b05258e782dd510",
+        "parent.id": "06e17443cb17cd20",
+        "signaltriage.judge_evaluation_id": "e4c8cc7d824d40918107c42b9f53027f",
+        "signaltriage.judge_latency_ms": 6466.9875,
+        "timestamp": 1796695342112,
+        "trace.id": "c69241a7efeb9549b78690e9a1b8d916"
+      },
+      {
+        "gen_ai.usage.input_tokens": 821,
+        "gen_ai.usage.output_tokens": 1520,
+        "gen_ai.usage.total_tokens": 2341,
+        "id": "ee689f34a34e7107",
+        "parent.id": "24ce5443dc2d64f4",
+        "signaltriage.judge_evaluation_id": "33968d175ef6461f8ab05c7a99361b6b",
+        "signaltriage.judge_latency_ms": 10711.3038,
+        "timestamp": 1796695326958,
+        "trace.id": "6051ca0d88f39911a86ec8f352868346"
+      },
+      {
+        "gen_ai.usage.input_tokens": 801,
+        "gen_ai.usage.output_tokens": 853,
+        "gen_ai.usage.total_tokens": 1654,
+        "id": "8a23e01846164288",
+        "parent.id": "a7f5db36e3be3a1f",
+        "signaltriage.judge_evaluation_id": "9f332f07b1094f9abbf1b6a1b613142d",
+        "signaltriage.judge_latency_ms": 6188.571,
+        "timestamp": 1796695315732,
+        "trace.id": "689e064ed90efbdcdff8234af94adf37"
+      },
+      {
+        "gen_ai.usage.input_tokens": 851,
+        "gen_ai.usage.output_tokens": 1034,
+        "gen_ai.usage.total_tokens": 1885,
+        "id": "a6ea320059da9ef0",
+        "parent.id": "bf7ef342e8ced8d6",
+        "signaltriage.judge_evaluation_id": "7a335684fece486086bc3c7902b2c05b",
+        "signaltriage.judge_latency_ms": 7391.5759,
+        "timestamp": 1796695304208,
+        "trace.id": "4d9128131760e53bd3fe84d105967932"
+      },
+      {
+        "gen_ai.usage.input_tokens": 768,
+        "gen_ai.usage.output_tokens": 681,
+        "gen_ai.usage.total_tokens": 1449,
+        "id": "7cf4612df7d81858",
+        "parent.id": "7fe0d0bdebd1cef1",
+        "signaltriage.judge_evaluation_id": "818c1a6cff414c2fbdc68e35506259e1",
+        "signaltriage.judge_latency_ms": 5263.9364,
+        "timestamp": 1796695294111,
+        "trace.id": "cc3219f441181a1c13f0d99422f73c03"
+      },
+      {
+        "gen_ai.usage.input_tokens": 774,
+        "gen_ai.usage.output_tokens": 677,
+        "gen_ai.usage.total_tokens": 1451,
+        "id": "fdc08dcf2f92d115",
+        "parent.id": "6f4a89ce446257c9",
+        "signaltriage.judge_evaluation_id": "ac0f2896b4444eb89613d1f75f297f75",
+        "signaltriage.judge_latency_ms": 5311.1068,
+        "timestamp": 1796695284776,
+        "trace.id": "9dadcc1b6456ad369c9bb033c7a0ac86"
+      },
+      {
+        "gen_ai.usage.input_tokens": 812,
+        "gen_ai.usage.output_tokens": 1196,
+        "gen_ai.usage.total_tokens": 2008,
+        "id": "78f28d2e4cf06945",
+        "parent.id": "1efc24c7591c1f2c",
+        "signaltriage.judge_evaluation_id": "50836f81844145d981f697056cc8bc33",
+        "signaltriage.judge_latency_ms": 8393.9907,
+        "timestamp": 1796695271987,
+        "trace.id": "5f2bf6f56e2d9e235e7af576b4d18ae4"
+      },
+      {
+        "gen_ai.usage.input_tokens": 801,
+        "gen_ai.usage.output_tokens": 1133,
+        "gen_ai.usage.total_tokens": 1934,
+        "id": "a1c7969684986a77",
+        "parent.id": "7cd2a2381221ed3b",
+        "signaltriage.judge_evaluation_id": "cd4f2712cb55497fbe06babc96bffd8f",
+        "signaltriage.judge_latency_ms": 8075.2706,
+        "timestamp": 1796695258034,
+        "trace.id": "3a29140a4a08d80c8c692b8ea7151fb9"
+      },
+      {
+        "gen_ai.usage.input_tokens": 874,
+        "gen_ai.usage.output_tokens": 796,
+        "gen_ai.usage.total_tokens": 1670,
+        "id": "f5ccef7983eae77f",
+        "parent.id": "8e11164a10b0459f",
+        "signaltriage.judge_evaluation_id": "19821e02b19b4a7f81431ff83867075c",
+        "signaltriage.judge_latency_ms": 5560.8799,
+        "timestamp": 1796695248671,
+        "trace.id": "597f8a158e92aaf752085fc64681008c"
+      },
+      {
+        "gen_ai.usage.input_tokens": 767,
+        "gen_ai.usage.output_tokens": 1027,
+        "gen_ai.usage.total_tokens": 1794,
+        "id": "0efd3d208cf142a6",
+        "parent.id": "4527b92c4769b52c",
+        "signaltriage.judge_evaluation_id": "467f23cf74e3423c8dce19ae08263ff0",
+        "signaltriage.judge_latency_ms": 7034.3985,
+        "timestamp": 1796695236536,
+        "trace.id": "968e0f7c280691e99268f1ce8274bd29"
+      },
+      {
+        "gen_ai.usage.input_tokens": 793,
+        "gen_ai.usage.output_tokens": 1038,
+        "gen_ai.usage.total_tokens": 1831,
+        "id": "27b7a6c6361dddbb",
+        "parent.id": "90f75a5b944fef0d",
+        "signaltriage.judge_evaluation_id": "bef4e1c33c414ea38b4f9491155b9317",
+        "signaltriage.judge_latency_ms": 7435.8834,
+        "timestamp": 1796695225352,
+        "trace.id": "207b06fc3a1dc30078d442dbd6594e24"
+      },
+      {
+        "gen_ai.usage.input_tokens": 820,
+        "gen_ai.usage.output_tokens": 1208,
+        "gen_ai.usage.total_tokens": 2028,
+        "id": "8b689fde0e964144",
+        "parent.id": "0ccecb473d641a02",
+        "signaltriage.judge_evaluation_id": "fcde03ae5f8048b788f567914c8923c1",
+        "signaltriage.judge_latency_ms": 9106.598,
+        "timestamp": 1796695212486,
+        "trace.id": "675a67d87da40d4db93cd66271576285"
+      },
+      {
+        "gen_ai.usage.input_tokens": 804,
+        "gen_ai.usage.output_tokens": 906,
+        "gen_ai.usage.total_tokens": 1710,
+        "id": "c4d4f501c7109be2",
+        "parent.id": "8d7f048a2ad5524e",
+        "signaltriage.judge_evaluation_id": "bc8612e88f114abe819c6f1422ea52e6",
+        "signaltriage.judge_latency_ms": 6238.5454,
+        "timestamp": 1796695201590,
+        "trace.id": "c87ec14788be41d6a440bb67349cab40"
+      },
+      {
+        "gen_ai.usage.input_tokens": 862,
+        "gen_ai.usage.output_tokens": 866,
+        "gen_ai.usage.total_tokens": 1728,
+        "id": "a97641bdadfcb712",
+        "parent.id": "a9d561592fb10cd9",
+        "signaltriage.judge_evaluation_id": "1094fbf157c6400c8b5c5f8063e00f6a",
+        "signaltriage.judge_latency_ms": 5727.0387,
+        "timestamp": 1796695191795,
+        "trace.id": "3b2053fb10cc67f1b6f0f283d698f427"
+      },
+      {
+        "gen_ai.usage.input_tokens": 759,
+        "gen_ai.usage.output_tokens": 726,
+        "gen_ai.usage.total_tokens": 1485,
+        "id": "caa0794e1a0bdadc",
+        "parent.id": "ada300d02dad2ecd",
+        "signaltriage.judge_evaluation_id": "e032d9ff0c644165904e2b843a1cdeb6",
+        "signaltriage.judge_latency_ms": 4892.9211,
+        "timestamp": 1796695182516,
+        "trace.id": "dfc988916dbabab6e44abe5d4ff78199"
+      },
+      {
+        "gen_ai.usage.input_tokens": 785,
+        "gen_ai.usage.output_tokens": 853,
+        "gen_ai.usage.total_tokens": 1638,
+        "id": "8f4e6e5cee1d6da1",
+        "parent.id": "2b0244e594e45209",
+        "signaltriage.judge_evaluation_id": "a76f870f0b02429e8427125d332f9f61",
+        "signaltriage.judge_latency_ms": 6067.8003,
+        "timestamp": 1796695172706,
+        "trace.id": "fd5986585b57963fa1b60c74b03438ac"
+      },
+      {
+        "gen_ai.usage.input_tokens": 811,
+        "gen_ai.usage.output_tokens": 1091,
+        "gen_ai.usage.total_tokens": 1902,
+        "id": "de2a17cd8c8119a1",
+        "parent.id": "e869c67aadb01208",
+        "signaltriage.judge_evaluation_id": "ffea28045d30485bb0f4f57f0939d285",
+        "signaltriage.judge_latency_ms": 7581.8316,
+        "timestamp": 1796695159673,
+        "trace.id": "5b263cfffbf3a3daf1abdaee3c2a1c55"
+      },
+      {
+        "gen_ai.usage.input_tokens": 788,
+        "gen_ai.usage.output_tokens": 727,
+        "gen_ai.usage.total_tokens": 1515,
+        "id": "5b978f25b75d754c",
+        "parent.id": "631889392ef7c254",
+        "signaltriage.judge_evaluation_id": "29f14ffe8298405bb7904215f812c6ec",
+        "signaltriage.judge_latency_ms": 5282.6494,
+        "timestamp": 1796695149893,
+        "trace.id": "01443b4433088a9f38a35b705d92f4d0"
+      },
+      {
+        "gen_ai.usage.input_tokens": 906,
+        "gen_ai.usage.output_tokens": 1223,
+        "gen_ai.usage.total_tokens": 2129,
+        "id": "99cd90e82ba27393",
+        "parent.id": "1c07214cbe32a2c6",
+        "signaltriage.judge_evaluation_id": "e35ee301330641a0b7756e2836111175",
+        "signaltriage.judge_latency_ms": 8544.5997,
+        "timestamp": 1796695136940,
+        "trace.id": "0f400300aea96778a0b21e0c36447c3f"
+      }
+    ]
+  }
+}

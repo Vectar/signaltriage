@@ -1,0 +1,9 @@
+{
+  "command": "dotnet run --no-build --project SignalTriage.Runner -- --prompt baseline-v3 --rubric incident-assessment-v3 --evaluation hybrid --repeats 5 --run-id baseline-v3-official-f9c564f-20261208T015820Z-331ad83c --output results\\baseline-v3-official-f9c564f-20261208T015820Z-331ad83c.json",
+  "runId": "baseline-v3-official-f9c564f-20261208T015820Z-331ad83c",
+  "startUtc": "2026-12-08T01:58:48.2845613+00:00",
+  "exitCode": 0,
+  "commit": "f9c564f17089e848aa5e42f2bbb37007ae22d74c",
+  "captureContent": true,
+  "endUtc": "2026-12-08T02:03:30.5287821+00:00"
+}

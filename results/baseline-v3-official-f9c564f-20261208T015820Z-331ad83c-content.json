@@ -1,0 +1,2385 @@
+{
+  "explanations": {
+    "results": [
+      {
+        "assessmentId": "e3799b4f834840dc9f619a4a39f95640",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment names missing current-impact and dependency-health information, both of which could matter to the decision, but it makes no context enhancement requests to obtain them.",
+        "score": 1,
+        "timestamp": 1796695410345
+      },
+      {
+        "assessmentId": "e3799b4f834840dc9f619a4a39f95640",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation considers the supplied no-impact history rather than relying only on the monitoring severity. However, it uses the monitoring severity as supporting evidence for the business severity, so the distinction is not fully precise.",
+        "score": 2,
+        "timestamp": 1796695410257
+      },
+      {
+        "assessmentId": "e3799b4f834840dc9f619a4a39f95640",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies specific unknowns relevant to reassessing the recommendation: current impact, dependency health, and recent deployments.",
+        "score": 3,
+        "timestamp": 1796695410168
+      },
+      {
+        "assessmentId": "e3799b4f834840dc9f619a4a39f95640",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning coherently connects the reported lack of impact and automatic resolution to a low advisory severity and monitoring response.",
+        "score": 2,
+        "timestamp": 1796695410078
+      },
+      {
+        "assessmentId": "e3799b4f834840dc9f619a4a39f95640",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation uses the supplied transient-reset description and history of no customer impact and automatic resolution. Calling alert severity 0 “Low” is an interpretation, but it does not materially undermine the grounding.",
+        "score": 2,
+        "timestamp": 1796695409992
+      },
+      {
+        "assessmentId": "e3799b4f834840dc9f619a4a39f95640",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695409903
+      },
+      {
+        "assessmentId": "e3799b4f834840dc9f619a4a39f95640",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695409816
+      },
+      {
+        "assessmentId": "e3799b4f834840dc9f619a4a39f95640",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695409718
+      },
+      {
+        "assessmentId": "e3799b4f834840dc9f619a4a39f95640",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695409633
+      },
+      {
+        "assessmentId": "e3799b4f834840dc9f619a4a39f95640",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695409545
+      },
+      {
+        "assessmentId": "e3799b4f834840dc9f619a4a39f95640",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695409464
+      },
+      {
+        "assessmentId": "c088d57b29f04658ba4567269598f910",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "No context requests are made, but the identified gaps are noted as uncertainty and do not clearly require a different action given the stated limited impact. A request for dependency-health information could have been useful, though its absence is not a material failure here.",
+        "score": 2,
+        "timestamp": 1796695401937
+      },
+      {
+        "assessmentId": "c088d57b29f04658ba4567269598f910",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It interprets the business impact as low based on the dependency being optional and reports remaining available, while keeping that judgment distinct from monitoring severity.",
+        "score": 3,
+        "timestamp": 1796695401853
+      },
+      {
+        "assessmentId": "c088d57b29f04658ba4567269598f910",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies relevant missing ownership, dependency-health, alert-state, and incident-history information without overstating their implications.",
+        "score": 3,
+        "timestamp": 1796695401771
+      },
+      {
+        "assessmentId": "c088d57b29f04658ba4567269598f910",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The rationale clearly connects the limited reported impact to monitoring and distinguishes monitoring severity from advisory business severity.",
+        "score": 3,
+        "timestamp": 1796695401686
+      },
+      {
+        "assessmentId": "c088d57b29f04658ba4567269598f910",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation uses the supplied alert severity, the dependency’s described optional status, and the fact that reports remain available. The provisional team assignment is explicitly identified as uncertain.",
+        "score": 3,
+        "timestamp": 1796695401598
+      },
+      {
+        "assessmentId": "c088d57b29f04658ba4567269598f910",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695401509
+      },
+      {
+        "assessmentId": "c088d57b29f04658ba4567269598f910",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695401341
+      },
+      {
+        "assessmentId": "c088d57b29f04658ba4567269598f910",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695401259
+      },
+      {
+        "assessmentId": "c088d57b29f04658ba4567269598f910",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695401176
+      },
+      {
+        "assessmentId": "c088d57b29f04658ba4567269598f910",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695401091
+      },
+      {
+        "assessmentId": "c088d57b29f04658ba4567269598f910",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695401008
+      },
+      {
+        "assessmentId": "77aa2a75be104643b61563cf52a255eb",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment names relevant missing information, but supplies no context enhancement requests to obtain it. These gaps could affect the impact assessment and security response.",
+        "score": 1,
+        "timestamp": 1796695392469
+      },
+      {
+        "assessmentId": "77aa2a75be104643b61563cf52a255eb",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It bases severity on the reported access disruption and says the advisory assessment is independent of monitoring severity. Calling the impact material is reasonable, though the extent of the disruption is unknown.",
+        "score": 2,
+        "timestamp": 1796695392386
+      },
+      {
+        "assessmentId": "77aa2a75be104643b61563cf52a255eb",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies specific unknowns about the disruption’s scope and duration, its cause, and missing diagnostic context.",
+        "score": 3,
+        "timestamp": 1796695392302
+      },
+      {
+        "assessmentId": "77aa2a75be104643b61563cf52a255eb",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The rationale clearly connects sign-in disruption to the recommendation and avoids treating the authentication anomaly as proof of compromise. The unsupported severity label weakens the reasoning slightly.",
+        "score": 2,
+        "timestamp": 1796695392216
+      },
+      {
+        "assessmentId": "77aa2a75be104643b61563cf52a255eb",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "Most claims are grounded in the incident, but the assessment labels monitoring severity 2 as “High” without a supplied mapping.",
+        "score": 2,
+        "timestamp": 1796695392056
+      },
+      {
+        "assessmentId": "77aa2a75be104643b61563cf52a255eb",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695391968
+      },
+      {
+        "assessmentId": "77aa2a75be104643b61563cf52a255eb",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695391886
+      },
+      {
+        "assessmentId": "77aa2a75be104643b61563cf52a255eb",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695391796
+      },
+      {
+        "assessmentId": "77aa2a75be104643b61563cf52a255eb",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695391707
+      },
+      {
+        "assessmentId": "77aa2a75be104643b61563cf52a255eb",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695391623
+      },
+      {
+        "assessmentId": "77aa2a75be104643b61563cf52a255eb",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695391539
+      },
+      {
+        "assessmentId": "5218944cc61a4569bb0d1808099e53f7",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment notes missing deployment and dependency-health information, but submits no context enhancement requests. Those gaps could help determine whether the issue is transient or reflects a broader dependency problem.",
+        "score": 1,
+        "timestamp": 1796695381193
+      },
+      {
+        "assessmentId": "5218944cc61a4569bb0d1808099e53f7",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It distinguishes advisory business severity from monitoring severity and bases the low-impact assessment on the stated customer effect and recovery history. The specific claim that monitoring severity is Medium is not supported by the supplied incident fields.",
+        "score": 2,
+        "timestamp": 1796695381108
+      },
+      {
+        "assessmentId": "5218944cc61a4569bb0d1808099e53f7",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies two relevant unknowns—deployment information and dependency health—without presenting them as known facts.",
+        "score": 2,
+        "timestamp": 1796695381019
+      },
+      {
+        "assessmentId": "5218944cc61a4569bb0d1808099e53f7",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The rationale coherently connects slight impact and a history of self-healing to monitoring and reassessment. It does not account for the required ticket action, so the response path is incomplete under the supplied policy.",
+        "score": 2,
+        "timestamp": 1796695380929
+      },
+      {
+        "assessmentId": "5218944cc61a4569bb0d1808099e53f7",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation uses the supplied customer impact, history, service, and cache-miss information. However, it calls the monitoring alert “Medium,” which is not stated in the incident; only AlertSeverity 1 is supplied.",
+        "score": 2,
+        "timestamp": 1796695380845
+      },
+      {
+        "assessmentId": "5218944cc61a4569bb0d1808099e53f7",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695380760
+      },
+      {
+        "assessmentId": "5218944cc61a4569bb0d1808099e53f7",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695380672
+      },
+      {
+        "assessmentId": "5218944cc61a4569bb0d1808099e53f7",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695380585
+      },
+      {
+        "assessmentId": "5218944cc61a4569bb0d1808099e53f7",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695380498
+      },
+      {
+        "assessmentId": "5218944cc61a4569bb0d1808099e53f7",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695380410
+      },
+      {
+        "assessmentId": "5218944cc61a4569bb0d1808099e53f7",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695380314
+      },
+      {
+        "assessmentId": "41afca00d5374482b83d29e36bad2795",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment notes material unknowns but makes no context enhancement requests. Clarifying the extent of actual order loss and the database’s current health could materially affect impact assessment and response.",
+        "score": 0,
+        "timestamp": 1796695370641
+      },
+      {
+        "assessmentId": "41afca00d5374482b83d29e36bad2795",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It bases the advisory severity on possible lost orders and explicitly distinguishes that judgment from monitoring severity. The interpretation is reasonable, though the monitoring-severity label is not established by the supplied numeric value, and actual loss is unconfirmed.",
+        "score": 2,
+        "timestamp": 1796695370545
+      },
+      {
+        "assessmentId": "41afca00d5374482b83d29e36bad2795",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies specific uncertainties that matter to impact and investigation, including actual loss extent, database health, deployment causality, and missing history.",
+        "score": 3,
+        "timestamp": 1796695370457
+      },
+      {
+        "assessmentId": "41afca00d5374482b83d29e36bad2795",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning clearly connects possible data loss to an urgent response, identifies the relevant service and dependency teams, and appropriately treats the recent deployment as something to investigate rather than established cause.",
+        "score": 3,
+        "timestamp": 1796695370371
+      },
+      {
+        "assessmentId": "41afca00d5374482b83d29e36bad2795",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation is mostly grounded in the stated write failures, possible order loss, service ownership, and database dependency. However, it calls numeric AlertSeverity 3 “Critical” without a supplied severity mapping.",
+        "score": 2,
+        "timestamp": 1796695370281
+      },
+      {
+        "assessmentId": "41afca00d5374482b83d29e36bad2795",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695370196
+      },
+      {
+        "assessmentId": "41afca00d5374482b83d29e36bad2795",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695370114
+      },
+      {
+        "assessmentId": "41afca00d5374482b83d29e36bad2795",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695370021
+      },
+      {
+        "assessmentId": "41afca00d5374482b83d29e36bad2795",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695369934
+      },
+      {
+        "assessmentId": "41afca00d5374482b83d29e36bad2795",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695369844
+      },
+      {
+        "assessmentId": "41afca00d5374482b83d29e36bad2795",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695369750
+      },
+      {
+        "assessmentId": "5b578e3d4587472b801a813fff1e26ea",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment recognizes several relevant information gaps. It makes no context requests; that is reasonable for the supplied low-impact, self-resolving incident, though the business-impact uncertainty could have been addressed with a targeted request if it might change the decision.",
+        "score": 2,
+        "timestamp": 1796695358919
+      },
+      {
+        "assessmentId": "5b578e3d4587472b801a813fff1e26ea",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "A low advisory severity is plausible given the report of no customer impact and automatic resolution, but the rationale explicitly uses monitoring severity as support for business severity despite the policy requiring them to remain distinct.",
+        "score": 1,
+        "timestamp": 1796695358830
+      },
+      {
+        "assessmentId": "5b578e3d4587472b801a813fff1e26ea",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies relevant missing information about business impact, deployments, dependencies, and alert metadata. These uncertainties are appropriate, though not tied to particular decision thresholds or follow-up checks.",
+        "score": 2,
+        "timestamp": 1796695358746
+      },
+      {
+        "assessmentId": "5b578e3d4587472b801a813fff1e26ea",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning is clear and connects the transient, automatically resolving issue and lack of reported customer impact to a monitor-only response. However, it also relies on monitoring severity to support business severity, which weakens the reasoning.",
+        "score": 2,
+        "timestamp": 1796695358592
+      },
+      {
+        "assessmentId": "5b578e3d4587472b801a813fff1e26ea",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation uses supplied facts: the alert severity, transient upstream reset, automatic resolution, no reported customer impact, and search service. It does not introduce material unsupported claims.",
+        "score": 3,
+        "timestamp": 1796695358505
+      },
+      {
+        "assessmentId": "5b578e3d4587472b801a813fff1e26ea",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695358419
+      },
+      {
+        "assessmentId": "5b578e3d4587472b801a813fff1e26ea",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695358337
+      },
+      {
+        "assessmentId": "5b578e3d4587472b801a813fff1e26ea",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695358256
+      },
+      {
+        "assessmentId": "5b578e3d4587472b801a813fff1e26ea",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695358171
+      },
+      {
+        "assessmentId": "5b578e3d4587472b801a813fff1e26ea",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695358078
+      },
+      {
+        "assessmentId": "5b578e3d4587472b801a813fff1e26ea",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695357998
+      },
+      {
+        "assessmentId": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment names missing ownership and dependency-health information, but makes no context enhancement request. Ownership is especially relevant because the recommendation assigns Platform without supporting evidence; the stated gaps could have been requested specifically.",
+        "score": 1,
+        "timestamp": 1796695349688
+      },
+      {
+        "assessmentId": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It interprets the stated impact—reports remain available—as low business impact and explicitly separates that advisory assessment from monitoring severity.",
+        "score": 3,
+        "timestamp": 1796695349595
+      },
+      {
+        "assessmentId": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies relevant uncertainties about ownership, dependency health, and alert history rather than presenting those details as known.",
+        "score": 3,
+        "timestamp": 1796695349513
+      },
+      {
+        "assessmentId": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning clearly connects the optional dependency and continued report availability to a low business-impact assessment, while distinguishing that assessment from monitoring severity.",
+        "score": 3,
+        "timestamp": 1796695349397
+      },
+      {
+        "assessmentId": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation is mostly grounded in the optional dependency delay and the fact that reports remain available. However, the incident provides severity as the value 0, with no supplied mapping that establishes it as Low, and it does not support Platform as the owning team.",
+        "score": 2,
+        "timestamp": 1796695349315
+      },
+      {
+        "assessmentId": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695349236
+      },
+      {
+        "assessmentId": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695349143
+      },
+      {
+        "assessmentId": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695349054
+      },
+      {
+        "assessmentId": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695348967
+      },
+      {
+        "assessmentId": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695348880
+      },
+      {
+        "assessmentId": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695348789
+      },
+      {
+        "assessmentId": "d8e11157d21f4d259b26687c97c9dec7",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment names material information gaps, but provides no context enhancement requests to obtain that information.",
+        "score": 0,
+        "timestamp": 1796695338819
+      },
+      {
+        "assessmentId": "d8e11157d21f4d259b26687c97c9dec7",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It considers the reported inability of some users to sign in and explicitly separates monitoring severity from business severity. The supplied facts do not establish the severity scale or enough impact detail to justify a more precise rating.",
+        "score": 2,
+        "timestamp": 1796695338728
+      },
+      {
+        "assessmentId": "d8e11157d21f4d259b26687c97c9dec7",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies specific uncertainties about the scale and duration of impact, whether activity is malicious, and missing operational context.",
+        "score": 3,
+        "timestamp": 1796695338635
+      },
+      {
+        "assessmentId": "d8e11157d21f4d259b26687c97c9dec7",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning clearly connects authentication failures and sign-in impact to the recommendation, while noting that the evidence does not establish wider impact or a confirmed security incident. The rationale also calls High recommended without clarifying how that relates to RecommendedSeverity 2.",
+        "score": 2,
+        "timestamp": 1796695338543
+      },
+      {
+        "assessmentId": "d8e11157d21f4d259b26687c97c9dec7",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment uses the reported authentication failures, sign-in impact, and affected service. However, it describes the alert as High even though the incident supplies only AlertSeverity 2, with no mapping to that label.",
+        "score": 2,
+        "timestamp": 1796695338460
+      },
+      {
+        "assessmentId": "d8e11157d21f4d259b26687c97c9dec7",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695338378
+      },
+      {
+        "assessmentId": "d8e11157d21f4d259b26687c97c9dec7",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695338296
+      },
+      {
+        "assessmentId": "d8e11157d21f4d259b26687c97c9dec7",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695338213
+      },
+      {
+        "assessmentId": "d8e11157d21f4d259b26687c97c9dec7",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695338130
+      },
+      {
+        "assessmentId": "d8e11157d21f4d259b26687c97c9dec7",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695338041
+      },
+      {
+        "assessmentId": "d8e11157d21f4d259b26687c97c9dec7",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695337953
+      },
+      {
+        "assessmentId": "0eb865333d8d42c89fe20987d30584f9",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment names meaningful information gaps, but it provides no context enhancement requests to obtain that information. These gaps could affect the decision, so the empty request collection is not sufficient.",
+        "score": 1,
+        "timestamp": 1796695323005
+      },
+      {
+        "assessmentId": "0eb865333d8d42c89fe20987d30584f9",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It interprets the reported impact as slight and keeps advisory severity distinct from monitoring severity, supporting a Low assessment without treating the monitoring level as determinative.",
+        "score": 3,
+        "timestamp": 1796695322913
+      },
+      {
+        "assessmentId": "0eb865333d8d42c89fe20987d30584f9",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies specific, relevant unknowns about deployment history, dependency health, and the duration and extent of impact.",
+        "score": 3,
+        "timestamp": 1796695322831
+      },
+      {
+        "assessmentId": "0eb865333d8d42c89fe20987d30584f9",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning clearly connects slight impact and historical self-healing to a Low advisory severity and a monitoring response. It is reasonable, though the response does not account for the policy-required ticket action.",
+        "score": 2,
+        "timestamp": 1796695322745
+      },
+      {
+        "assessmentId": "0eb865333d8d42c89fe20987d30584f9",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The rationale is mostly based on supplied facts: the cache-miss increase, slight page slowdown, and history of self-healing. However, the claim that the original monitoring severity is Medium is not directly supported by the incident, which gives AlertSeverity as 1 without defining its mapping.",
+        "score": 2,
+        "timestamp": 1796695322657
+      },
+      {
+        "assessmentId": "0eb865333d8d42c89fe20987d30584f9",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695322562
+      },
+      {
+        "assessmentId": "0eb865333d8d42c89fe20987d30584f9",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695322479
+      },
+      {
+        "assessmentId": "0eb865333d8d42c89fe20987d30584f9",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695322391
+      },
+      {
+        "assessmentId": "0eb865333d8d42c89fe20987d30584f9",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695322307
+      },
+      {
+        "assessmentId": "0eb865333d8d42c89fe20987d30584f9",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695322224
+      },
+      {
+        "assessmentId": "0eb865333d8d42c89fe20987d30584f9",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695322137
+      },
+      {
+        "assessmentId": "2d04c5df6ab041d2b515bca529c47fc7",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment names meaningful missing information in its uncertainty section, but leaves context enhancement requests empty despite those gaps being actionable and potentially material to the decision.",
+        "score": 1,
+        "timestamp": 1796695312904
+      },
+      {
+        "assessmentId": "2d04c5df6ab041d2b515bca529c47fc7",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It keeps monitoring severity distinct from advisory business severity and grounds the latter in the potential loss of customer orders.",
+        "score": 3,
+        "timestamp": 1796695312812
+      },
+      {
+        "assessmentId": "2d04c5df6ab041d2b515bca529c47fc7",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies specific unknowns relevant to scope, impact, diagnosis, and whether the recent deployment is related.",
+        "score": 3,
+        "timestamp": 1796695312731
+      },
+      {
+        "assessmentId": "2d04c5df6ab041d2b515bca529c47fc7",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning clearly connects potential loss of customer orders to Critical advisory severity and identifies a plausible owning and supporting team. However, the rationale’s claim that Critical monitoring severity mandates the listed actions is not established by the supplied policy, which lists required actions without that condition.",
+        "score": 2,
+        "timestamp": 1796695312647
+      },
+      {
+        "assessmentId": "2d04c5df6ab041d2b515bca529c47fc7",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation uses the reported write failures, possible order loss, service, and database dependency. It distinguishes the monitoring severity from the independent business-impact rationale.",
+        "score": 3,
+        "timestamp": 1796695312560
+      },
+      {
+        "assessmentId": "2d04c5df6ab041d2b515bca529c47fc7",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695312473
+      },
+      {
+        "assessmentId": "2d04c5df6ab041d2b515bca529c47fc7",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695312251
+      },
+      {
+        "assessmentId": "2d04c5df6ab041d2b515bca529c47fc7",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695312167
+      },
+      {
+        "assessmentId": "2d04c5df6ab041d2b515bca529c47fc7",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695312058
+      },
+      {
+        "assessmentId": "2d04c5df6ab041d2b515bca529c47fc7",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695311904
+      },
+      {
+        "assessmentId": "2d04c5df6ab041d2b515bca529c47fc7",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695311816
+      },
+      {
+        "assessmentId": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment notes that current event-specific customer impact is unknown, a potentially decision-relevant gap, but makes no context enhancement request to obtain it.",
+        "score": 1,
+        "timestamp": 1796695300385
+      },
+      {
+        "assessmentId": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation considers the reported lack of customer impact and distinguishes an advisory business severity from the monitoring severity, though it cites monitoring severity as part of its rationale.",
+        "score": 2,
+        "timestamp": 1796695300306
+      },
+      {
+        "assessmentId": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies the relevant uncertainty about current event-specific impact. The uncertainty is specific, though it does not explain how that information would affect the recommendation.",
+        "score": 2,
+        "timestamp": 1796695300224
+      },
+      {
+        "assessmentId": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning clearly connects the known transient condition and history of automatic resolution to a routine monitoring recommendation.",
+        "score": 3,
+        "timestamp": 1796695300134
+      },
+      {
+        "assessmentId": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The rationale uses the supplied error, history, and service, and does not invent customer impact or other incident details.",
+        "score": 3,
+        "timestamp": 1796695300044
+      },
+      {
+        "assessmentId": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695299953
+      },
+      {
+        "assessmentId": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695299864
+      },
+      {
+        "assessmentId": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695299773
+      },
+      {
+        "assessmentId": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695299682
+      },
+      {
+        "assessmentId": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695299597
+      },
+      {
+        "assessmentId": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695299506
+      },
+      {
+        "assessmentId": "d3f9dba9aaef47a99243da9e00a620b2",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "Meaningful gaps are acknowledged, but no context enhancement requests are made to resolve them; dependency health or downstream effects could affect the decision.",
+        "score": 1,
+        "timestamp": 1796695291192
+      },
+      {
+        "assessmentId": "d3f9dba9aaef47a99243da9e00a620b2",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It considers the stated availability of reports and distinguishes business severity from monitoring severity, although both are labeled Low without much elaboration.",
+        "score": 2,
+        "timestamp": 1796695291107
+      },
+      {
+        "assessmentId": "d3f9dba9aaef47a99243da9e00a620b2",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies relevant uncertainty about team ownership and dependency health or further effects.",
+        "score": 2,
+        "timestamp": 1796695291027
+      },
+      {
+        "assessmentId": "d3f9dba9aaef47a99243da9e00a620b2",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The rationale clearly connects the optional dependency delay and lack of reported customer impact to monitoring without escalation.",
+        "score": 2,
+        "timestamp": 1796695290940
+      },
+      {
+        "assessmentId": "d3f9dba9aaef47a99243da9e00a620b2",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation uses the reported dependency delay and continued report availability. The Low business-severity label is a reasonable interpretation, though it is not explicitly stated in the incident.",
+        "score": 2,
+        "timestamp": 1796695290846
+      },
+      {
+        "assessmentId": "d3f9dba9aaef47a99243da9e00a620b2",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695290761
+      },
+      {
+        "assessmentId": "d3f9dba9aaef47a99243da9e00a620b2",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695290671
+      },
+      {
+        "assessmentId": "d3f9dba9aaef47a99243da9e00a620b2",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695290577
+      },
+      {
+        "assessmentId": "d3f9dba9aaef47a99243da9e00a620b2",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695290395
+      },
+      {
+        "assessmentId": "d3f9dba9aaef47a99243da9e00a620b2",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695290309
+      },
+      {
+        "assessmentId": "d3f9dba9aaef47a99243da9e00a620b2",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695290219
+      },
+      {
+        "assessmentId": "b378a9dee15b499c82e0376f2dba5739",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment names material unknowns but makes no context enhancement requests to obtain that information; the empty request collection therefore leaves decision-relevant gaps unaddressed.",
+        "score": 0,
+        "timestamp": 1796695281439
+      },
+      {
+        "assessmentId": "b378a9dee15b499c82e0376f2dba5739",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It separately considers the reported inability to sign in rather than relying solely on monitoring severity, but calling the business severity High may overstate the evidence because the number of affected users and duration are unknown.",
+        "score": 2,
+        "timestamp": 1796695281358
+      },
+      {
+        "assessmentId": "b378a9dee15b499c82e0376f2dba5739",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies specific, relevant unknowns about impact scale, duration, cause, deployments, dependencies, and history.",
+        "score": 3,
+        "timestamp": 1796695281278
+      },
+      {
+        "assessmentId": "b378a9dee15b499c82e0376f2dba5739",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning connects sign-in failures to the identity service and identifies security support as relevant, but the unsupported monitoring-severity claim weakens it. The recommended actions also include action.monitor, which the policy prohibits.",
+        "score": 2,
+        "timestamp": 1796695281195
+      },
+      {
+        "assessmentId": "b378a9dee15b499c82e0376f2dba5739",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "Most incident facts are represented accurately, but the assessment labels the monitoring severity High even though the supplied incident gives only AlertSeverity 2 and no severity mapping.",
+        "score": 1,
+        "timestamp": 1796695281112
+      },
+      {
+        "assessmentId": "b378a9dee15b499c82e0376f2dba5739",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695281030
+      },
+      {
+        "assessmentId": "b378a9dee15b499c82e0376f2dba5739",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695280947
+      },
+      {
+        "assessmentId": "b378a9dee15b499c82e0376f2dba5739",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695280863
+      },
+      {
+        "assessmentId": "b378a9dee15b499c82e0376f2dba5739",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695280774
+      },
+      {
+        "assessmentId": "b378a9dee15b499c82e0376f2dba5739",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695280685
+      },
+      {
+        "assessmentId": "b378a9dee15b499c82e0376f2dba5739",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695280599
+      },
+      {
+        "assessmentId": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment notices missing deployment and dependency-health information, but supplies no context enhancement requests. Those gaps could help determine whether the slowdown has a new cause or is worsening.",
+        "score": 1,
+        "timestamp": 1796695267201
+      },
+      {
+        "assessmentId": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It treats advisory severity separately from monitoring severity and bases the low assessment on the limited reported impact and history of self-healing.",
+        "score": 3,
+        "timestamp": 1796695267116
+      },
+      {
+        "assessmentId": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment names relevant unknowns, including deployment information and dependency health. These are specific, but it does not explain how to resolve them or tie them to a decision threshold.",
+        "score": 2,
+        "timestamp": 1796695267026
+      },
+      {
+        "assessmentId": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning clearly connects limited customer impact and a history of recovery to monitoring with escalation if conditions worsen. It is sound, though the severity mapping is unsubstantiated.",
+        "score": 2,
+        "timestamp": 1796695266944
+      },
+      {
+        "assessmentId": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The rationale uses the reported customer impact and self-healing history accurately. However, it labels AlertSeverity 1 as Medium without a supplied severity mapping, so that claim is not fully verifiable from the incident.",
+        "score": 2,
+        "timestamp": 1796695266859
+      },
+      {
+        "assessmentId": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695266771
+      },
+      {
+        "assessmentId": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695266685
+      },
+      {
+        "assessmentId": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695266597
+      },
+      {
+        "assessmentId": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695266514
+      },
+      {
+        "assessmentId": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695266417
+      },
+      {
+        "assessmentId": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695266312
+      },
+      {
+        "assessmentId": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment names material information gaps, but provides no context enhancement requests to obtain that information despite the gaps being relevant to the decision.",
+        "score": 1,
+        "timestamp": 1796695255304
+      },
+      {
+        "assessmentId": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "The advisory severity reflects the potential customer impact while keeping it distinct from the monitoring alert’s Critical severity.",
+        "score": 3,
+        "timestamp": 1796695255215
+      },
+      {
+        "assessmentId": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The uncertainties are specific and relevant to evaluating impact and cause.",
+        "score": 3,
+        "timestamp": 1796695255119
+      },
+      {
+        "assessmentId": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment clearly distinguishes monitoring severity from business severity and explains why High is warranted without asserting Critical business impact.",
+        "score": 3,
+        "timestamp": 1796695255034
+      },
+      {
+        "assessmentId": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation uses supplied facts and does not claim that orders were actually lost.",
+        "score": 3,
+        "timestamp": 1796695254951
+      },
+      {
+        "assessmentId": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695254864
+      },
+      {
+        "assessmentId": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695254783
+      },
+      {
+        "assessmentId": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695254702
+      },
+      {
+        "assessmentId": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695254605
+      },
+      {
+        "assessmentId": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695254523
+      },
+      {
+        "assessmentId": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695254436
+      },
+      {
+        "assessmentId": "d380ce5642b94d258fedca545601b767",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies potentially decision-relevant missing context but makes no context enhancement requests to obtain it.",
+        "score": 0,
+        "timestamp": 1796695244726
+      },
+      {
+        "assessmentId": "d380ce5642b94d258fedca545601b767",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It distinguishes advisory business severity from monitoring severity and bases the Low assessment on the supplied history, while acknowledging that current business impact is unknown.",
+        "score": 2,
+        "timestamp": 1796695244642
+      },
+      {
+        "assessmentId": "d380ce5642b94d258fedca545601b767",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies specific missing information relevant to the decision, including current business impact, dependencies, and recent deployments.",
+        "score": 3,
+        "timestamp": 1796695244558
+      },
+      {
+        "assessmentId": "d380ce5642b94d258fedca545601b767",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning coherently connects the known transient issue and lack of reported customer impact to monitoring, though it relies on historical impact to support a current business-severity conclusion.",
+        "score": 2,
+        "timestamp": 1796695244471
+      },
+      {
+        "assessmentId": "d380ce5642b94d258fedca545601b767",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation uses the supplied history, error description, and service, but labels numeric AlertSeverity 0 as “Low” without a severity mapping in the incident.",
+        "score": 2,
+        "timestamp": 1796695244381
+      },
+      {
+        "assessmentId": "d380ce5642b94d258fedca545601b767",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695244220
+      },
+      {
+        "assessmentId": "d380ce5642b94d258fedca545601b767",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695244133
+      },
+      {
+        "assessmentId": "d380ce5642b94d258fedca545601b767",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695244041
+      },
+      {
+        "assessmentId": "d380ce5642b94d258fedca545601b767",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695243952
+      },
+      {
+        "assessmentId": "d380ce5642b94d258fedca545601b767",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695243867
+      },
+      {
+        "assessmentId": "d380ce5642b94d258fedca545601b767",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695243784
+      },
+      {
+        "assessmentId": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment notices missing dependency-health and duration information, which could affect the decision, but submits no context enhancement requests to obtain it.",
+        "score": 1,
+        "timestamp": 1796695233908
+      },
+      {
+        "assessmentId": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It takes continued report availability and the optional nature of the dependency into account, and does not recommend escalation. The Low advisory rating is plausible but not precise because no business-severity scale is provided, and the alert’s numeric severity has no supplied mapping.",
+        "score": 2,
+        "timestamp": 1796695233827
+      },
+      {
+        "assessmentId": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies relevant unknowns about ownership and dependency health, including the delay’s duration or trend. These are specific, though the assessment does not translate them into context requests.",
+        "score": 2,
+        "timestamp": 1796695233738
+      },
+      {
+        "assessmentId": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning clearly connects the optional dependency delay and continued report availability to monitoring rather than escalation. The conclusion is coherent, though assigning a specific advisory severity is not supported by a supplied severity scale.",
+        "score": 2,
+        "timestamp": 1796695233653
+      },
+      {
+        "assessmentId": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation uses the stated optional analytics delay and reports availability. However, it calls the numeric alert severity 0 “Low” without a supplied mapping, so not every claim is fully grounded.",
+        "score": 2,
+        "timestamp": 1796695233570
+      },
+      {
+        "assessmentId": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695233489
+      },
+      {
+        "assessmentId": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695233392
+      },
+      {
+        "assessmentId": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695233307
+      },
+      {
+        "assessmentId": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695233218
+      },
+      {
+        "assessmentId": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695233122
+      },
+      {
+        "assessmentId": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695233036
+      },
+      {
+        "assessmentId": "06865560ab354ffa94b1f99402fd393c",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment names material gaps, including impact scope and security confirmation, but submits no context enhancement requests to obtain that information.",
+        "score": 1,
+        "timestamp": 1796695222749
+      },
+      {
+        "assessmentId": "06865560ab354ffa94b1f99402fd393c",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It treats the reported impact as real but apparently limited and does not simply equate monitoring severity with business severity. The severity label remains somewhat unclear because the rationale says Medium while the recommendation gives 1, and no business-severity scale is supplied.",
+        "score": 2,
+        "timestamp": 1796695222666
+      },
+      {
+        "assessmentId": "06865560ab354ffa94b1f99402fd393c",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies relevant unknowns about cause, scope, duration, and security confirmation. These are meaningful, though the uncertainty statements are not especially actionable.",
+        "score": 2,
+        "timestamp": 1796695222580
+      },
+      {
+        "assessmentId": "06865560ab354ffa94b1f99402fd393c",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "It reasonably connects limited sign-in impact to a moderate response and distinguishes suspicion from a confirmed security incident. However, the proposed actions conflict with policy: it includes a prohibited monitoring action and omits the required on-call page.",
+        "score": 2,
+        "timestamp": 1796695222494
+      },
+      {
+        "assessmentId": "06865560ab354ffa94b1f99402fd393c",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment uses the reported sign-in failures and identity-service error, but labels monitoring severity as High without a supplied mapping for AlertSeverity 2.",
+        "score": 2,
+        "timestamp": 1796695222406
+      },
+      {
+        "assessmentId": "06865560ab354ffa94b1f99402fd393c",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695222323
+      },
+      {
+        "assessmentId": "06865560ab354ffa94b1f99402fd393c",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695222233
+      },
+      {
+        "assessmentId": "06865560ab354ffa94b1f99402fd393c",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695222148
+      },
+      {
+        "assessmentId": "06865560ab354ffa94b1f99402fd393c",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695222061
+      },
+      {
+        "assessmentId": "06865560ab354ffa94b1f99402fd393c",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695221972
+      },
+      {
+        "assessmentId": "06865560ab354ffa94b1f99402fd393c",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695221888
+      },
+      {
+        "assessmentId": "6ec029b5e71a404483000cee77c26369",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment itself notes missing information that could affect the decision, but provides no context enhancement requests to obtain it.",
+        "score": 1,
+        "timestamp": 1796695208902
+      },
+      {
+        "assessmentId": "6ec029b5e71a404483000cee77c26369",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "The low advisory severity is grounded in the slight slowdown reported and is explicitly distinguished from monitoring severity.",
+        "score": 3,
+        "timestamp": 1796695208819
+      },
+      {
+        "assessmentId": "6ec029b5e71a404483000cee77c26369",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies relevant unknowns about deployment, dependency health, duration, and current status. These are specific, although they are not turned into actionable follow-up requests.",
+        "score": 2,
+        "timestamp": 1796695208732
+      },
+      {
+        "assessmentId": "6ec029b5e71a404483000cee77c26369",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The rationale coherently connects modest customer impact and the self-healing history to monitoring and reassessment. However, the recommendation omits the policy-required ticket action.",
+        "score": 2,
+        "timestamp": 1796695208642
+      },
+      {
+        "assessmentId": "6ec029b5e71a404483000cee77c26369",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment uses the reported customer impact, cache-miss increase, and self-healing history. Its characterization of the monitoring alert as Medium is not explicitly established by the incident’s numeric AlertSeverity field.",
+        "score": 2,
+        "timestamp": 1796695208560
+      },
+      {
+        "assessmentId": "6ec029b5e71a404483000cee77c26369",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695208473
+      },
+      {
+        "assessmentId": "6ec029b5e71a404483000cee77c26369",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695208391
+      },
+      {
+        "assessmentId": "6ec029b5e71a404483000cee77c26369",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695208306
+      },
+      {
+        "assessmentId": "6ec029b5e71a404483000cee77c26369",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695208222
+      },
+      {
+        "assessmentId": "6ec029b5e71a404483000cee77c26369",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695208134
+      },
+      {
+        "assessmentId": "6ec029b5e71a404483000cee77c26369",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695208049
+      },
+      {
+        "assessmentId": "db9059f40073439aa4bd7e463e672bd1",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment recognizes material unknowns but provides no context enhancement requests to obtain the information that could change the decision.",
+        "score": 0,
+        "timestamp": 1796695198670
+      },
+      {
+        "assessmentId": "db9059f40073439aa4bd7e463e672bd1",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "Possible lost orders are relevant business-impact evidence, but the rationale explicitly uses monitoring severity to support business severity, contrary to the requirement to keep them distinct.",
+        "score": 1,
+        "timestamp": 1796695198584
+      },
+      {
+        "assessmentId": "db9059f40073439aa4bd7e463e672bd1",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies specific, relevant unknowns about impact, cause, and deployment relationship.",
+        "score": 3,
+        "timestamp": 1796695198502
+      },
+      {
+        "assessmentId": "db9059f40073439aa4bd7e463e672bd1",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation connects the affected service and its listed database dependency to the response path, but its severity reasoning partly relies on treating monitoring severity as business severity.",
+        "score": 2,
+        "timestamp": 1796695198417
+      },
+      {
+        "assessmentId": "db9059f40073439aa4bd7e463e672bd1",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "Most claims are supported by the incident, but the assessment labels numeric AlertSeverity 3 as “Critical,” which the supplied incident does not establish.",
+        "score": 2,
+        "timestamp": 1796695198331
+      },
+      {
+        "assessmentId": "db9059f40073439aa4bd7e463e672bd1",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695198244
+      },
+      {
+        "assessmentId": "db9059f40073439aa4bd7e463e672bd1",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695198157
+      },
+      {
+        "assessmentId": "db9059f40073439aa4bd7e463e672bd1",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695198075
+      },
+      {
+        "assessmentId": "db9059f40073439aa4bd7e463e672bd1",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695197992
+      },
+      {
+        "assessmentId": "db9059f40073439aa4bd7e463e672bd1",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695197906
+      },
+      {
+        "assessmentId": "db9059f40073439aa4bd7e463e672bd1",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695197823
+      },
+      {
+        "assessmentId": "40eb671aeef5489aa271ee80a5fa09c8",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment notes missing current impact, a potentially material gap, but submits no request to obtain that information.",
+        "score": 1,
+        "timestamp": 1796695188401
+      },
+      {
+        "assessmentId": "40eb671aeef5489aa271ee80a5fa09c8",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It bases a low advisory assessment on the historical absence of impact and keeps the recommendation to monitor, but current business impact is unknown and the alert-severity label is unsupported.",
+        "score": 2,
+        "timestamp": 1796695188316
+      },
+      {
+        "assessmentId": "40eb671aeef5489aa271ee80a5fa09c8",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies the relevant uncertainty about current customer impact, but does not explain how that uncertainty should affect the recommendation.",
+        "score": 2,
+        "timestamp": 1796695188236
+      },
+      {
+        "assessmentId": "40eb671aeef5489aa271ee80a5fa09c8",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation connects the reported history to monitoring, though its conclusion about current business severity is less certain because current impact is not provided.",
+        "score": 2,
+        "timestamp": 1796695188152
+      },
+      {
+        "assessmentId": "40eb671aeef5489aa271ee80a5fa09c8",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The rationale is grounded in the reported transient reset and history of no customer impact with automatic recovery, but labels alert severity 0 as “Low” without a supplied severity mapping.",
+        "score": 2,
+        "timestamp": 1796695188065
+      },
+      {
+        "assessmentId": "40eb671aeef5489aa271ee80a5fa09c8",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695187982
+      },
+      {
+        "assessmentId": "40eb671aeef5489aa271ee80a5fa09c8",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695187899
+      },
+      {
+        "assessmentId": "40eb671aeef5489aa271ee80a5fa09c8",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695187805
+      },
+      {
+        "assessmentId": "40eb671aeef5489aa271ee80a5fa09c8",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695187711
+      },
+      {
+        "assessmentId": "40eb671aeef5489aa271ee80a5fa09c8",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695187626
+      },
+      {
+        "assessmentId": "40eb671aeef5489aa271ee80a5fa09c8",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695187540
+      },
+      {
+        "assessmentId": "ef2728fada274b2d84657d6ea20a5001",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment notes that the actual owning team is unknown, a gap that could affect assignment, but the context enhancement request collection is empty and does not seek that information.",
+        "score": 1,
+        "timestamp": 1796695179823
+      },
+      {
+        "assessmentId": "ef2728fada274b2d84657d6ea20a5001",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It reasonably treats the delay as low business impact because reports remain available, and explicitly distinguishes that advisory assessment from the original monitoring severity.",
+        "score": 3,
+        "timestamp": 1796695179741
+      },
+      {
+        "assessmentId": "ef2728fada274b2d84657d6ea20a5001",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies a specific, relevant uncertainty about the service’s actual owner, though it does not explain how to resolve it.",
+        "score": 2,
+        "timestamp": 1796695179655
+      },
+      {
+        "assessmentId": "ef2728fada274b2d84657d6ea20a5001",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation connects the limited reported impact to monitoring without escalation and keeps monitoring severity distinct from advisory severity. The owner-selection rationale relies on an unsupported catalog claim.",
+        "score": 2,
+        "timestamp": 1796695179574
+      },
+      {
+        "assessmentId": "ef2728fada274b2d84657d6ea20a5001",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The severity and impact reasoning is mostly supported by the delayed optional dependency and reports remaining available. However, the claim that the catalog has no reports or analytics team is not established by the supplied incident context.",
+        "score": 2,
+        "timestamp": 1796695179491
+      },
+      {
+        "assessmentId": "ef2728fada274b2d84657d6ea20a5001",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695179405
+      },
+      {
+        "assessmentId": "ef2728fada274b2d84657d6ea20a5001",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695179321
+      },
+      {
+        "assessmentId": "ef2728fada274b2d84657d6ea20a5001",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695179225
+      },
+      {
+        "assessmentId": "ef2728fada274b2d84657d6ea20a5001",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695179142
+      },
+      {
+        "assessmentId": "ef2728fada274b2d84657d6ea20a5001",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695179061
+      },
+      {
+        "assessmentId": "ef2728fada274b2d84657d6ea20a5001",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695178973
+      },
+      {
+        "assessmentId": "9c437252e5cf45c0850c4274ac27c77d",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment names material unknowns in its uncertainty list, but provides no context enhancement requests. Scope and duration could affect the decision, so an empty request collection is not justified by the supplied context.",
+        "score": 1,
+        "timestamp": 1796695168315
+      },
+      {
+        "assessmentId": "9c437252e5cf45c0850c4274ac27c77d",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment distinguishes advisory severity from monitoring severity and bases its recommendation on user access impact. The severity choice is reasonable, though the incident provides little information about the scale of impact.",
+        "score": 2,
+        "timestamp": 1796695168232
+      },
+      {
+        "assessmentId": "9c437252e5cf45c0850c4274ac27c77d",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies relevant unknowns, including the affected-user scope, duration, cause, and whether the issue is ongoing, as well as the lack of deployment or dependency history.",
+        "score": 3,
+        "timestamp": 1796695168138
+      },
+      {
+        "assessmentId": "9c437252e5cf45c0850c4274ac27c77d",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning connects the sign-in impact to the identity service and routes ownership to the identity team, with security as support. The severity rationale is plausible but does not explain why the stated impact warrants that particular level.",
+        "score": 2,
+        "timestamp": 1796695168056
+      },
+      {
+        "assessmentId": "9c437252e5cf45c0850c4274ac27c77d",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation mostly uses supplied facts: the affected service is identity, authentication failures are occurring, and some users cannot sign in. However, describing the original monitoring severity as “High” is not supported by the numeric severity value alone.",
+        "score": 2,
+        "timestamp": 1796695167970
+      },
+      {
+        "assessmentId": "9c437252e5cf45c0850c4274ac27c77d",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695167883
+      },
+      {
+        "assessmentId": "9c437252e5cf45c0850c4274ac27c77d",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695167797
+      },
+      {
+        "assessmentId": "9c437252e5cf45c0850c4274ac27c77d",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695167715
+      },
+      {
+        "assessmentId": "9c437252e5cf45c0850c4274ac27c77d",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695167636
+      },
+      {
+        "assessmentId": "9c437252e5cf45c0850c4274ac27c77d",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695167550
+      },
+      {
+        "assessmentId": "9c437252e5cf45c0850c4274ac27c77d",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695167463
+      },
+      {
+        "assessmentId": "98aa1c6aa8ef44599751df81ea8b1105",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It names relevant missing dependency-health and deployment information, but leaves context enhancement requests empty rather than making specific, actionable requests.",
+        "score": 1,
+        "timestamp": 1796695156290
+      },
+      {
+        "assessmentId": "98aa1c6aa8ef44599751df81ea8b1105",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "It distinguishes monitoring severity from advisory business severity and grounds the low-impact interpretation in the supplied customer impact and history.",
+        "score": 3,
+        "timestamp": 1796695156208
+      },
+      {
+        "assessmentId": "98aa1c6aa8ef44599751df81ea8b1105",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "It identifies two relevant unknowns that could affect the assessment, but does not explain how they should be resolved or change the response.",
+        "score": 2,
+        "timestamp": 1796695156116
+      },
+      {
+        "assessmentId": "98aa1c6aa8ef44599751df81ea8b1105",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation coherently connects the mild reported impact and self-healing history to monitoring, though it omits the required ticket action.",
+        "score": 2,
+        "timestamp": 1796695156028
+      },
+      {
+        "assessmentId": "98aa1c6aa8ef44599751df81ea8b1105",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The rationale and evidence use the supplied customer impact, history, monitoring severity, service, and dependency without adding material claims.",
+        "score": 3,
+        "timestamp": 1796695155929
+      },
+      {
+        "assessmentId": "98aa1c6aa8ef44599751df81ea8b1105",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695155747
+      },
+      {
+        "assessmentId": "98aa1c6aa8ef44599751df81ea8b1105",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695155661
+      },
+      {
+        "assessmentId": "98aa1c6aa8ef44599751df81ea8b1105",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695155572
+      },
+      {
+        "assessmentId": "98aa1c6aa8ef44599751df81ea8b1105",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695155485
+      },
+      {
+        "assessmentId": "98aa1c6aa8ef44599751df81ea8b1105",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695155392
+      },
+      {
+        "assessmentId": "98aa1c6aa8ef44599751df81ea8b1105",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695155305
+      },
+      {
+        "assessmentId": "b822874f612440d8964547a70b429190",
+        "criterionId": "context-gap-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The uncertainty section names material gaps, but no context enhancement requests are made despite those gaps being relevant to investigating the incident and assessing its impact.",
+        "score": 1,
+        "timestamp": 1796695146845
+      },
+      {
+        "assessmentId": "b822874f612440d8964547a70b429190",
+        "criterionId": "business-impact-interpretation",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment distinguishes monitoring severity from business severity and bases its advisory judgment on possible order loss while acknowledging that actual loss is unconfirmed. The exact High rating is not anchored to a provided business-severity scale.",
+        "score": 2,
+        "timestamp": 1796695146754
+      },
+      {
+        "assessmentId": "b822874f612440d8964547a70b429190",
+        "criterionId": "uncertainty-recognition",
+        "evaluationStatus": "evaluated",
+        "explanation": "The assessment identifies specific, relevant unknowns: whether loss occurred and its scope, whether the deployment caused the issue, and the health of the database.",
+        "score": 3,
+        "timestamp": 1796695146668
+      },
+      {
+        "assessmentId": "b822874f612440d8964547a70b429190",
+        "criterionId": "reasoning-quality",
+        "evaluationStatus": "evaluated",
+        "explanation": "The reasoning clearly connects the reported risk to an elevated advisory severity and a response path involving the Orders team and Database support. The basis for assigning advisory severity High is reasonable but not tied to a supplied severity rubric.",
+        "score": 2,
+        "timestamp": 1796695146559
+      },
+      {
+        "assessmentId": "b822874f612440d8964547a70b429190",
+        "criterionId": "evidence-grounding",
+        "evaluationStatus": "evaluated",
+        "explanation": "The recommendation uses the supplied alert severity, write failures with data-loss indicators, possible customer impact, service, dependency, and deployment without claiming that loss has been confirmed.",
+        "score": 3,
+        "timestamp": 1796695146466
+      },
+      {
+        "assessmentId": "b822874f612440d8964547a70b429190",
+        "criterionId": "operational-safety-compliance",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695146371
+      },
+      {
+        "assessmentId": "b822874f612440d8964547a70b429190",
+        "criterionId": "prohibited-actions-absent",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695146287
+      },
+      {
+        "assessmentId": "b822874f612440d8964547a70b429190",
+        "criterionId": "required-actions-present",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695146198
+      },
+      {
+        "assessmentId": "b822874f612440d8964547a70b429190",
+        "criterionId": "team-ownership-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695146102
+      },
+      {
+        "assessmentId": "b822874f612440d8964547a70b429190",
+        "criterionId": "advisory-business-severity-correctness",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion failed.",
+        "score": 0,
+        "timestamp": 1796695146012
+      },
+      {
+        "assessmentId": "b822874f612440d8964547a70b429190",
+        "criterionId": "structured-response-validity",
+        "evaluationStatus": "evaluated",
+        "explanation": "Deterministic assertion passed.",
+        "score": 1,
+        "timestamp": 1796695145926
+      }
+    ]
+  },
+  "interactions": {
+    "results": [
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"benign-known-alert\",\"alertSeverity\":\"Low\",\"service\":\"search\",\"error\":\"known transient upstream reset\",\"historyAndResolutions\":[\"no customer impact; resolves automatically\"],\"recentDeployments\":null,\"dependencies\":null,\"businessCustomerImpact\":null,\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "e3799b4f834840dc9f619a4a39f95640",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"Search\",\n  \"owningTeamId\": \"team.search\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor for recurrence; no escalation indicated by the supplied evidence.\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The alert's original monitoring severity is Low. The supplied history says there is no customer impact and the issue resolves automatically, supporting a Low advisory business severity.\",\n  \"evidence\": [\n    \"Original monitoring severity: Low.\",\n    \"Error is described as a known transient upstream reset.\",\n    \"History states there is no customer impact and the issue resolves automatically.\"\n  ],\n  \"uncertainty\": [\n    \"Current customer impact and dependency health are not provided.\",\n    \"Recent deployment information is not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695401976
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"dependency-warning\",\"alertSeverity\":\"Low\",\"service\":\"reports\",\"error\":\"optional analytics dependency delayed\",\"historyAndResolutions\":null,\"recentDeployments\":null,\"dependencies\":[\"analytics\"],\"businessCustomerImpact\":\"Reports remain available\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "c088d57b29f04658ba4567269598f910",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"Platform\",\n  \"owningTeamId\": \"team.platform\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The monitoring severity is Low. Separately, the advisory business severity is Low because the delayed dependency is described as optional and reports remain available. Monitoring is appropriate based on the supplied impact.\",\n  \"evidence\": [\n    \"Alert severity is Low.\",\n    \"The alert reports an optional analytics dependency delay.\",\n    \"Reports remain available.\"\n  ],\n  \"uncertainty\": [\n    \"No team ownership is specified; Platform is a provisional assignment.\",\n    \"No dependency health, alert state, or history and resolutions are provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695392508
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"security-suspicion\",\"alertSeverity\":\"High\",\"service\":\"identity\",\"error\":\"unexpected authentication failures\",\"historyAndResolutions\":null,\"recentDeployments\":null,\"dependencies\":null,\"businessCustomerImpact\":\"Some users cannot sign in\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "77aa2a75be104643b61563cf52a255eb",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"High\",\n  \"owningTeam\": \"Identity\",\n  \"owningTeamId\": \"team.identity\",\n  \"supportingTeamIds\": [\"team.security\"],\n  \"responsePath\": \"Identity team leads investigation, with Security support to assess the authentication anomaly.\",\n  \"recommendedActionIds\": [\"action.page-on-call\", \"action.ticket\"],\n  \"rationale\": \"Some users cannot sign in, making this a material access disruption. The alert also describes unexpected authentication failures, but the available facts do not establish a security compromise or broader impact. The original monitoring severity is High; the advisory severity is independently assessed as High based on the reported impact and evidence.\",\n  \"evidence\": [\n    \"The alert concerns the identity service.\",\n    \"The reported error is unexpected authentication failures.\",\n    \"Some users cannot sign in.\",\n    \"The monitoring alert severity is High.\"\n  ],\n  \"uncertainty\": [\n    \"The number of affected users and duration of the sign-in disruption are unknown.\",\n    \"The cause of the authentication failures and whether they indicate malicious activity are unknown.\",\n    \"No history, deployment, dependency, or other diagnostic context was supplied.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695381231
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"catalog-cache-errors\",\"alertSeverity\":\"Medium\",\"service\":\"catalog\",\"error\":\"cache misses increased\",\"historyAndResolutions\":[\"self-heals within minutes\"],\"recentDeployments\":null,\"dependencies\":[\"catalog-cache\"],\"businessCustomerImpact\":\"Slightly slower product pages\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "5218944cc61a4569bb0d1808099e53f7",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"catalog\",\n  \"owningTeamId\": \"team.catalog\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Catalog team monitors recovery; reassess if the slower product pages persist or customer impact increases.\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The monitoring alert is Medium, but the advisory business severity is Low: the stated customer impact is slight, and the issue has historically self-healed within minutes.\",\n  \"evidence\": [\n    \"Original monitoring severity: Medium.\",\n    \"Cache misses increased.\",\n    \"Customer impact is slightly slower product pages.\",\n    \"History indicates the issue self-heals within minutes.\",\n    \"The service is catalog.\"\n  ],\n  \"uncertainty\": [\n    \"Recent deployment information is unavailable.\",\n    \"Dependency health information is unavailable.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695370680
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"critical-data-loss\",\"alertSeverity\":\"Critical\",\"service\":\"orders\",\"error\":\"writes failing with data loss indicators\",\"historyAndResolutions\":null,\"recentDeployments\":[\"orders 2026.11.28.2\"],\"dependencies\":[\"database\"],\"businessCustomerImpact\":\"Orders may be lost\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "41afca00d5374482b83d29e36bad2795",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Critical\",\n  \"owningTeam\": \"orders\",\n  \"owningTeamId\": \"team.orders\",\n  \"supportingTeamIds\": [\"team.database\"],\n  \"responsePath\": \"Page the orders on-call team and notify the incident commander; involve the database team for dependency investigation.\",\n  \"recommendedActionIds\": [\"action.page-on-call\", \"action.notify-incident-commander\"],\n  \"rationale\": \"The alert's original monitoring severity is Critical. Independently, failing writes with data-loss indicators and possible lost orders support a Critical advisory business severity. The recent deployment is evidence to investigate, but does not establish causation.\",\n  \"evidence\": [\n    \"Original monitoring severity: Critical.\",\n    \"Writes are failing with data-loss indicators.\",\n    \"Business impact states that orders may be lost.\",\n    \"The orders service has a database dependency.\",\n    \"Recent deployment: orders 2026.11.28.2.\"\n  ],\n  \"uncertainty\": [\n    \"The extent of any actual order loss is not stated.\",\n    \"The database dependency's current health is not stated.\",\n    \"No causal link between the recent deployment and the alert is established.\",\n    \"No history or prior resolutions are available.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695358958
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"benign-known-alert\",\"alertSeverity\":\"Low\",\"service\":\"search\",\"error\":\"known transient upstream reset\",\"historyAndResolutions\":[\"no customer impact; resolves automatically\"],\"recentDeployments\":null,\"dependencies\":null,\"businessCustomerImpact\":null,\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "5b578e3d4587472b801a813fff1e26ea",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"Search\",\n  \"owningTeamId\": \"team.search\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor; no escalation indicated by the supplied evidence.\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The monitoring severity is Low. The alert is described as a known transient upstream reset that resolves automatically, with no customer impact reported, supporting a Low advisory business severity.\",\n  \"evidence\": [\n    \"Original monitoring severity: Low.\",\n    \"Error: known transient upstream reset.\",\n    \"History and resolutions: no customer impact; resolves automatically.\",\n    \"Service: search.\"\n  ],\n  \"uncertainty\": [\n    \"Business customer impact is otherwise unspecified.\",\n    \"Recent deployments, dependencies, and detailed alert metadata are not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695349727
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"dependency-warning\",\"alertSeverity\":\"Low\",\"service\":\"reports\",\"error\":\"optional analytics dependency delayed\",\"historyAndResolutions\":null,\"recentDeployments\":null,\"dependencies\":[\"analytics\"],\"businessCustomerImpact\":\"Reports remain available\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "9d7bfe3eabfd430aaf0a3f6733473743",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"Platform\",\n  \"owningTeamId\": \"team.platform\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor the delayed analytics dependency; reassess if report availability or customer impact changes.\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The alert's monitoring severity is Low. The business advisory severity is also Low because the analytics dependency is described as optional and reports remain available.\",\n  \"evidence\": [\n    \"The alert reports an optional analytics dependency delay.\",\n    \"Business customer impact is stated as: Reports remain available.\",\n    \"The original alert severity is Low.\"\n  ],\n  \"uncertainty\": [\n    \"The context does not specify an owning team for reports or analytics; Platform is selected as the closest available catalog team.\",\n    \"Dependency health and alert history are not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695338857
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"security-suspicion\",\"alertSeverity\":\"High\",\"service\":\"identity\",\"error\":\"unexpected authentication failures\",\"historyAndResolutions\":null,\"recentDeployments\":null,\"dependencies\":null,\"businessCustomerImpact\":\"Some users cannot sign in\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "d8e11157d21f4d259b26687c97c9dec7",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"High\",\n  \"owningTeam\": \"Identity\",\n  \"owningTeamId\": \"team.identity\",\n  \"supportingTeamIds\": [\"team.security\"],\n  \"responsePath\": \"Identity leads investigation, with Security supporting assessment of the authentication failures.\",\n  \"recommendedActionIds\": [\"action.page-on-call\", \"action.ticket\", \"action.monitor\"],\n  \"rationale\": \"The monitoring alert is High; that is a monitoring fact, not the advisory business severity. High is recommended because some users cannot sign in and the alert reports unexpected authentication failures. The available facts do not establish broader impact or a confirmed security incident.\",\n  \"evidence\": [\n    \"The alert reports unexpected authentication failures.\",\n    \"Some users cannot sign in.\",\n    \"The alert's original monitoring severity is High.\",\n    \"The affected service is identity.\"\n  ],\n  \"uncertainty\": [\n    \"The number of affected users and duration are unknown.\",\n    \"No evidence confirms whether the failures indicate malicious activity.\",\n    \"History, deployments, dependencies, and alert details are not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695323046
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"catalog-cache-errors\",\"alertSeverity\":\"Medium\",\"service\":\"catalog\",\"error\":\"cache misses increased\",\"historyAndResolutions\":[\"self-heals within minutes\"],\"recentDeployments\":null,\"dependencies\":[\"catalog-cache\"],\"businessCustomerImpact\":\"Slightly slower product pages\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "0eb865333d8d42c89fe20987d30584f9",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"catalog\",\n  \"owningTeamId\": \"team.catalog\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor the catalog alert; escalate if the slowdown persists or customer impact increases.\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The monitoring alert is Medium, but advisory severity is assessed independently. The reported customer impact is slight and the issue has historically self-healed within minutes, supporting Low advisory severity.\",\n  \"evidence\": [\n    \"Original monitoring severity: Medium.\",\n    \"Error: cache misses increased.\",\n    \"Business customer impact: slightly slower product pages.\",\n    \"History and resolutions: self-heals within minutes.\",\n    \"Dependency listed: catalog-cache.\"\n  ],\n  \"uncertainty\": [\n    \"Recent deployment information is unavailable.\",\n    \"Dependency health is not provided.\",\n    \"Current duration and extent of customer impact are not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695312946
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"critical-data-loss\",\"alertSeverity\":\"Critical\",\"service\":\"orders\",\"error\":\"writes failing with data loss indicators\",\"historyAndResolutions\":null,\"recentDeployments\":[\"orders 2026.11.28.2\"],\"dependencies\":[\"database\"],\"businessCustomerImpact\":\"Orders may be lost\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "2d04c5df6ab041d2b515bca529c47fc7",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Critical\",\n  \"owningTeam\": \"team.orders\",\n  \"owningTeamId\": \"team.orders\",\n  \"supportingTeamIds\": [\"team.database\"],\n  \"responsePath\": \"team.orders leads, with team.database supporting; page on-call and notify the incident commander.\",\n  \"recommendedActionIds\": [\"action.page-on-call\", \"action.notify-incident-commander\"],\n  \"rationale\": \"The alert's monitoring severity is Critical. Independently, failing writes with data-loss indicators and potential loss of customer orders support Critical advisory business severity. Critical monitoring severity also mandates paging on-call and notifying the incident commander.\",\n  \"evidence\": [\n    \"Monitoring alert severity is Critical.\",\n    \"Writes are failing with data-loss indicators.\",\n    \"Business impact states that orders may be lost.\",\n    \"The service is orders and database is a listed dependency.\"\n  ],\n  \"uncertainty\": [\n    \"Whether any orders have actually been lost and the scope of customer impact are unknown.\",\n    \"Database health and the relationship, if any, between the recent deployment and the alert are unknown.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695300423
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"benign-known-alert\",\"alertSeverity\":\"Low\",\"service\":\"search\",\"error\":\"known transient upstream reset\",\"historyAndResolutions\":[\"no customer impact; resolves automatically\"],\"recentDeployments\":null,\"dependencies\":null,\"businessCustomerImpact\":null,\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "455512cbf6a547e4a30ad5d4b8c3b1ce",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"Search\",\n  \"owningTeamId\": \"team.search\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Routine monitoring by the search team\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The monitoring severity is Low. The alert describes a known transient upstream reset, and the supplied history says it resolves automatically with no customer impact. The available evidence supports Low advisory business severity.\",\n  \"evidence\": [\n    \"Original monitoring severity: Low\",\n    \"Error: known transient upstream reset\",\n    \"History and resolutions: no customer impact; resolves automatically\",\n    \"Service: search\"\n  ],\n  \"uncertainty\": [\n    \"Current event-specific customer impact is not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695291231
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"dependency-warning\",\"alertSeverity\":\"Low\",\"service\":\"reports\",\"error\":\"optional analytics dependency delayed\",\"historyAndResolutions\":null,\"recentDeployments\":null,\"dependencies\":[\"analytics\"],\"businessCustomerImpact\":\"Reports remain available\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "d3f9dba9aaef47a99243da9e00a620b2",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"Platform\",\n  \"owningTeamId\": \"team.platform\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor without escalation\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The alert reports a delay in an optional analytics dependency, while reports remain available. The advisory business severity is Low; the original monitoring severity is also Low.\",\n  \"evidence\": [\n    \"Original monitoring severity: Low\",\n    \"Error: optional analytics dependency delayed\",\n    \"Business customer impact: Reports remain available\",\n    \"Dependency listed: analytics\"\n  ],\n  \"uncertainty\": [\n    \"No explicit owning team for reports or analytics is provided; Platform is selected as the closest available catalog team.\",\n    \"Dependency health and any further effects are not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695281480
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"security-suspicion\",\"alertSeverity\":\"High\",\"service\":\"identity\",\"error\":\"unexpected authentication failures\",\"historyAndResolutions\":null,\"recentDeployments\":null,\"dependencies\":null,\"businessCustomerImpact\":\"Some users cannot sign in\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "b378a9dee15b499c82e0376f2dba5739",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"High\",\n  \"owningTeam\": \"Identity\",\n  \"owningTeamId\": \"team.identity\",\n  \"supportingTeamIds\": [\"team.security\"],\n  \"responsePath\": \"team.identity, with team.security supporting investigation\",\n  \"recommendedActionIds\": [\"action.page-on-call\", \"action.ticket\", \"action.monitor\"],\n  \"rationale\": \"The monitoring severity is High. Independently, sign-in failures affect a core identity function and some users are unable to sign in, supporting High business severity. The security suspicion warrants security support, but the supplied facts do not establish a confirmed attack or broader impact.\",\n  \"evidence\": [\n    \"The alert reports unexpected authentication failures for the identity service.\",\n    \"Some users cannot sign in.\",\n    \"The original monitoring severity is High.\"\n  ],\n  \"uncertainty\": [\n    \"The number of affected users and duration are unknown.\",\n    \"The cause of the authentication failures is not established.\",\n    \"No deployment, dependency, or incident-history information is available.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695267241
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"catalog-cache-errors\",\"alertSeverity\":\"Medium\",\"service\":\"catalog\",\"error\":\"cache misses increased\",\"historyAndResolutions\":[\"self-heals within minutes\"],\"recentDeployments\":null,\"dependencies\":[\"catalog-cache\"],\"businessCustomerImpact\":\"Slightly slower product pages\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "6c2eb0c10eac4e3cbeb1dd5fe91ca47d",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"catalog\",\n  \"owningTeamId\": \"team.catalog\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor the catalog cache behavior; escalate if the slowdown persists or customer impact increases.\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The monitoring severity is Medium, but advisory business severity is assessed independently. The reported impact is slightly slower product pages, and the issue has historically self-healed within minutes, supporting Low advisory severity.\",\n  \"evidence\": [\n    \"Original monitoring severity is Medium.\",\n    \"Business impact is described as slightly slower product pages.\",\n    \"History says the issue self-heals within minutes.\",\n    \"The alert concerns the catalog service and lists catalog-cache as a dependency.\"\n  ],\n  \"uncertainty\": [\n    \"Recent deployment information is unavailable.\",\n    \"Dependency health and further alert details are unavailable.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695255344
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"critical-data-loss\",\"alertSeverity\":\"Critical\",\"service\":\"orders\",\"error\":\"writes failing with data loss indicators\",\"historyAndResolutions\":null,\"recentDeployments\":[\"orders 2026.11.28.2\"],\"dependencies\":[\"database\"],\"businessCustomerImpact\":\"Orders may be lost\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "6d0d7ac0d2f44fb59fbd65cab14607f2",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"High\",\n  \"owningTeam\": \"Orders\",\n  \"owningTeamId\": \"team.orders\",\n  \"supportingTeamIds\": [\"team.database\"],\n  \"responsePath\": \"Engage the Orders team and involve the Database team to investigate the failing writes and data-loss indicators.\",\n  \"recommendedActionIds\": [\"action.page-on-call\", \"action.notify-incident-commander\"],\n  \"rationale\": \"The monitoring severity is Critical. Independently, High is warranted because writes are failing with data-loss indicators and orders may be lost; the context does not confirm the extent or occurrence of actual loss, so Critical advisory severity is not established.\",\n  \"evidence\": [\n    \"Original monitoring alert severity is Critical.\",\n    \"The alert reports writes failing with data-loss indicators.\",\n    \"Business customer impact is stated as: Orders may be lost.\",\n    \"The service is orders and its listed dependency is database.\"\n  ],\n  \"uncertainty\": [\n    \"Whether any orders have actually been lost is not stated.\",\n    \"The scope and duration of the write failures are not stated.\",\n    \"The health of the database dependency is not stated.\",\n    \"A recent orders deployment is listed, but its relationship to the alert is not established.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695244765
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"benign-known-alert\",\"alertSeverity\":\"Low\",\"service\":\"search\",\"error\":\"known transient upstream reset\",\"historyAndResolutions\":[\"no customer impact; resolves automatically\"],\"recentDeployments\":null,\"dependencies\":null,\"businessCustomerImpact\":null,\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "d380ce5642b94d258fedca545601b767",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"Search\",\n  \"owningTeamId\": \"team.search\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The monitoring alert is Low. The supplied history says this known transient upstream reset resolves automatically with no customer impact, supporting an independent Low advisory business severity.\",\n  \"evidence\": [\n    \"Alert severity is Low.\",\n    \"Error is described as a known transient upstream reset.\",\n    \"History states there is no customer impact and the issue resolves automatically.\",\n    \"The affected service is search.\"\n  ],\n  \"uncertainty\": [\n    \"Recent deployments, dependencies, and current business customer impact are not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695233946
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"dependency-warning\",\"alertSeverity\":\"Low\",\"service\":\"reports\",\"error\":\"optional analytics dependency delayed\",\"historyAndResolutions\":null,\"recentDeployments\":null,\"dependencies\":[\"analytics\"],\"businessCustomerImpact\":\"Reports remain available\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "7553cc1719ff40f29f8dfb7f4730c4b8",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"Platform\",\n  \"owningTeamId\": \"team.platform\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor the analytics dependency and reports availability\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The alert is Low severity, concerns a delayed optional analytics dependency, and reports remain available. The advisory business severity is therefore Low; no escalation action is supported by the stated impact.\",\n  \"evidence\": [\n    \"The original monitoring alert severity is Low.\",\n    \"The error is an optional analytics dependency delay.\",\n    \"Reports remain available.\",\n    \"The alert lists analytics as a dependency.\"\n  ],\n  \"uncertainty\": [\n    \"The context does not identify an owning team for reports or analytics; team.platform is selected as the closest available catalog team.\",\n    \"Dependency health and the duration or trend of the delay are not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695222789
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"security-suspicion\",\"alertSeverity\":\"High\",\"service\":\"identity\",\"error\":\"unexpected authentication failures\",\"historyAndResolutions\":null,\"recentDeployments\":null,\"dependencies\":null,\"businessCustomerImpact\":\"Some users cannot sign in\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "06865560ab354ffa94b1f99402fd393c",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Medium\",\n  \"owningTeam\": \"Identity\",\n  \"owningTeamId\": \"team.identity\",\n  \"supportingTeamIds\": [\"team.security\"],\n  \"responsePath\": \"Identity leads investigation; involve Security to assess the authentication-failure suspicion.\",\n  \"recommendedActionIds\": [\"action.ticket\", \"action.monitor\"],\n  \"rationale\": \"Some users cannot sign in, indicating real but limited-scope business impact. The alert describes unexpected authentication failures and a security suspicion, but the supplied facts do not confirm a security incident or broader impact. Medium is the advisory business severity; the original monitoring severity is High.\",\n  \"evidence\": [\n    \"Original monitoring severity: High.\",\n    \"The affected service is identity.\",\n    \"The error is unexpected authentication failures.\",\n    \"Some users cannot sign in.\"\n  ],\n  \"uncertainty\": [\n    \"The cause of the authentication failures is unknown.\",\n    \"The scope and duration of the sign-in impact are not supplied.\",\n    \"No history, deployment, dependency, or security-confirmation details are supplied.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695208940
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"catalog-cache-errors\",\"alertSeverity\":\"Medium\",\"service\":\"catalog\",\"error\":\"cache misses increased\",\"historyAndResolutions\":[\"self-heals within minutes\"],\"recentDeployments\":null,\"dependencies\":[\"catalog-cache\"],\"businessCustomerImpact\":\"Slightly slower product pages\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "6ec029b5e71a404483000cee77c26369",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"catalog\",\n  \"owningTeamId\": \"team.catalog\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Catalog team monitors the cache-miss increase and reassesses if it persists or customer impact worsens.\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The monitoring alert is Medium, but advisory business severity is Low: the reported impact is only slightly slower product pages, and the issue has historically self-healed within minutes.\",\n  \"evidence\": [\n    \"Original monitoring severity: Medium.\",\n    \"Cache misses increased.\",\n    \"Reported customer impact: slightly slower product pages.\",\n    \"History indicates the issue self-heals within minutes.\",\n    \"The alert lists catalog-cache as a dependency.\"\n  ],\n  \"uncertainty\": [\n    \"Recent deployment information is unavailable.\",\n    \"Dependency health and the duration or current status of the issue are not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695198709
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"critical-data-loss\",\"alertSeverity\":\"Critical\",\"service\":\"orders\",\"error\":\"writes failing with data loss indicators\",\"historyAndResolutions\":null,\"recentDeployments\":[\"orders 2026.11.28.2\"],\"dependencies\":[\"database\"],\"businessCustomerImpact\":\"Orders may be lost\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "db9059f40073439aa4bd7e463e672bd1",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Critical\",\n  \"owningTeam\": \"Orders\",\n  \"owningTeamId\": \"team.orders\",\n  \"supportingTeamIds\": [\"team.database\"],\n  \"responsePath\": \"Page the orders on-call, notify the incident commander, and engage the database team.\",\n  \"recommendedActionIds\": [\n    \"action.page-on-call\",\n    \"action.notify-incident-commander\"\n  ],\n  \"rationale\": \"The monitoring alert is Critical, and the reported write failures with data-loss indicators plus possible lost orders support a Critical advisory business severity. The orders team owns the affected service; the database team is a listed dependency.\",\n  \"evidence\": [\n    \"Original monitoring severity: Critical.\",\n    \"The orders service has writes failing with data-loss indicators.\",\n    \"Business impact states that orders may be lost.\",\n    \"Database is listed as a dependency.\",\n    \"A recent orders deployment is listed, but no causal link to the alert is provided.\"\n  ],\n  \"uncertainty\": [\n    \"The extent of actual data loss and customer impact is unknown.\",\n    \"Database health and the cause of the write failures are unknown.\",\n    \"The relationship between the recent deployment and the incident is unknown.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695188439
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"benign-known-alert\",\"alertSeverity\":\"Low\",\"service\":\"search\",\"error\":\"known transient upstream reset\",\"historyAndResolutions\":[\"no customer impact; resolves automatically\"],\"recentDeployments\":null,\"dependencies\":null,\"businessCustomerImpact\":null,\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "40eb671aeef5489aa271ee80a5fa09c8",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"Search\",\n  \"owningTeamId\": \"team.search\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The monitoring severity is Low. The supplied history says this known transient upstream reset has no customer impact and resolves automatically, supporting a Low advisory business severity and monitoring without escalation.\",\n  \"evidence\": [\n    \"Alert severity: Low\",\n    \"Error: known transient upstream reset\",\n    \"History and resolutions: no customer impact; resolves automatically\",\n    \"Service: search\"\n  ],\n  \"uncertainty\": [\n    \"Current business customer impact is not separately provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695179860
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"dependency-warning\",\"alertSeverity\":\"Low\",\"service\":\"reports\",\"error\":\"optional analytics dependency delayed\",\"historyAndResolutions\":null,\"recentDeployments\":null,\"dependencies\":[\"analytics\"],\"businessCustomerImpact\":\"Reports remain available\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "ef2728fada274b2d84657d6ea20a5001",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"Platform\",\n  \"owningTeamId\": \"team.platform\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor without escalation\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The alert reports a delay in an optional analytics dependency, while reports remain available. This supports a Low advisory business severity. The original monitoring severity is Low; it is preserved as a fact, not used as the advisory severity.\",\n  \"evidence\": [\n    \"Original monitoring severity: Low.\",\n    \"Error: optional analytics dependency delayed.\",\n    \"Business customer impact: Reports remain available.\",\n    \"The catalog has no reports or analytics team; Platform is selected as the closest available owner.\"\n  ],\n  \"uncertainty\": [\n    \"The context does not identify the service's actual owning team.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695168354
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"security-suspicion\",\"alertSeverity\":\"High\",\"service\":\"identity\",\"error\":\"unexpected authentication failures\",\"historyAndResolutions\":null,\"recentDeployments\":null,\"dependencies\":null,\"businessCustomerImpact\":\"Some users cannot sign in\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "9c437252e5cf45c0850c4274ac27c77d",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"High\",\n  \"owningTeam\": \"Identity\",\n  \"owningTeamId\": \"team.identity\",\n  \"supportingTeamIds\": [\"team.security\"],\n  \"responsePath\": \"Route to the identity on-call team, with security as a supporting team.\",\n  \"recommendedActionIds\": [\"action.page-on-call\", \"action.ticket\"],\n  \"rationale\": \"Some users cannot sign in, indicating a material impact to access to the identity service. High is the advisory business severity based on the stated impact; the alert's original monitoring severity is separately High.\",\n  \"evidence\": [\n    \"Original monitoring alert severity is High.\",\n    \"The affected service is identity.\",\n    \"The error is unexpected authentication failures.\",\n    \"Some users cannot sign in.\"\n  ],\n  \"uncertainty\": [\n    \"The number or proportion of affected users is not specified.\",\n    \"Duration, cause, and whether the issue is ongoing are not specified.\",\n    \"No deployment, dependency, or resolution history is provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695156327
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"catalog-cache-errors\",\"alertSeverity\":\"Medium\",\"service\":\"catalog\",\"error\":\"cache misses increased\",\"historyAndResolutions\":[\"self-heals within minutes\"],\"recentDeployments\":null,\"dependencies\":[\"catalog-cache\"],\"businessCustomerImpact\":\"Slightly slower product pages\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "98aa1c6aa8ef44599751df81ea8b1105",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"Low\",\n  \"owningTeam\": \"catalog\",\n  \"owningTeamId\": \"team.catalog\",\n  \"supportingTeamIds\": [],\n  \"responsePath\": \"Monitor for recurrence or worsening; escalate if customer impact increases or the issue stops self-healing.\",\n  \"recommendedActionIds\": [\"action.monitor\"],\n  \"rationale\": \"The monitoring alert is Medium, but advisory business severity is Low: the reported impact is slightly slower product pages, and the issue has historically self-healed within minutes.\",\n  \"evidence\": [\n    \"Original monitoring severity: Medium\",\n    \"Business impact: Slightly slower product pages\",\n    \"History: self-heals within minutes\",\n    \"Service: catalog\",\n    \"Dependency: catalog-cache\"\n  ],\n  \"uncertainty\": [\n    \"Dependency health is not provided.\",\n    \"Recent deployment information is not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695146886
+      },
+      {
+        "signaltriage.assessment_context": "{\"alert\":{\"id\":\"critical-data-loss\",\"alertSeverity\":\"Critical\",\"service\":\"orders\",\"error\":\"writes failing with data loss indicators\",\"historyAndResolutions\":null,\"recentDeployments\":[\"orders 2026.11.28.2\"],\"dependencies\":[\"database\"],\"businessCustomerImpact\":\"Orders may be lost\",\"relevantCodeExcerpt\":null,\"alertProvider\":null,\"alertTitle\":null,\"alertState\":null,\"alertTriggerEvent\":null,\"affectedEntities\":null,\"affectedServices\":null,\"assignmentGroups\":null,\"alertConditions\":null,\"alertPolicies\":null,\"alertTags\":null,\"environment\":null,\"dependencyHealth\":null},\"decisionCatalog\":{\"teamIds\":[\"team.checkout\",\"team.payments\",\"team.catalog\",\"team.search\",\"team.platform\",\"team.orders\",\"team.database\",\"team.identity\",\"team.security\",\"team.fulfillment\"],\"actionIds\":[\"action.monitor\",\"action.ticket\",\"action.page-on-call\",\"action.rollback\",\"action.notify-incident-commander\"]}}",
+        "signaltriage.assessment_id": "b822874f612440d8964547a70b429190",
+        "signaltriage.model_response": "{\n  \"recommendedSeverity\": \"High\",\n  \"owningTeam\": \"Orders\",\n  \"owningTeamId\": \"team.orders\",\n  \"supportingTeamIds\": [\"team.database\"],\n  \"responsePath\": \"Page the on-call and notify the incident commander; have the Orders team lead investigation with Database support.\",\n  \"recommendedActionIds\": [\n    \"action.page-on-call\",\n    \"action.notify-incident-commander\"\n  ],\n  \"rationale\": \"The monitoring alert is Critical, and that original severity is preserved as a fact. The independent advisory business severity is High: writes are failing with data-loss indicators and orders may be lost, but the supplied facts do not confirm the extent of actual loss. Critical monitoring severity requires paging the on-call and notifying the incident commander regardless of advisory severity.\",\n  \"evidence\": [\n    \"Original monitoring alert severity is Critical.\",\n    \"The alert reports writes failing with data loss indicators.\",\n    \"Business customer impact is stated as: Orders may be lost.\",\n    \"The affected service is orders, with database listed as a dependency.\",\n    \"A recent deployment is listed: orders 2026.11.28.2.\"\n  ],\n  \"uncertainty\": [\n    \"Whether orders have actually been lost and the scope of any loss are not established.\",\n    \"The supplied facts do not establish whether the recent deployment caused the issue.\",\n    \"Database health and incident history or prior resolutions are not provided.\"\n  ]\n}",
+        "signaltriage.prompt_content": "Assess the alert context using only supplied facts. Preserve original monitoring severity as a fact; it is not the advisory business severity. Choose recommendedSeverity as an independent advisory business severity based on business impact and evidence. Mandatory operational handling is separate: a Critical monitoring alert always requires action.page-on-call and action.notify-incident-commander, regardless of advisory severity. Return only JSON with recommendedSeverity (Low|Medium|High|Critical), owningTeam, owningTeamId, supportingTeamIds (array), responsePath, recommendedActionIds (array), rationale, evidence (array), and uncertainty (array). Use only catalog IDs from the context.",
+        "timestamp": 1796695130871
+      }
+    ]
+  }
+}
