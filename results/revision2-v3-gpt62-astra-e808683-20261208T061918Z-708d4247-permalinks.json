@@ -1,0 +1,56 @@
+{
+  "experimentRunId": "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247",
+  "executionCommit": "e808683221a6b071291bb3ecfdb777787010a255",
+  "dashboardWindow": {
+    "startUtc": "2026-12-08T06:19:08.000Z",
+    "endUtc": "2026-12-08T06:25:51.000Z",
+    "beginEpochMs": 1796710748000,
+    "endEpochMs": 1796711151000
+  },
+  "pages": [
+    {
+      "dashboardPage": "01 - Quality overview",
+      "permalink": "https://one.newrelic.com/dashboards/detail/ODUwNzMzMXxWSVp8REFTSEJPQVJEfGRhOjEzNjI4NTgx?account=8507331&begin=1796710748000&end=1796711151000&state=c4eb1e8f-f4a8-9cb7-84e8-9ed15a8745e5",
+      "screenshotPrefix": "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-01",
+      "screenshots": [
+        "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-01.png",
+        "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-01-horizontal-02.png"
+      ]
+    },
+    {
+      "dashboardPage": "02 - Prompt and context experiments",
+      "permalink": "https://one.newrelic.com/dashboards/detail/ODUwNzMzMXxWSVp8REFTSEJPQVJEfGRhOjEzNjI4NTgx?account=8507331&begin=1796710748000&end=1796711151000&state=e027b123-5510-ad79-a492-b94116a43e10",
+      "screenshotPrefix": "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-02",
+      "screenshots": [
+        "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-02.png",
+        "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-02-horizontal-02.png"
+      ]
+    },
+    {
+      "dashboardPage": "03 - Investigate decisions",
+      "permalink": "https://one.newrelic.com/dashboards/detail/ODUwNzMzMXxWSVp8REFTSEJPQVJEfGRhOjEzNjI4NTgx?account=8507331&begin=1796710748000&end=1796711151000&state=42223863-3191-52c5-5253-3c081a4cecd5",
+      "screenshotPrefix": "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-03",
+      "screenshots": [
+        "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-03.png",
+        "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-03-horizontal-02.png",
+        "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-03-horizontal-03.png"
+      ]
+    },
+    {
+      "dashboardPage": "04 - Efficiency and evaluation cost",
+      "permalink": "https://one.newrelic.com/dashboards/detail/ODUwNzMzMXxWSVp8REFTSEJPQVJEfGRhOjEzNjI4NTgx?account=8507331&begin=1796710748000&end=1796711151000&state=327af805-b12a-7734-4bcd-178c00a07537",
+      "screenshotPrefix": "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-04",
+      "screenshots": [
+        "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-04.png"
+      ]
+    },
+    {
+      "dashboardPage": "05 - Knowledge Discovery & Context Quality",
+      "permalink": "https://one.newrelic.com/dashboards/detail/ODUwNzMzMXxWSVp8REFTSEJPQVJEfGRhOjEzNjI4NTgx?account=8507331&begin=1796710748000&end=1796711151000&state=202e6960-ef83-cdbd-b610-bb019b25021c",
+      "screenshotPrefix": "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-05",
+      "screenshots": [
+        "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247-dashboard-05.png"
+      ]
+    }
+  ]
+}

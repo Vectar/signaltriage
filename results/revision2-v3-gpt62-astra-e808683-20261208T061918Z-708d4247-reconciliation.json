@@ -1,0 +1,33 @@
+{
+  "runId": "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247",
+  "executionCommit": "e808683221a6b071291bb3ecfdb777787010a255",
+  "startUtc": "2026-12-08T06:19:18.9812493+00:00",
+  "endUtc": "2026-12-08T06:24:51.7833445+00:00",
+  "counts": {
+    "localAttempts": 25,
+    "successfulAttempts": 25,
+    "experimentSpans": 25,
+    "assessmentSpans": 25,
+    "judgeSpans": 25,
+    "rubricEvents": 25,
+    "criterionEvents": 275,
+    "evaluatedCriteria": 270,
+    "evaluatorFailureCriteria": 5,
+    "assessmentsWithJudgeEvaluatorFailure": 1,
+    "interactions": 25,
+    "localTelemetryPublishFailures": 0
+  },
+  "checked": [
+    "local and New Relic assessment, judge, rubric, criterion, and interaction counts",
+    "assessment IDs, cases, iterations, parent spans, and trace IDs",
+    "assessment/judge model IDs, token usage, and captured prompt",
+    "captured model responses and context consistency",
+    "dashboard-window isolation"
+  ],
+  "notes": [
+    "dependency-warning/4: local judgeInputTokens is absent because judge evaluation failed; New Relic recorded 765.",
+    "dependency-warning/4: local judgeOutputTokens is absent because judge evaluation failed; New Relic recorded 805.",
+    "dependency-warning/4: local judgeTotalTokens is absent because judge evaluation failed; New Relic recorded 1570."
+  ],
+  "discrepancies": []
+}

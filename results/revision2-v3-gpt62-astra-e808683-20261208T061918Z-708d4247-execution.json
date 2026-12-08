@@ -1,0 +1,21 @@
+{
+  "command": "dotnet run --no-build --project SignalTriage.Runner -- --prompt revision1-v3 --rubric incident-assessment-v3 --evaluation hybrid --repeats 5 --run-id revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247 --output results\\revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247.json",
+  "runId": "revision2-v3-gpt62-astra-e808683-20261208T061918Z-708d4247",
+  "startUtc": "2026-12-08T06:19:18.9812493+00:00",
+  "exitCode": 0,
+  "commit": "e808683221a6b071291bb3ecfdb777787010a255",
+  "branch": "feature/2ndRevision",
+  "prompt": "revision1-v3",
+  "rubric": "incident-assessment-v3",
+  "evaluation": "hybrid",
+  "repeats": 5,
+  "fixtureCount": 5,
+  "assessmentModel": "gpt-6.2-astra",
+  "judgeModel": "gpt-6-luna",
+  "assessmentEndpoint": "https://api.openai.com/v1",
+  "judgeEndpointMode": "fallback to existing Ai__Endpoint; no override",
+  "judgeApiKeyMode": "fallback to existing Ai__ApiKey; no override",
+  "processScopedModelOverrides": true,
+  "captureContent": true,
+  "endUtc": "2026-12-08T06:24:51.7833445+00:00"
+}
