@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SignalTriage.Core\SignalTriage.Core.csproj" />
+    <ProjectReference Include="..\SignalTriage.Runner\SignalTriage.Runner.csproj" />
   </ItemGroup>
 
 </Project>

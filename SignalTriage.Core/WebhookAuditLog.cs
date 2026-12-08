@@ -8,11 +8,11 @@ public sealed record WebhookAuditEvent(
     DateTimeOffset TimestampUtc,
     string Provider,
     string ExternalAlertId,
-    string RawPayload,
+    string? RawPayload,
     NormalizedAlert? NormalizedAlert = null,
     string? Error = null);
 
-public sealed class JsonlWebhookAuditLog(string path)
+public sealed class JsonlWebhookAuditLog(string path, bool captureContent = false)
 {
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
     {
@@ -25,7 +25,12 @@ public sealed class JsonlWebhookAuditLog(string path)
         var directory = Path.GetDirectoryName(path);
         if (!string.IsNullOrWhiteSpace(directory))
             Directory.CreateDirectory(directory);
-        var line = JsonSerializer.Serialize(auditEvent, Options) + Environment.NewLine;
+        var line = JsonSerializer.Serialize(captureContent ? auditEvent : auditEvent with
+        {
+            RawPayload = null,
+            NormalizedAlert = null,
+            Error = auditEvent.Error is null ? null : "Alert rejected; details omitted because content capture is disabled."
+        }, Options) + Environment.NewLine;
         await gate.WaitAsync(cancellationToken);
         try
         {

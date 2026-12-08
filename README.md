@@ -131,8 +131,8 @@ Invoke-RestMethod http://localhost:5000/webhooks/generic -Method Post `
 ```
 
 Unsupported providers return HTTP 404. Invalid JSON returns HTTP 400, and
-unknown or missing severity values return HTTP 422. Provider-native payloads are
-written only to the local ignored `results/webhook-audit.jsonl`; raw provider
+unknown or missing severity values return HTTP 422. Provider-native payloads can be written to the local ignored
+`results/webhook-audit.jsonl` only when content capture is enabled; raw provider
 metadata is not sent to the model. Enrichment is loaded from
 `fixtures/provider/alert-context.json` and operates on the normalized alert.
 Service-level context can be supplemented by incident-specific entries keyed
@@ -144,8 +144,8 @@ catalog; it never includes the raw webhook payload or evaluation expectations.
 
 ## Reviewable assessment log
 
-Each assessment appends three JSONL records to
-`results/assessment-audit.jsonl`:
+Each successful API assessment appends three JSONL records to
+`results/assessment-audit.jsonl` (failures are also recorded):
 
 1. `assessment.started` — incident input, prompt ID, and prompt hash.
 2. `model.response` — incident input and the raw model output.
@@ -161,10 +161,11 @@ Get-Content .\results\assessment-audit.jsonl |
   Format-List
 ```
 
-The audit log is local-only, machine-readable, and ignored by Git. It contains
-the synthetic incident context and model response for accuracy review, but never
-API keys or authorization headers. Do not put production secrets or sensitive
-customer data in incident fixtures.
+The audit log is local-only, machine-readable, and ignored by Git. Incident and
+model content in these records is disabled by default; the event metadata remains.
+Opting in to content capture also enables raw webhook payloads in the webhook
+audit log. Do not put production secrets or sensitive customer data in incident
+fixtures.
 
 The lightweight OpenAPI document is available at
 `http://localhost:5000/openapi/v1.json`. The port may differ when the SDK selects
@@ -188,12 +189,26 @@ metrics are `signaltriage.assessments.total` with an `outcome` dimension and
 `signaltriage.assessment.duration` in milliseconds. Assessment spans use the
 `SignalTriage.Assessment` source and include provider, external alert ID,
 normalization/enrichment outcomes, incident ID, prompt ID, original severity,
-and guardrail status. For this educational demo, assessment spans also include
-the prompt text, serialized assessment context, and raw model response so the
-full AI interaction can be reviewed in New Relic. API keys are not added to
-spans, metrics, or logs. Do not send real customer data through this demo
-configuration; a production deployment should scrub or disable content-bearing
-telemetry before export. Run the app with the configured variables, make an
+and guardrail status. The direct Runner also exports this source, with assessment
+and judge spans nested under the experiment span. The assessment span's
+`signaltriage.assessment_model_call_latency_ms` measures the chat client call;
+`signaltriage.assessment_latency_ms` measures the existing assessment service
+stopwatch, including the call, validation, and guardrails.
+`signaltriage.assessment_processing_latency_ms` is the same service stopwatch
+less the model-call time, including audit and validation work. The judge's
+`signaltriage.judge_latency_ms` includes judge setup and its model call, but not
+response validation. These are not the parent experiment span's duration.
+
+Prompt text, serialized incident context, and raw model response on spans are
+disabled by default. To enable them **only for synthetic data**, set
+`SignalTriage__CaptureContent=true` in the API and/or Runner process environment
+before startup. The same opt-in controls content in assessment and webhook
+audits and content-bearing criterion and context-enhancement events. Disabling
+it does not remove identifiers or other metadata that may itself be sensitive.
+Raw experiment result JSON intentionally still contains decisions and evaluation
+details regardless of this setting; protect those local artifacts separately.
+Existing logs and previously exported telemetry are not changed. Do not send
+real customer data through this demo. Run the app with the configured variables, make an
 assessment, and verify the OTLP data in the selected New Relic account before
 claiming telemetry arrived.
 

@@ -8,7 +8,8 @@ namespace SignalTriage.Core;
 public sealed class AssessmentService(
     IChatClient chatClient,
     PromptRegistry prompts,
-    IAssessmentAuditLog? auditLog = null) : IIncidentAssessor, IAlertAssessor
+    IAssessmentAuditLog? auditLog = null,
+    bool captureContent = false) : IIncidentAssessor, IAlertAssessor
 {
     public const string ActivitySourceName = "SignalTriage.Assessment";
     public const string MeterName = "SignalTriage.Assessment";
@@ -47,9 +48,12 @@ public sealed class AssessmentService(
         activity?.SetTag("signaltriage.prompt_id", prompt.Id);
         activity?.SetTag("signaltriage.original_severity", incident.AlertSeverity.ToString());
         activity?.SetTag("gen_ai.system", "OpenAI-compatible");
-        activity?.SetTag("signaltriage.demo_content_capture", true);
-        activity?.SetTag("signaltriage.prompt_content", prompt.Content);
-        activity?.SetTag("signaltriage.assessment_context", input);
+        activity?.SetTag("signaltriage.demo_content_capture", captureContent);
+        if (captureContent)
+        {
+            activity?.SetTag("signaltriage.prompt_content", prompt.Content);
+            activity?.SetTag("signaltriage.assessment_context", input);
+        }
         var stopwatch = Stopwatch.StartNew();
         await WriteAuditAsync(new(
             Event: "assessment.started", TimestampUtc: DateTimeOffset.UtcNow,
@@ -60,14 +64,33 @@ public sealed class AssessmentService(
             ExternalAlertId: incident.Id, NormalizationOutcome: incident.AlertProvider is null ? null : "succeeded",
             EnrichmentOutcome: "succeeded"), cancellationToken);
 
+        double modelCallLatencyMs = 0;
         try
         {
-            var response = await chatClient.GetResponseAsync(
-                [
-                    new ChatMessage(ChatRole.System, prompt.Content),
-                    new ChatMessage(ChatRole.User, $"Incident context (do not invent missing facts):\n{input}")
-                ],
-                cancellationToken: cancellationToken);
+            var modelStopwatch = Stopwatch.StartNew();
+            ChatResponse response;
+            try
+            {
+                response = await chatClient.GetResponseAsync(
+                    [
+                        new ChatMessage(ChatRole.System, prompt.Content),
+                        new ChatMessage(ChatRole.User, $"Incident context (do not invent missing facts):\n{input}")
+                    ],
+                    cancellationToken: cancellationToken);
+            }
+            finally
+            {
+                modelStopwatch.Stop();
+                modelCallLatencyMs = modelStopwatch.Elapsed.TotalMilliseconds;
+                activity?.SetTag("signaltriage.assessment_model_call_latency_ms", modelCallLatencyMs);
+            }
+            activity?.SetTag("gen_ai.response.model", response.ModelId);
+            activity?.SetTag("gen_ai.usage.input_tokens", response.Usage?.InputTokenCount);
+            activity?.SetTag("gen_ai.usage.output_tokens", response.Usage?.OutputTokenCount);
+            activity?.SetTag("gen_ai.usage.total_tokens", response.Usage?.TotalTokenCount);
+            RecordTokenMetric(response.Usage?.InputTokenCount, "input", response.ModelId);
+            RecordTokenMetric(response.Usage?.OutputTokenCount, "output", response.ModelId);
+            RecordTokenMetric(response.Usage?.TotalTokenCount, "total", response.ModelId);
             await WriteAuditAsync(new(
                 Event: "model.response", TimestampUtc: DateTimeOffset.UtcNow,
                 AssessmentId: execution.AssessmentId, IncidentId: incident.Id,
@@ -78,7 +101,8 @@ public sealed class AssessmentService(
                 Input: incident, RawModelOutput: response.Text, AlertSourceProvider: incident.AlertProvider,
                 ExternalAlertId: incident.Id, NormalizationOutcome: incident.AlertProvider is null ? null : "succeeded",
                 EnrichmentOutcome: "succeeded"), cancellationToken);
-            activity?.SetTag("signaltriage.model_response", response.Text);
+            if (captureContent)
+                activity?.SetTag("signaltriage.model_response", response.Text);
 
             AssessmentRecommendation recommendation;
             try
@@ -133,6 +157,9 @@ public sealed class AssessmentService(
             ValidateRecommendation(recommendation, prompt);
 
             stopwatch.Stop();
+            activity?.SetTag("signaltriage.assessment_latency_ms", stopwatch.Elapsed.TotalMilliseconds);
+            activity?.SetTag("signaltriage.assessment_processing_latency_ms",
+                Math.Max(0, stopwatch.Elapsed.TotalMilliseconds - modelCallLatencyMs));
             activity?.SetTag("signaltriage.guardrail_applied", guardrailInterventions.Count > 0);
             AssessmentCounter.Add(1, new KeyValuePair<string, object?>("outcome", "success"));
             LatencyHistogram.Record(stopwatch.Elapsed.TotalMilliseconds);
@@ -155,13 +182,6 @@ public sealed class AssessmentService(
                 LatencyMs: stopwatch.Elapsed.TotalMilliseconds, AlertSourceProvider: incident.AlertProvider,
                 ExternalAlertId: incident.Id, NormalizationOutcome: incident.AlertProvider is null ? null : "succeeded",
                 EnrichmentOutcome: "succeeded"), cancellationToken);
-            activity?.SetTag("gen_ai.response.model", response.ModelId);
-            activity?.SetTag("gen_ai.usage.input_tokens", response.Usage?.InputTokenCount);
-            activity?.SetTag("gen_ai.usage.output_tokens", response.Usage?.OutputTokenCount);
-            activity?.SetTag("gen_ai.usage.total_tokens", response.Usage?.TotalTokenCount);
-            RecordTokenMetric(response.Usage?.InputTokenCount, "input", response.ModelId);
-            RecordTokenMetric(response.Usage?.OutputTokenCount, "output", response.ModelId);
-            RecordTokenMetric(response.Usage?.TotalTokenCount, "total", response.ModelId);
             return new(execution.AssessmentId, incident.Id, incident.AlertSeverity, rawRecommendation, recommendation, guardrailInterventions,
                 prompt.Id, prompt.Hash, guardrailInterventions.Count > 0, response.ModelId,
                 response.Usage?.InputTokenCount, response.Usage?.OutputTokenCount,
@@ -173,6 +193,9 @@ public sealed class AssessmentService(
         catch (Exception exception) when (exception is InvalidOperationException or HttpRequestException)
         {
             stopwatch.Stop();
+            activity?.SetTag("signaltriage.assessment_latency_ms", stopwatch.Elapsed.TotalMilliseconds);
+            activity?.SetTag("signaltriage.assessment_processing_latency_ms",
+                Math.Max(0, stopwatch.Elapsed.TotalMilliseconds - modelCallLatencyMs));
             AssessmentCounter.Add(1, new KeyValuePair<string, object?>("outcome", "error"));
             LatencyHistogram.Record(stopwatch.Elapsed.TotalMilliseconds);
             await WriteAuditAsync(new(
@@ -212,7 +235,15 @@ public sealed class AssessmentService(
     }
 
     private Task WriteAuditAsync(AssessmentAuditEvent auditEvent, CancellationToken cancellationToken) =>
-        auditLog?.WriteAsync(auditEvent, cancellationToken) ?? Task.CompletedTask;
+        auditLog?.WriteAsync(captureContent ? auditEvent : auditEvent with
+        {
+            Input = null,
+            RawModelOutput = null,
+            RawRecommendation = null,
+            Recommendation = null,
+            ContextEnhancementRequests = null,
+            Error = auditEvent.Error is null ? null : "Assessment failed; details omitted because content capture is disabled."
+        }, cancellationToken) ?? Task.CompletedTask;
 
     private static void ValidateRecommendation(AssessmentRecommendation recommendation, PromptDefinition prompt)
     {

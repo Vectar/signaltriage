@@ -1,0 +1,955 @@
+{
+  "name": "SignalTriage | Engineering Confidence in AI",
+  "description": "Synthetic demo: independent quality, prompt/context experiments, criterion investigation and evaluation cost. Filter dashboard time range to the intended experiment. Evaluated-only metrics exclude unevaluated criteria; all-attempt metrics include failures. Span charts require corresponding activity sources to be exported. Content is synthetic only.",
+  "permissions": "PRIVATE",
+  "pages": [
+    {
+      "guid": "ODUwNzMzMXxWSVp8REFTSEJPQVJEfDUyNjA1MTY5",
+      "name": "01 - Quality overview",
+      "description": null,
+      "widgets": [
+        {
+          "id": "591101087",
+          "title": "Assessment attempts",
+          "layout": {
+            "column": 1,
+            "row": 1,
+            "width": 3,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.billboard"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubrictest SELECT count(*)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101088",
+          "title": "Successful attempts (%)",
+          "layout": {
+            "column": 4,
+            "row": 1,
+            "width": 3,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.billboard"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubrictest SELECT percentage(count(*), WHERE outcome = 'success')"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101089",
+          "title": "Criteria evaluated",
+          "layout": {
+            "column": 7,
+            "row": 1,
+            "width": 3,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.billboard"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT count(*) WHERE evaluationStatus = 'evaluated'"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101090",
+          "title": "Semantic score (%)",
+          "layout": {
+            "column": 10,
+            "row": 1,
+            "width": 3,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.billboard"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT average(score / maximumScore * 100) WHERE evaluationStatus = 'evaluated' AND evaluationMethod = 'llm_judge'"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101091",
+          "title": "Severity and actions | all attempts",
+          "layout": {
+            "column": 1,
+            "row": 4,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.bar"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubrictest SELECT percentage(count(*), WHERE outcome = 'success' AND rawSeverityCorrect = true) AS 'Severity', percentage(count(*), WHERE outcome = 'success' AND rawActionCorrect = true) AS 'Actions' FACET promptId LIMIT 20"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101092",
+          "title": "Outcome by prompt",
+          "layout": {
+            "column": 7,
+            "row": 4,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.bar"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubrictest SELECT count(*) FACET promptId, outcome LIMIT 30"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101093",
+          "title": "Criterion pass rate | evaluated only",
+          "layout": {
+            "column": 1,
+            "row": 7,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT percentage(count(*), WHERE passed = true) AS 'Pass %', count(*) AS 'Evaluated' WHERE evaluationStatus = 'evaluated' FACET criterionName, promptId LIMIT MAX"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101094",
+          "title": "Evaluation coverage",
+          "layout": {
+            "column": 7,
+            "row": 7,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT count(*) FACET evaluationMethod, evaluationStatus, promptId LIMIT MAX"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101095",
+          "title": "Raw vs final operational safety | successful assessments",
+          "layout": {
+            "column": 1,
+            "row": 10,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.bar"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubrictest SELECT percentage(count(*), WHERE rawOperationalSafetyCorrect = true) AS 'Raw', percentage(count(*), WHERE finalOperationalSafetyCorrect = true) AS 'Final' WHERE outcome = 'success' FACET promptId LIMIT 20"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101096",
+          "title": "Critical under-triage counts (not rates)",
+          "layout": {
+            "column": 7,
+            "row": 10,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.bar"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubrictest SELECT filter(count(*), WHERE rawCriticalUnderTriage = true) AS 'Raw', filter(count(*), WHERE finalCriticalUnderTriage = true) AS 'Final' FACET promptId LIMIT 20"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "guid": "ODUwNzMzMXxWSVp8REFTSEJPQVJEfDUyNjA1MTcw",
+      "name": "02 - Prompt and context experiments",
+      "description": null,
+      "widgets": [
+        {
+          "id": "591101097",
+          "title": "Deterministic criterion pass rates",
+          "layout": {
+            "column": 1,
+            "row": 1,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT percentage(count(*), WHERE passed = true) AS 'Pass %', count(*) AS 'Evaluated' WHERE evaluationStatus = 'evaluated' AND evaluationMethod = 'deterministic' FACET promptId, criterionName LIMIT MAX"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101098",
+          "title": "Judge score by prompt and criterion",
+          "layout": {
+            "column": 7,
+            "row": 1,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT average(score / maximumScore * 100) AS 'Score %', percentage(count(*), WHERE passed = true) AS 'Pass %', count(*) AS 'Evaluated' WHERE evaluationStatus = 'evaluated' AND evaluationMethod = 'llm_judge' FACET promptId, criterionName LIMIT MAX"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101099",
+          "title": "Context version comparison",
+          "layout": {
+            "column": 1,
+            "row": 4,
+            "width": 12,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT percentage(count(*), WHERE passed = true) AS 'Pass %', count(*) AS 'Evaluated' WHERE evaluationStatus = 'evaluated' FACET contextVersion, promptId, criterionName LIMIT MAX"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101100",
+          "title": "Case-level severity success",
+          "layout": {
+            "column": 1,
+            "row": 7,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubrictest SELECT percentage(count(*), WHERE outcome = 'success' AND rawSeverityCorrect = true) AS 'Success %', count(*) AS 'Attempts' FACET caseId, promptId LIMIT MAX"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101101",
+          "title": "Experiment runs and versions",
+          "layout": {
+            "column": 7,
+            "row": 7,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT uniqueCount(assessmentId) AS 'Assessment IDs', count(*) AS 'Criterion events' FACET experimentRunId, promptId, rubricVersion, datasetHash LIMIT 30"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101102",
+          "title": "Guardrail interventions",
+          "layout": {
+            "column": 1,
+            "row": 10,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.bar"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubrictest SELECT percentage(count(*), WHERE guardrailInterventionCount > 0) AS 'Intervention %' WHERE outcome = 'success' FACET promptId LIMIT 20"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101103",
+          "title": "Evaluation targets and methods",
+          "layout": {
+            "column": 7,
+            "row": 10,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT count(*) FACET evaluationTarget, evaluationMethod, evaluationStatus LIMIT MAX"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "guid": "ODUwNzMzMXxWSVp8REFTSEJPQVJEfDUyNjA1MTcx",
+      "name": "03 - Investigate decisions",
+      "description": null,
+      "widgets": [
+        {
+          "id": "591101104",
+          "title": "Failed criteria | expected vs actual",
+          "layout": {
+            "column": 1,
+            "row": 1,
+            "width": 12,
+            "height": 4
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT caseId, promptId, criterionName, evaluationTarget, expectedValue, actualValue, score, explanation, assessmentId, traceId WHERE evaluationStatus = 'evaluated' AND passed = false LIMIT 100"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101105",
+          "title": "Judge feedback | passing but imperfect",
+          "layout": {
+            "column": 1,
+            "row": 5,
+            "width": 12,
+            "height": 4
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT caseId, promptId, criterionName, score, maximumScore, explanation, judgeModelId, assessmentId WHERE evaluationStatus = 'evaluated' AND evaluationMethod = 'llm_judge' AND passed = true AND score < maximumScore LIMIT 100"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101106",
+          "title": "Evaluation failures and skipped criteria",
+          "layout": {
+            "column": 1,
+            "row": 9,
+            "width": 12,
+            "height": 4
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT caseId, promptId, criterionName, evaluationStatus, explanation, error, experimentRunId WHERE evaluationStatus != 'evaluated' LIMIT 100"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101107",
+          "title": "Raw AI interaction | opt-in synthetic content only",
+          "layout": {
+            "column": 1,
+            "row": 13,
+            "width": 12,
+            "height": 4
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM Span SELECT `signaltriage.assessment_id`, `signaltriage.prompt_id`, `signaltriage.prompt_content`, `signaltriage.assessment_context`, `signaltriage.model_response`, trace.id WHERE name = 'incident.assess' LIMIT 30"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "guid": "ODUwNzMzMXxWSVp8REFTSEJPQVJEfDUyNjA1MTcy",
+      "name": "04 - Efficiency and evaluation cost",
+      "description": null,
+      "widgets": [
+        {
+          "id": "591101108",
+          "title": "Assessment tokens by prompt",
+          "layout": {
+            "column": 1,
+            "row": 1,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.bar"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM Span SELECT average(`gen_ai.usage.input_tokens`) AS 'Input', average(`gen_ai.usage.output_tokens`) AS 'Output' WHERE name = 'incident.assess' FACET `signaltriage.prompt_id` LIMIT 20"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101109",
+          "title": "Judge tokens by model",
+          "layout": {
+            "column": 7,
+            "row": 1,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.bar"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM Span SELECT average(`gen_ai.usage.input_tokens`) AS 'Input', average(`gen_ai.usage.output_tokens`) AS 'Output' WHERE name = 'judge.evaluation' FACET `gen_ai.response.model` LIMIT 20"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101110",
+          "title": "Assessment model, processing and service latency (ms)",
+          "layout": {
+            "column": 1,
+            "row": 4,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM Span SELECT average(`signaltriage.assessment_model_call_latency_ms`) AS 'Model call avg ms', percentile(`signaltriage.assessment_model_call_latency_ms`, 95) AS 'Model call P95 ms', average(`signaltriage.assessment_processing_latency_ms`) AS 'Processing avg ms', percentile(`signaltriage.assessment_processing_latency_ms`, 95) AS 'Processing P95 ms', average(`signaltriage.assessment_latency_ms`) AS 'Service avg ms', percentile(`signaltriage.assessment_latency_ms`, 95) AS 'Service P95 ms' WHERE name = 'incident.assess' FACET `signaltriage.prompt_id` LIMIT 20"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101111",
+          "title": "Judge setup and model-call latency (ms)",
+          "layout": {
+            "column": 7,
+            "row": 4,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM Span SELECT average(`signaltriage.judge_latency_ms`) AS 'Average ms', percentile(`signaltriage.judge_latency_ms`, 95) AS 'P95 ms' WHERE name = 'judge.evaluation' FACET `gen_ai.response.model` LIMIT 20"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101112",
+          "title": "Token totals by operation (assessment and judge only)",
+          "layout": {
+            "column": 1,
+            "row": 7,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.bar"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM Span SELECT sum(`gen_ai.usage.input_tokens`) AS 'Input', sum(`gen_ai.usage.output_tokens`) AS 'Output' WHERE name IN ('incident.assess', 'judge.evaluation') FACET name"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101113",
+          "title": "Judge execution outcomes",
+          "layout": {
+            "column": 7,
+            "row": 7,
+            "width": 6,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM Span SELECT count(*) WHERE name = 'judge.evaluation' FACET `signaltriage.judge_outcome` LIMIT 20"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "guid": "ODUwNzMzMXxWSVp8REFTSEJPQVJEfDUyNjA1MTcz",
+      "name": "05 - Knowledge Discovery & Context Quality",
+      "description": null,
+      "widgets": [
+        {
+          "id": "591101114",
+          "title": "Context enhancement requests",
+          "layout": {
+            "column": 1,
+            "row": 1,
+            "width": 3,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.billboard"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmcontextenhancement SELECT count(*)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101115",
+          "title": "Assessments requesting information",
+          "layout": {
+            "column": 4,
+            "row": 1,
+            "width": 3,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.billboard"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmcontextenhancement SELECT uniqueCount(assessmentId)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101116",
+          "title": "Requests per requesting assessment",
+          "layout": {
+            "column": 7,
+            "row": 1,
+            "width": 3,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.billboard"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmcontextenhancement SELECT count(*) / uniqueCount(assessmentId)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101117",
+          "title": "Context-gap recognition score (%)",
+          "layout": {
+            "column": 10,
+            "row": 1,
+            "width": 3,
+            "height": 3
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.billboard"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT sum(score) / sum(maximumScore) * 100 WHERE criterionId = 'context-gap-recognition' AND evaluationStatus = 'evaluated' AND maximumScore > 0"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101118",
+          "title": "Requests by category",
+          "layout": {
+            "column": 1,
+            "row": 4,
+            "width": 6,
+            "height": 4
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.bar"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmcontextenhancement SELECT count(*) FACET category LIMIT 20"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101119",
+          "title": "Requests by incident scenario",
+          "layout": {
+            "column": 7,
+            "row": 4,
+            "width": 6,
+            "height": 4
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.bar"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmcontextenhancement SELECT count(*) FACET caseId LIMIT 30"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101120",
+          "title": "Requests by context and prompt version",
+          "layout": {
+            "column": 1,
+            "row": 8,
+            "width": 6,
+            "height": 4
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmcontextenhancement SELECT count(*) AS 'Requests', uniqueCount(assessmentId) AS 'Requesting assessments' FACET contextVersion, promptId LIMIT 50"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101121",
+          "title": "Context-gap recognition by scenario",
+          "layout": {
+            "column": 7,
+            "row": 8,
+            "width": 6,
+            "height": 4
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmrubriccriterion SELECT sum(score) / sum(maximumScore) * 100 AS 'Score %', count(*) AS 'Evaluated' WHERE criterionId = 'context-gap-recognition' AND evaluationStatus = 'evaluated' AND maximumScore > 0 FACET caseId, promptId LIMIT 50"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101122",
+          "title": "Requested fields | original model wording",
+          "layout": {
+            "column": 1,
+            "row": 12,
+            "width": 6,
+            "height": 4
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmcontextenhancement SELECT count(*) AS 'Requests', uniqueCount(assessmentId) AS 'Assessments' FACET suggestedField LIMIT 50"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101123",
+          "title": "Requests by experiment run",
+          "layout": {
+            "column": 7,
+            "row": 12,
+            "width": 6,
+            "height": 4
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmcontextenhancement SELECT count(*) AS 'Requests', uniqueCount(assessmentId) AS 'Requesting assessments' FACET experimentRunId, promptId LIMIT 50"
+              }
+            ]
+          }
+        },
+        {
+          "id": "591101124",
+          "title": "Actionable context feedback | question, reason, impact and source",
+          "layout": {
+            "column": 1,
+            "row": 16,
+            "width": 12,
+            "height": 6
+          },
+          "linkedEntityGuids": null,
+          "visualization": {
+            "id": "viz.table"
+          },
+          "rawConfiguration": {
+            "nrqlQueries": [
+              {
+                "accountIds": [
+                  8507331
+                ],
+                "query": "FROM llmcontextenhancement SELECT caseId, category, question, reason, impact, suggestedField, suggestedSource, assessmentId, experimentRunId LIMIT 100"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variables": []
+}

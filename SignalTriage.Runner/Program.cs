@@ -5,6 +5,7 @@ using System.Text.Json.Serialization;
 using OpenTelemetry;
 using OpenTelemetry.Trace;
 using SignalTriage.Core;
+using SignalTriage.Runner;
 
 EnvironmentConfiguration.LoadPersistedVariables();
 var options = RunnerOptions.Parse(args);
@@ -16,7 +17,7 @@ if (options.Help)
 
 static async Task PublishContextEnhancementEventsAsync(NewRelicEventPublisher publisher, Activity? activity,
     EvaluationFixture fixture, AssessmentResult assessment, string runId, int iteration, string promptId,
-    string promptHash, List<string> failures)
+    string promptHash, bool captureContent, List<string> failures)
 {
     foreach (var request in assessment.ContextEnhancementRequests ?? [])
     {
@@ -33,11 +34,11 @@ static async Task PublishContextEnhancementEventsAsync(NewRelicEventPublisher pu
             contextVersion = "alert-context-v1",
             contextHash = Hash(JsonSerializer.Serialize(fixture.Incident)),
             category = request.Category,
-            question = request.Question,
-            reason = request.Reason,
-            impact = request.Impact,
-            suggestedField = request.SuggestedField,
-            suggestedSource = request.SuggestedSource,
+            question = captureContent ? request.Question : null,
+            reason = captureContent ? request.Reason : null,
+            impact = captureContent ? request.Impact : null,
+            suggestedField = captureContent ? request.SuggestedField : null,
+            suggestedSource = captureContent ? request.SuggestedSource : null,
             modelId = assessment.ModelId,
             traceId = activity?.TraceId.ToString() ?? Activity.Current?.TraceId.ToString() ?? "none",
             spanId = activity?.SpanId.ToString() ?? Activity.Current?.SpanId.ToString() ?? "none"
@@ -48,7 +49,7 @@ static async Task PublishContextEnhancementEventsAsync(NewRelicEventPublisher pu
 static async Task PublishCriterionEventsAsync(NewRelicEventPublisher publisher, Activity? activity,
     EvaluationFixture fixture, AssessmentResult? assessment, RubricEvaluation evaluation,
     RubricDefinition rubric, string runId, int iteration, string promptId, string promptHash,
-    string datasetHash, List<string> failures)
+    string datasetHash, bool captureContent, List<string> failures)
 {
     foreach (var criterion in evaluation.Criteria)
     {
@@ -73,13 +74,13 @@ static async Task PublishCriterionEventsAsync(NewRelicEventPublisher publisher, 
             evaluationMethod = criterion.EvaluationMethod,
             evaluationTarget = criterion.EvaluationTarget,
             evaluationStatus = criterion.EvaluationStatus,
-            expectedValue = criterion.ExpectedValue,
-            actualValue = criterion.ActualValue,
+            expectedValue = captureContent ? criterion.ExpectedValue : null,
+            actualValue = captureContent ? criterion.ActualValue : null,
             score = criterion.Score,
             maximumScore = criterion.MaximumScore,
             passingScore = criterion.PassingScore,
             passed = criterion.Passed,
-            explanation = criterion.Explanation,
+            explanation = captureContent ? criterion.Explanation : null,
             modelId = assessment?.ModelId ?? "none",
             judgeModelId = criterion.JudgeModelId,
             judgePromptVersion = criterion.JudgePromptVersion,
@@ -87,8 +88,8 @@ static async Task PublishCriterionEventsAsync(NewRelicEventPublisher publisher, 
             judgeEvaluationId = criterion.JudgeEvaluationId,
             traceId = activity?.TraceId.ToString() ?? Activity.Current?.TraceId.ToString() ?? "none",
             spanId = activity?.SpanId.ToString() ?? Activity.Current?.SpanId.ToString() ?? "none",
-            error = criterion.Error,
-            supportingEvidence = criterion.SupportingEvidence
+            error = captureContent || criterion.Error is null ? criterion.Error : "Details omitted because content capture is disabled.",
+            supportingEvidence = captureContent ? criterion.SupportingEvidence : null
         }, failures);
     }
 }
@@ -115,6 +116,7 @@ var newRelicRegion = Environment.GetEnvironmentVariable("NewRelic__Region") ?? "
 var judgeEndpoint = Environment.GetEnvironmentVariable("Judge__Endpoint") ?? endpoint;
 var judgeKey = Environment.GetEnvironmentVariable("Judge__ApiKey") ?? key;
 var judgeModel = Environment.GetEnvironmentVariable("Judge__Model") ?? model;
+var captureContent = bool.Parse(Environment.GetEnvironmentVariable("SignalTriage__CaptureContent") ?? "false");
 if (string.IsNullOrWhiteSpace(endpoint) || string.IsNullOrWhiteSpace(key))
 {
     Console.Error.WriteLine("Set Ai__Endpoint and Ai__ApiKey before running an evaluation. No live calls were made.");
@@ -132,12 +134,10 @@ var promptRegistry = new PromptRegistry();
 var prompt = promptRegistry.Get(options.Prompt);
 using var httpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
 using var directClient = new OpenAiCompatibleChatClient(new HttpClient(), endpoint, key, model);
-var assessor = new AssessmentService(directClient, promptRegistry);
+var assessor = new AssessmentService(directClient, promptRegistry, captureContent: captureContent);
 var manifestDirectory = Path.GetDirectoryName(Path.GetFullPath(options.ManifestPath))!;
 var runId = options.ExperimentRunId ?? Guid.NewGuid().ToString("N");
-using var telemetry = Sdk.CreateTracerProviderBuilder()
-    .AddSource("SignalTriage.Experiment")
-    .AddSource("SignalTriage.Judge")
+using var telemetry = RunnerTelemetry.Configure(Sdk.CreateTracerProviderBuilder())
     .AddOtlpExporter()
     .Build();
 using var newRelicEventClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
@@ -225,9 +225,9 @@ for (var repeat = 1; repeat <= options.Repeats; repeat++)
                 options.Prompt, prompt.Hash, rubric, "success", telemetryPublishFailures);
             await PublishCriterionEventsAsync(newRelicEvents, activity, fixture, result, evaluation, rubric,
                 runId, repeat, options.Prompt, prompt.Hash,
-                datasetHash, telemetryPublishFailures);
+                datasetHash, captureContent, telemetryPublishFailures);
             await PublishContextEnhancementEventsAsync(newRelicEvents, activity, fixture, result, runId,
-                repeat, options.Prompt, prompt.Hash, telemetryPublishFailures);
+                repeat, options.Prompt, prompt.Hash, captureContent, telemetryPublishFailures);
             results.Add(new { fixture.CaseId, repeat, success = true, raw = pair.Raw, final = pair.Final,
                 rawDecision = result.RawRecommendation, finalDecision = result.Recommendation,
                 result.AssessmentId, result.InputTokens, result.OutputTokens, result.TotalTokens, result.LatencyMs,
@@ -255,7 +255,7 @@ for (var repeat = 1; repeat <= options.Repeats; repeat++)
                 infrastructure ? "infrastructure_failure" : "invalid_model_response", telemetryPublishFailures);
             await PublishCriterionEventsAsync(newRelicEvents, activity, fixture, null, evaluation, rubric,
                 runId, repeat, options.Prompt, prompt.Hash,
-                datasetHash, telemetryPublishFailures);
+                datasetHash, captureContent, telemetryPublishFailures);
             results.Add(new { fixture.CaseId, repeat, success = false, failureKind = infrastructure ? "infrastructure" : "invalid_response",
                 error = exception.Message, raw = invalid, final = invalid, criteria = evaluation.Criteria,
                 judge = evaluation });

@@ -7,6 +7,7 @@ using SignalTriage.Core;
 
 EnvironmentConfiguration.LoadPersistedVariables();
 var builder = WebApplication.CreateBuilder(args);
+var captureContent = bool.Parse(builder.Configuration["SignalTriage:CaptureContent"] ?? "false");
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
 builder.Services.AddOpenApi();
@@ -18,7 +19,7 @@ builder.Services.AddSingleton<IAssessmentAuditLog>(_ =>
         Path.Combine(builder.Environment.ContentRootPath, "..", "results", "assessment-audit.jsonl")));
 builder.Services.AddSingleton<JsonlWebhookAuditLog>(_ =>
     new JsonlWebhookAuditLog(builder.Configuration["WebhookAudit:Path"] ??
-        Path.Combine(builder.Environment.ContentRootPath, "..", "results", "webhook-audit.jsonl")));
+        Path.Combine(builder.Environment.ContentRootPath, "..", "results", "webhook-audit.jsonl"), captureContent));
 builder.Services.AddSingleton<NewRelicAlertNormalizer>();
 builder.Services.AddSingleton<GenericAlertNormalizer>();
 builder.Services.AddSingleton<IAlertContextProvider>(_ =>
@@ -45,7 +46,9 @@ if (!string.IsNullOrWhiteSpace(endpoint) && !string.IsNullOrWhiteSpace(apiKey))
     builder.Services.AddSingleton<IChatClient>(sp =>
         new OpenAiCompatibleChatClient(sp.GetRequiredService<IHttpClientFactory>().CreateClient(),
             endpoint, apiKey, model));
-    builder.Services.AddSingleton<AssessmentService>();
+    builder.Services.AddSingleton(sp => new AssessmentService(
+        sp.GetRequiredService<IChatClient>(), sp.GetRequiredService<PromptRegistry>(),
+        sp.GetRequiredService<IAssessmentAuditLog>(), captureContent));
     builder.Services.AddSingleton<IIncidentAssessor>(sp => sp.GetRequiredService<AssessmentService>());
     builder.Services.AddSingleton<IAlertAssessor>(sp => sp.GetRequiredService<AssessmentService>());
 }

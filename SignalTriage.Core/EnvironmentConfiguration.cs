@@ -14,7 +14,8 @@ public static class EnvironmentConfiguration
             "NewRelic__ApiKey", "NewRelic__Region", "NewRelic__AccountId",
             "OTEL_SERVICE_NAME", "OTEL_EXPORTER_OTLP_ENDPOINT",
             "OTEL_EXPORTER_OTLP_HEADERS", "OTEL_EXPORTER_OTLP_PROTOCOL",
-            "OTEL_TRACES_EXPORTER", "OTEL_METRICS_EXPORTER", "OTEL_LOGS_EXPORTER"
+            "OTEL_TRACES_EXPORTER", "OTEL_METRICS_EXPORTER", "OTEL_LOGS_EXPORTER",
+            "SignalTriage__CaptureContent"
         })
         {
             if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(name)))
